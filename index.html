@@ -337,20 +337,40 @@
   /* Individual Antique Hardcover Book */
   .book {
     position: relative;
-    height: 384px;
-    width: 58px;
+    height: var(--book-h, 384px);
+    width: var(--book-w, 58px);
     flex-shrink: 0;
     transition:
       width 0.56s cubic-bezier(0.22, 1, 0.36, 1),
+      height 0.56s cubic-bezier(0.22, 1, 0.36, 1),
       transform 0.56s cubic-bezier(0.22, 1, 0.36, 1);
     cursor: pointer;
     perspective: 1400px;
   }
 
+  /* Subtle organic size variation per volume (height, spine width, and proportional open cover width) */
+  .book[data-id="majemuk"]  { --book-h: 396px; --book-w: 64px; --book-open-w: 297px; --book-h-m: 297px; --book-w-m: 48px; --book-open-w-m: 223px; }
+  .book[data-id="palem"]    { --book-h: 368px; --book-w: 54px; --book-open-w: 276px; --book-h-m: 276px; --book-w-m: 41px; --book-open-w-m: 207px; }
+  .book[data-id="sibakong"] { --book-h: 388px; --book-w: 60px; --book-open-w: 291px; --book-h-m: 291px; --book-w-m: 46px; --book-open-w-m: 218px; }
+  .book[data-id="tapak"]    { --book-h: 360px; --book-w: 52px; --book-open-w: 270px; --book-h-m: 270px; --book-w-m: 40px; --book-open-w-m: 203px; }
+  .book[data-id="jago"]     { --book-h: 402px; --book-w: 66px; --book-open-w: 302px; --book-h-m: 302px; --book-w-m: 50px; --book-open-w-m: 226px; }
+  .book[data-id="amerta"]   { --book-h: 374px; --book-w: 56px; --book-open-w: 281px; --book-h-m: 281px; --book-w-m: 42px; --book-open-w-m: 210px; }
+  .book[data-id="active"]   { --book-h: 392px; --book-w: 52px; --book-open-w: 294px; --book-h-m: 294px; --book-w-m: 40px; --book-open-w-m: 221px; }
+  .book[data-id="lucas"]    { --book-h: 364px; --book-w: 62px; --book-open-w: 273px; --book-h-m: 273px; --book-w-m: 47px; --book-open-w-m: 205px; }
+  .book[data-id="jsd"]      { --book-h: 398px; --book-w: 58px; --book-open-w: 299px; --book-h-m: 299px; --book-w-m: 44px; --book-open-w-m: 224px; }
+  .book[data-id="ramayana"] { --book-h: 376px; --book-w: 68px; --book-open-w: 282px; --book-h-m: 282px; --book-w-m: 52px; --book-open-w-m: 212px; }
+  .book[data-id="imx"]      { --book-h: 356px; --book-w: 54px; --book-open-w: 267px; --book-h-m: 267px; --book-w-m: 41px; --book-open-w-m: 200px; }
+  .book[data-id="dara"]     { --book-h: 390px; --book-w: 60px; --book-open-w: 293px; --book-h-m: 293px; --book-w-m: 46px; --book-open-w-m: 219px; }
+  .book[data-id="elgoog"]   { --book-h: 368px; --book-w: 56px; --book-open-w: 276px; --book-h-m: 276px; --book-w-m: 42px; --book-open-w-m: 207px; }
+  .book[data-id="ryan"]     { --book-h: 400px; --book-w: 64px; --book-open-w: 300px; --book-h-m: 300px; --book-w-m: 48px; --book-open-w-m: 225px; }
+  .book[data-id="qualita"]  { --book-h: 362px; --book-w: 50px; --book-open-w: 272px; --book-h-m: 272px; --book-w-m: 38px; --book-open-w-m: 204px; }
+  .book[data-id="maple"]    { --book-h: 386px; --book-w: 66px; --book-open-w: 290px; --book-h-m: 290px; --book-w-m: 50px; --book-open-w-m: 217px; }
+  .book[data-id="deets"]    { --book-h: 372px; --book-w: 58px; --book-open-w: 279px; --book-h-m: 279px; --book-w-m: 44px; --book-open-w-m: 209px; }
+
   .book:not(.active):hover { transform: translateY(-11px); }
   .book.active {
-    width: 288px;
-    height: 384px !important;
+    width: var(--book-open-w, 288px);
+    height: var(--book-h, 384px) !important;
     z-index: 25;
     transform: translateY(-10px) rotate(-2.2deg);
   }
@@ -1312,8 +1332,8 @@
     main { padding-top: 86px; padding-bottom: 4px; }
     .shelf-layer { margin-top: 8px; }
     .shelf-stage { padding: 20px 0 34px; }
-    .book { height: 288px; width: 44px; }
-    .book.active { width: 216px; height: 288px !important; }
+    .book { height: var(--book-h-m, 288px); width: var(--book-w-m, 44px); }
+    .book.active { width: var(--book-open-w-m, 216px); height: var(--book-h-m, 288px) !important; }
     .cover-frame { padding: 7px 8px 6px; }
     .cv-top { font-size: 7px; }
     .cv-title { font-size: 17px; }
