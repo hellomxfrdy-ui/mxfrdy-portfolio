@@ -1592,6 +1592,463 @@
   /* Cover ring: only the visible faces of a book react to the pointer, not its unscaled layout box */
   body:not(.stage-shelf) .h3d-slot { pointer-events: none; }
   body:not(.stage-shelf):not(.building) .h3d-face { pointer-events: auto; cursor: pointer; }
+
+  /* =========================================================
+     Interactive Dropping ID Card (Profile Page)
+     ========================================================= */
+  .id-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 82;
+    display: none;
+    align-items: flex-start;
+    justify-content: center;
+    background: rgba(18, 18, 22, 0.34);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    opacity: 0;
+    transition: opacity 0.28s ease;
+    overflow: hidden;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .id-overlay.open { display: flex; }
+  .id-overlay.visible { opacity: 1; }
+
+  .id-stage {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    pointer-events: none;
+  }
+
+  .id-pendulum {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transform-origin: 50% -520px;
+    will-change: transform;
+    pointer-events: auto;
+    cursor: grab;
+    perspective: 1400px;
+  }
+  .id-pendulum.dragging { cursor: grabbing; }
+
+  .id-flip-assembly {
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.92s cubic-bezier(0.25, 0.9, 0.3, 1);
+  }
+  .id-flip-assembly.flipped {
+    transform: rotateY(180deg);
+  }
+
+  .id-assembly-side {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+  .id-assembly-back {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    transform: rotateY(180deg);
+  }
+
+  .id-lanyard {
+    width: 30px;
+    height: calc(clamp(108px, 19vh, 210px) + 520px);
+    margin-top: -520px;
+    background:
+      repeating-linear-gradient(
+        90deg,
+        rgba(255,255,255,0.22) 0px,
+        rgba(255,255,255,0.22) 2px,
+        rgba(0,0,0,0.035) 2px,
+        rgba(0,0,0,0.035) 4px
+      ),
+      linear-gradient(90deg, #e9e9ec 0%, #f8f8fa 50%, #e0e0e5 100%);
+    box-shadow:
+      inset 1px 0 0 rgba(255,255,255,0.8),
+      inset -1px 0 0 rgba(0,0,0,0.08),
+      0 12px 24px rgba(0,0,0,0.16);
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 18px;
+    overflow: hidden;
+  }
+  .id-lanyard::before {
+    content: 'MXFRDY  •  2026  •  MXFRDY  •  2026  •  MXFRDY  •  2026  •  MXFRDY  •  2026  •  MXFRDY  •  2026';
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-size: 7.5px;
+    font-weight: 800;
+    letter-spacing: 0.22em;
+    color: rgba(0, 0, 255, 0.72);
+    white-space: nowrap;
+    line-height: 1;
+  }
+  .id-lanyard-back::before {
+    color: rgba(17, 17, 17, 0.22);
+    content: 'CREATIVE PASS  •  INDONESIA  •  CREATIVE PASS  •  INDONESIA  •  CREATIVE PASS  •  INDONESIA';
+  }
+  .id-lanyard::after {
+    content: '';
+    position: absolute;
+    left: 3px; right: 3px; top: 0; bottom: 0;
+    border-left: 1px dashed rgba(0,0,0,0.1);
+    border-right: 1px dashed rgba(0,0,0,0.1);
+    pointer-events: none;
+  }
+
+  .id-clasp-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: -2px;
+    position: relative;
+    z-index: 3;
+    filter: drop-shadow(0 5px 8px rgba(0,0,0,0.28));
+  }
+  .id-crimp {
+    width: 34px; height: 11px; border-radius: 3px;
+    background: linear-gradient(180deg, #f3f3f5 0%, #b4b6bc 48%, #777980 100%);
+    border: 1px solid rgba(0,0,0,0.25);
+  }
+  .id-ring {
+    width: 18px; height: 10px; margin-top: -1px;
+    border: 3px solid #aeb1b8; border-radius: 50%;
+    box-shadow: inset 0 1px 1px rgba(255,255,255,0.85);
+  }
+  .id-hook {
+    width: 16px; height: 22px; margin-top: -4px;
+    border: 3px solid #9fa3ab; border-top-color: #d8dae0;
+    border-radius: 6px 6px 9px 9px;
+    background: linear-gradient(90deg, rgba(255,255,255,0.18), transparent);
+    position: relative;
+  }
+  .id-hook::after {
+    content: ''; position: absolute; left: 2px; top: 4px;
+    width: 4px; height: 10px; border-radius: 3px;
+    background: #c8cbd1; transform: rotate(-16deg);
+  }
+
+  .id-sleeve {
+    position: relative;
+    margin-top: -9px;
+    width: min(330px, calc(100vw - 36px));
+    padding: 32px 13px 14px;
+    border-radius: 18px;
+    background: linear-gradient(145deg, rgba(255,255,255,0.58) 0%, rgba(242,244,248,0.38) 42%, rgba(255,255,255,0.48) 100%);
+    border: 1.5px solid rgba(255,255,255,0.86);
+    box-shadow:
+      0 34px 70px -18px rgba(0,0,0,0.42),
+      0 12px 24px -10px rgba(0,0,0,0.22),
+      inset 0 0 0 1px rgba(17,17,17,0.08),
+      inset 0 1px 0 rgba(255,255,255,0.95);
+    backdrop-filter: blur(2px);
+  }
+  .id-slot-hole {
+    position: absolute; top: 10px; left: 50%; transform: translateX(-50%);
+    width: 58px; height: 12px; border-radius: 999px;
+    background: rgba(18,18,22,0.18);
+    border: 1px solid rgba(255,255,255,0.75);
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.22);
+    z-index: 4;
+  }
+  .id-sleeve-sheen {
+    position: absolute; inset: 0; border-radius: 17px; pointer-events: none; z-index: 6;
+    background: radial-gradient(circle at var(--gx, 28%) var(--gy, 22%), rgba(255,255,255,0.46) 0%, rgba(255,255,255,0.12) 26%, transparent 58%);
+    mix-blend-mode: screen; opacity: 0.72;
+  }
+  .id-sleeve::after {
+    content: ''; position: absolute; inset: 4px; border-radius: 14px;
+    border: 1px solid rgba(255,255,255,0.45); pointer-events: none; z-index: 5;
+  }
+
+  .id-card-face {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 3 / 4.22;
+    border-radius: 10px;
+    background: #faf9f6;
+    color: var(--ink);
+    padding: 18px 18px 15px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.09);
+    border: 1px solid rgba(17,17,17,0.08);
+  }
+  .id-card-face::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(rgba(0,0,0,0.025) 0.6px, transparent 0.6px);
+    background-size: 5px 5px; pointer-events: none; opacity: 0.65;
+  }
+  .id-card-back { background: #f5f5f2; justify-content: space-between; }
+
+  .id-top-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 11px; position: relative; z-index: 1; }
+  .id-pass-title { display: flex; flex-direction: column; line-height: 0.96; }
+  .id-pass-title strong { font-size: 20px; font-weight: 800; letter-spacing: -0.04em; color: var(--ink); }
+  .id-pass-title span { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: 13px; color: var(--blue); margin-top: 2px; }
+  .id-status-pill {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 4px 8px; border-radius: 999px;
+    background: rgba(17,17,17,0.05);
+    font-size: 9.5px; font-weight: 700; color: #222; white-space: nowrap;
+  }
+  .id-status-dot {
+    width: 6px; height: 6px; border-radius: 50%; background: #16c75a;
+    animation: idPulse 2.2s ease-in-out infinite;
+  }
+  @keyframes idPulse {
+    0%, 100% { box-shadow: 0 0 0 2px rgba(22,199,90,0.25); }
+    50% { box-shadow: 0 0 0 5px rgba(22,199,90,0.08); }
+  }
+
+  .id-photo-frame {
+    position: relative; z-index: 1; width: 100%; aspect-ratio: 4 / 3.95;
+    border-radius: 7px; overflow: hidden; background: #0b0b0e;
+    margin-bottom: 12px; border: 1px solid rgba(17,17,17,0.12);
+  }
+  .id-photo-frame img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    object-position: center 45%;
+    filter: grayscale(1) contrast(1.08);
+    -webkit-user-drag: none; user-select: none;
+  }
+  .id-photo-tag {
+    position: absolute; left: 8px; bottom: 8px;
+    background: var(--blue); color: #fff;
+    font-size: 9px; font-weight: 800; letter-spacing: 0.08em;
+    padding: 3px 7px; border-radius: 4px; text-transform: uppercase;
+  }
+
+  .id-fields { display: flex; flex-direction: column; gap: 6px; position: relative; z-index: 1; }
+  .id-field { border-bottom: 1px dashed rgba(17,17,17,0.22); padding-bottom: 4.5px; display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+  .id-field-label { font-size: 8.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #666; flex-shrink: 0; }
+  .id-field-val { font-size: 11px; font-weight: 700; letter-spacing: -0.01em; color: var(--ink); text-align: right; }
+  .id-field-val.name-val { font-size: 11.5px; font-weight: 800; }
+
+  .id-card-foot { margin-top: auto; padding-top: 8px; display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; position: relative; z-index: 1; }
+  .id-barcode {
+    height: 17px; width: 114px; opacity: 0.86;
+    background: repeating-linear-gradient(90deg, #111 0px, #111 2px, transparent 2px, transparent 4px, #111 4px, #111 5px, transparent 5px, transparent 8px, #111 8px, #111 11px, transparent 11px, transparent 13px);
+  }
+  .id-serial { font-size: 8.5px; font-weight: 700; letter-spacing: 0.12em; color: #555; white-space: nowrap; }
+
+  .id-back-top { display: flex; align-items: center; justify-content: space-between; border-bottom: 1.5px solid var(--ink); padding-bottom: 9px; position: relative; z-index: 1; }
+  .id-back-top span { font-size: 9px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: var(--blue); }
+  .id-back-top strong { font-size: 11px; font-weight: 800; letter-spacing: 0.04em; }
+  .id-back-body { display: flex; flex-direction: column; gap: 12px; margin: auto 0; position: relative; z-index: 1; }
+  .id-back-block small { display: block; font-size: 8.5px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--blue); margin-bottom: 4px; }
+  .id-back-block p { font-size: 12.5px; line-height: 1.45; font-weight: 600; color: #222; margin: 0; }
+  .id-chip-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 3px; }
+  .id-chip { font-size: 9.5px; font-weight: 700; padding: 3.5px 7.5px; border-radius: 4px; border: 1px solid rgba(17,17,17,0.16); background: #fff; color: #111; }
+  .id-contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 2px;
+  }
+  .id-contact-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #111;
+    text-decoration: none;
+    padding: 3px 0;
+    width: fit-content;
+    transition: color 0.18s ease, transform 0.18s ease;
+    cursor: pointer;
+  }
+  .id-contact-link svg {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+    color: var(--blue);
+    transition: transform 0.18s ease;
+  }
+  .id-contact-link:hover {
+    color: var(--blue);
+    transform: translateX(2px);
+  }
+  .id-contact-link:hover svg {
+    transform: scale(1.1);
+  }
+
+
+  /* About panel beside the hanging card (merged profile page) */
+  .id-about {
+    pointer-events: auto; align-self: center;
+    width: min(440px, 42vw); max-height: calc(100% - 150px); overflow-y: auto;
+    padding: 26px 28px; border-radius: 16px;
+    background: #faf9f6; color: var(--ink);
+    box-shadow: 0 30px 60px -18px rgba(0,0,0,0.4);
+    user-select: text; -webkit-user-select: text; touch-action: pan-y;
+  }
+  .id-about small { display: block; font-size: 9.5px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--blue); margin-bottom: 6px; }
+  .id-about h2 { font-family: 'Playfair Display', Georgia, serif; font-size: 26px; line-height: 1.15; margin-bottom: 14px; }
+  .id-about p { font-size: 13.5px; line-height: 1.65; color: #222; margin-bottom: 12px; }
+  .id-about .id-chip-row { margin-bottom: 16px; }
+  .id-about .id-about-hint { font-size: 11.5px; font-style: italic; color: var(--mute); margin: 0; }
+  @media (min-width: 861px) {
+    .id-stage { flex-direction: row; align-items: flex-start; justify-content: center; gap: clamp(32px, 6vw, 88px); }
+  }
+  @media (max-width: 860px) {
+    .id-stage { pointer-events: auto; overflow-y: auto; overflow-x: hidden; touch-action: pan-y; padding-bottom: 28px; }
+    .id-pendulum { flex-shrink: 0; touch-action: none; }
+    .id-about { flex-shrink: 0; width: min(440px, calc(100vw - 32px)); max-height: none; overflow: visible; margin-top: 22px; }
+  }
+
+  @media (max-width: 520px) {
+    .id-lanyard { height: calc(clamp(78px, 14vh, 140px) + 520px); width: 26px; }
+    .id-sleeve { width: min(296px, calc(100vw - 32px)); padding: 28px 11px 12px; }
+    .id-card-face { padding: 15px 15px 13px; }
+    .id-pass-title strong { font-size: 18px; }
+  }
+
+
+  /* =========================================================
+     Pullable Dropdown Ribbon Bookmark ("Profile & Contact")
+     ========================================================= */
+  .bookmark-pull {
+    position: fixed;
+    top: -4px;
+    left: clamp(24px, 4vw, 56px);
+    z-index: 86;
+    width: 40px;
+    height: 296px;
+    padding: 36px 0 34px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    background:
+      repeating-linear-gradient(
+        0deg,
+        rgba(255,255,255,0.06) 0px,
+        rgba(255,255,255,0.06) 1px,
+        transparent 1px,
+        transparent 3px
+      ),
+      linear-gradient(180deg, #0000cc 0%, #0000ff 55%, #0014d8 100%);
+    color: #ffffff;
+    border: none;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 14px), 0 100%);
+    box-shadow: 0 12px 24px -6px rgba(0, 0, 180, 0.42);
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    opacity: 0;
+    transform: translate3d(0, -140px, 0);
+    transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease, filter 0.2s ease;
+    pointer-events: none;
+    will-change: transform;
+  }
+  body.stage-intro .bookmark-pull,
+  body.stage-shelf .bookmark-pull {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    pointer-events: auto;
+  }
+  body.stage-intro .bookmark-pull:hover,
+  body.stage-shelf .bookmark-pull:hover {
+    transform: translate3d(0, 8px, 0);
+    filter: brightness(1.06);
+  }
+  .bookmark-pull.active {
+    transform: translate3d(0, 10px, 0);
+    filter: brightness(0.95);
+  }
+  .bookmark-pull.dragging {
+    cursor: grabbing;
+    transition: none;
+  }
+  .bookmark-pull .bm-stitch {
+    position: absolute;
+    top: 0;
+    bottom: 16px;
+    left: 4px;
+    right: 4px;
+    border-left: 1px dashed rgba(255,255,255,0.28);
+    border-right: 1px dashed rgba(255,255,255,0.28);
+    pointer-events: none;
+  }
+  .bookmark-pull .bm-text {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-size: 9.5px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    line-height: 1;
+  }
+  .bookmark-pull .bm-arrow {
+    font-size: 11px;
+    font-weight: 800;
+    line-height: 1;
+    opacity: 0.9;
+    transition: transform 0.35s ease;
+  }
+  .bookmark-pull.active .bm-arrow {
+    transform: rotate(180deg);
+  }
+  @media (max-width: 720px) {
+    .bookmark-pull {
+      left: 16px;
+      width: 34px;
+      height: 244px;
+      padding: 28px 0 28px;
+      gap: 6px;
+    }
+    .bookmark-pull .bm-text {
+      font-size: 8.5px;
+      letter-spacing: 0.12em;
+    }
+  }
+
+  /* Shorter ribbon on wide screens */
+  .bookmark-pull { height: 190px; padding: 16px 0 26px; }
+  /* Narrow screens: a small button in the header, clear of the menu */
+  @media (max-width: 720px) {
+    .bookmark-pull {
+      top: calc(env(safe-area-inset-top, 0px) + 9px); left: 12px;
+      width: auto; height: 28px; padding: 0 12px;
+      flex-direction: row; justify-content: center; gap: 5px;
+      clip-path: none; border-radius: 999px;
+    }
+    body.stage-intro .bookmark-pull:hover,
+    body.stage-shelf .bookmark-pull:hover,
+    .bookmark-pull.active { transform: none; }
+    .bookmark-pull .bm-stitch { display: none; }
+    .bookmark-pull .bm-text { writing-mode: horizontal-tb; transform: none; font-size: 0; letter-spacing: 0; }
+    .bookmark-pull .bm-text::before { content: 'Profile'; font-size: 11px; letter-spacing: 0.04em; }
+  }
+  /* Ribbon stretches from the top when pulled, instead of sliding down */
+  @media (min-width: 721px) {
+    .bookmark-pull { transition: height 0.42s cubic-bezier(0.22, 1, 0.36, 1), transform 0.48s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease, filter 0.2s ease; }
+    .bookmark-pull.dragging { transition: none; }
+    body.stage-intro .bookmark-pull:hover,
+    body.stage-shelf .bookmark-pull:hover { transform: none; height: 220px; }
+    body .bookmark-pull.active,
+    body .bookmark-pull.active:hover { transform: none; height: 270px; }
+  }
 </style>
 </head>
 <body class="stage-intro">
@@ -1599,14 +2056,19 @@
 
 <!-- Minimal Top Header matching Proto-Porto.pdf -->
 <header>
-  <div class="hdr-left">
-    <button class="hdr-link" id="btnProfile" type="button" aria-pressed="false">Profile</button>
-  </div>
-  <button class="hdr-center" id="btnHomeTitle" type="button">Portfolio 2026</button>
+  <div class="hdr-left" aria-hidden="true"></div>
+  <div aria-hidden="true"></div>
   <div class="hdr-right">
-    <button class="hdr-link" id="btnContact" type="button" aria-pressed="false">Contact</button>
+    <button class="hdr-center" id="btnHomeTitle" type="button">Portfolio 2026</button>
   </div>
 </header>
+
+<!-- Pullable Dropdown Ribbon Bookmark for Profile & Contact -->
+<button class="bookmark-pull" id="btnProfile" type="button" aria-pressed="false" aria-label="Pull down Profile & Contact ID card">
+  <span class="bm-stitch" aria-hidden="true"></span>
+  <span class="bm-text">Profile &amp; Contact</span>
+  <span class="bm-arrow" aria-hidden="true">↓</span>
+</button>
 
 <!-- White Floating Pill Navigation Bar (Proto-Porto.pdf Page 3) -->
 <nav class="nav-pill-bar" id="navPillBar" aria-label="Portfolio navigation"></nav>
@@ -1656,6 +2118,167 @@
     </div>
     <div class="modal-body" id="modalBody"></div>
     <div class="modal-ftr" id="modalFooter"></div>
+  </div>
+</div>
+
+
+<!-- Interactive Hanging ID Card Overlay (Profile Page) -->
+<div class="id-overlay" id="idOverlay" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Profile ID Card">
+  <div class="id-stage" id="idStage">
+    <div class="id-pendulum" id="idPendulum">
+      <div class="id-flip-assembly" id="idFlipAssembly">
+
+        <!-- FRONT ASSEMBLY (lanyard + clasp + sleeve + front card) -->
+        <div class="id-assembly-side id-assembly-front">
+          <div class="id-lanyard" aria-hidden="true"></div>
+          <div class="id-clasp-wrap" aria-hidden="true">
+            <div class="id-crimp"></div>
+            <div class="id-ring"></div>
+            <div class="id-hook"></div>
+          </div>
+          <div class="id-sleeve">
+            <div class="id-slot-hole" aria-hidden="true"></div>
+            <div class="id-sleeve-sheen sheen-target" aria-hidden="true"></div>
+            <div class="id-card-face id-card-front">
+              <div class="id-top-row">
+                <div class="id-pass-title">
+                  <strong>Creative</strong>
+                  <span>license / pass</span>
+                </div>
+                <div class="id-status-pill">
+                  <span class="id-status-dot" aria-hidden="true"></span>
+                  Open to work
+                </div>
+              </div>
+
+              <div class="id-photo-frame">
+                <img src="assets/me-portrait.webp" alt="Portrait of Muhammad Rizki Ferdiansyah" decoding="async">
+                <span class="id-photo-tag">@mxfrdy</span>
+              </div>
+
+              <div class="id-fields">
+                <div class="id-field">
+                  <span class="id-field-label">Name</span>
+                  <span class="id-field-val name-val">Muhammad Rizki F.</span>
+                </div>
+                <div class="id-field">
+                  <span class="id-field-label">Role</span>
+                  <span class="id-field-val">Multimedia Designer</span>
+                </div>
+                <div class="id-field">
+                  <span class="id-field-label">Focus</span>
+                  <span class="id-field-val">Branding · Motion · 3D</span>
+                </div>
+                <div class="id-field">
+                  <span class="id-field-label">Area</span>
+                  <span class="id-field-val">Serpong, Banten</span>
+                </div>
+              </div>
+
+              <div class="id-card-foot">
+                <div class="id-barcode" aria-hidden="true"></div>
+                <span class="id-serial">NO. MXF-026 · ID</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- BACK ASSEMBLY (lanyard back + clasp + sleeve + back card) -->
+        <div class="id-assembly-side id-assembly-back">
+          <div class="id-lanyard id-lanyard-back" aria-hidden="true"></div>
+          <div class="id-clasp-wrap" aria-hidden="true">
+            <div class="id-crimp"></div>
+            <div class="id-ring"></div>
+            <div class="id-hook"></div>
+          </div>
+          <div class="id-sleeve">
+            <div class="id-slot-hole" aria-hidden="true"></div>
+            <div class="id-sleeve-sheen sheen-target" aria-hidden="true"></div>
+            <div class="id-card-face id-card-back">
+              <div class="id-back-top">
+                <span>MXFRDY · Pass 2026</span>
+                <strong>INFO</strong>
+              </div>
+
+              <div class="id-back-body">
+                <div class="id-back-block">
+                  <small>Full Name</small>
+                  <p>Muhammad Rizki Ferdiansyah</p>
+                </div>
+                <div class="id-back-block">
+                  <small>Area</small>
+                  <p>Serpong, Banten, Indonesia</p>
+                </div>
+                <div class="id-back-block">
+                  <small>Tools</small>
+                  <div class="id-chip-row">
+                    <span class="id-chip">Photoshop</span>
+                    <span class="id-chip">After Effects</span>
+                    <span class="id-chip">Premiere Pro</span>
+                    <span class="id-chip">Toon Boom</span>
+                    <span class="id-chip">Cinema 4D</span>
+                  </div>
+                </div>
+                <div class="id-back-block">
+                  <small>Languages</small>
+                  <p>Indonesian · English</p>
+                </div>
+                <div class="id-back-block">
+                  <small>Contact</small>
+                  <div class="id-contact-links">
+                    <a class="id-contact-link" href="mailto:hello.mxfrdy@gmail.com" aria-label="Email hello.mxfrdy@gmail.com">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="2" y="4" width="20" height="16" rx="2"/>
+                        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                      </svg>
+                      <span>hello.mxfrdy@gmail.com</span>
+                    </a>
+                    <a class="id-contact-link" href="https://wa.me/6283168438133" target="_blank" rel="noopener" aria-label="WhatsApp +62 831-6843-8133">
+                      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a13.4 13.4 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+                        <path d="M12.004 2C6.486 2 2 6.485 2 12.004c0 1.765.462 3.488 1.341 5.004L2 22l5.125-1.318A9.96 9.96 0 0 0 12.004 22C17.521 22 22 17.515 22 12.004 22 6.485 17.521 2 12.004 2zm0 18.2a8.18 8.18 0 0 1-4.172-1.143l-.299-.178-3.041.782.811-2.966-.195-.305a8.18 8.18 0 0 1-1.257-4.386c0-4.513 3.671-8.185 8.185-8.185 4.513 0 8.185 3.672 8.185 8.185 0 4.514-3.672 8.196-8.217 8.196z"/>
+                      </svg>
+                      <span>+62 831-6843-8133</span>
+                    </a>
+                    <a class="id-contact-link" href="https://instagram.com/mxfrdy" target="_blank" rel="noopener" aria-label="Instagram @mxfrdy">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                      </svg>
+                      <span>@mxfrdy</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="id-card-foot">
+                <div class="id-barcode" aria-hidden="true"></div>
+                <span class="id-serial">@MXFRDY · 2026</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <section class="id-about" aria-label="About me">
+      <small>Introduction · Yours Truly</small>
+      <h2>Muhammad Rizki Ferdiansyah</h2>
+      <p>I'm a multimedia designer skilled in graphic design, motion design, and 3D art. My degree in Visual Communication Design from Malang Institute University informs my multidisciplinary approach — dedicated to creating visually engaging and emotionally impactful experiences.</p>
+      <p>My creative journey thrives on versatility and dynamism, with an unwavering focus on client and user-centered solutions. From visual branding and social media systems to 2D/3D animation, I craft cohesive visual narratives.</p>
+      <small>Scope of Work</small>
+      <div class="id-chip-row">
+        <span class="id-chip">Graphic Design</span>
+        <span class="id-chip">Motion Design</span>
+        <span class="id-chip">2D Animation</span>
+        <span class="id-chip">3D Animation</span>
+        <span class="id-chip">3D Visualization</span>
+        <span class="id-chip">Digital Imaging</span>
+      </div>
+      <p class="id-about-hint">Click the card to flip it for tools and contacts.</p>
+    </section>
   </div>
 </div>
 
@@ -2607,64 +3230,209 @@ function openProjectModal(projectId) {
   showModal();
 }
 
+/* Interactive Dropping ID Card Logic */
+const idOverlay = document.getElementById('idOverlay');
+const idPendulum = document.getElementById('idPendulum');
+const idFlipAssembly = document.getElementById('idFlipAssembly');
+const idSheens = Array.from(document.querySelectorAll('.sheen-target'));
+
+const idReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const idPhys = {
+  y: -860, vy: 0, targetY: 0,
+  angle: -10, va: 0, targetAngle: 0,
+  pullX: 0, vx: 0,
+  raf: null, dragging: false, dragMoved: false,
+  startX: 0, startY: 0, lastX: 0, lastY: 0, lastT: 0,
+  flipped: false, closing: false
+};
+
+function _renderIdTransform() {
+  idPendulum.style.transform = `translate3d(${idPhys.pullX}px, ${idPhys.y}px, 0) rotate(${idPhys.angle}deg)`;
+}
+
+function _stepIdPhysics() {
+  if (idPhys.dragging) { idPhys.raf = null; return; }
+
+  const kY = idPhys.closing ? 0.068 : 0.038;
+  const dY = idPhys.closing ? 0.86 : 0.895;
+  const fy = (idPhys.targetY - idPhys.y) * kY;
+  idPhys.vy = (idPhys.vy + fy) * dY;
+  idPhys.y += idPhys.vy;
+
+  const kA = 0.026;
+  const dA = 0.935;
+  const fa = (idPhys.targetAngle - idPhys.angle) * kA;
+  idPhys.va = (idPhys.va + fa) * dA;
+  idPhys.angle += idPhys.va;
+
+  const fx = -idPhys.pullX * 0.052;
+  idPhys.vx = (idPhys.vx + fx) * 0.885;
+  idPhys.pullX += idPhys.vx;
+
+  _renderIdTransform();
+
+  const settled =
+    Math.abs(idPhys.targetY - idPhys.y) < 0.35 &&
+    Math.abs(idPhys.vy) < 0.18 &&
+    Math.abs(idPhys.targetAngle - idPhys.angle) < 0.05 &&
+    Math.abs(idPhys.va) < 0.04 &&
+    Math.abs(idPhys.pullX) < 0.25 &&
+    Math.abs(idPhys.vx) < 0.15;
+
+  if (settled) {
+    idPhys.y = idPhys.targetY; idPhys.angle = idPhys.targetAngle;
+    idPhys.pullX = 0; idPhys.vy = 0; idPhys.va = 0; idPhys.vx = 0;
+    _renderIdTransform(); idPhys.raf = null;
+    if (idPhys.closing) {
+      idPhys.closing = false;
+      idOverlay.classList.remove('open');
+      idOverlay.setAttribute('aria-hidden', 'true');
+    }
+    return;
+  }
+  idPhys.raf = requestAnimationFrame(_stepIdPhysics);
+}
+
+function _wakeIdPhysics() {
+  if (!idPhys.raf) idPhys.raf = requestAnimationFrame(_stepIdPhysics);
+}
+
+function _toggleIdFlip() {
+  idPhys.flipped = !idPhys.flipped;
+  idFlipAssembly.classList.toggle('flipped', idPhys.flipped);
+  idPhys.va += (idPhys.flipped ? 1.1 : -1.1);
+  idPhys.vy += 1.5;
+  _wakeIdPhysics();
+}
+
 function openProfileModal() {
+  if (modalBackdrop.classList.contains('open')) {
+    modalBackdrop.classList.remove('open');
+    modalBackdrop.setAttribute('aria-hidden', 'true');
+    modalBody.innerHTML = '';
+  }
+
   state.modal = 'profile';
   state.modalId = 'profile';
   _pushModalHash('#/profile');
   const btnP = document.getElementById('btnProfile');
-  const btnC = document.getElementById('btnContact');
-  btnP.classList.add('active'); btnP.setAttribute('aria-pressed', 'true');
-  btnC.classList.remove('active'); btnC.setAttribute('aria-pressed', 'false');
+  if (btnP) { btnP.classList.add('active'); btnP.setAttribute('aria-pressed', 'true'); }
 
-  modalHeaderTitle.innerHTML = `
-    <span>Introduction · Yours Truly</span>
-    <h2>Muhammad Rizki Ferdiansyah</h2>
-  `;
-  modalBody.innerHTML = `
-    <div class="profile-grid">
-      <button class="zoomable-frame profile-zoom" type="button" id="profilePhotoBtn" aria-label="View portrait fullscreen">
-        <img class="profile-photo" src="${ME_IMG}" alt="Portrait of Muhammad Rizki Ferdiansyah" loading="lazy" decoding="async">
-        <span class="zoom-hint-badge" aria-hidden="true">⤢ Fullscreen</span>
-      </button>
-      <div class="profile-copy">
-        <p>I'm Muhammad Rizki Ferdiansyah, a multimedia designer skilled in graphic design, motion design, and 3D art. My degree in Visual Communication Design from Malang Institute University informs my multidisciplinary approach — dedicated to creating visually engaging and emotionally impactful experiences.</p>
-        <p>My creative journey thrives on versatility and dynamism, with an unwavering focus on client and user-centered solutions. From visual branding and social media systems to 2D/3D animation, I craft cohesive visual narratives.</p>
-        <div class="profile-cols">
-          <div class="info-box">
-            <h3>Scope of Work</h3>
-            <p>Graphic Design, Motion Design, 2D Animation, 3D Animation, 3D Visualization, Digital Imaging</p>
-          </div>
-          <div class="info-box">
-            <h3>Software Stack</h3>
-            <p>Adobe Photoshop, Adobe After Effects, Adobe Premiere Pro, Toon Boom Harmony, Cinema 4D</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  `;
-  document.getElementById('profilePhotoBtn').addEventListener('click', (e) => {
-    openLightbox(
-      [{ src: ME_IMG, label: 'Muhammad Rizki Ferdiansyah', sub: 'Multimedia Designer' }],
-      0,
-      e.currentTarget
-    );
-  });
-  modalFooter.innerHTML = `
-    <span style="font-size:11px;color:var(--mute);font-weight:600;">hello.mxfrdy@gmail.com · +62 831-6843-8133</span>
-    <button class="box-btn" id="btnGoContact" type="button">Get in Touch →</button>
-  `;
-  document.getElementById('btnGoContact').addEventListener('click', openContactModal);
-  showModal();
+  if (!_lastFocusedEl && document.activeElement instanceof HTMLElement) {
+    _lastFocusedEl = document.activeElement;
+  }
+
+  idPhys.closing = false;
+  idPhys.flipped = false;
+  document.getElementById('idStage').scrollTop = 0;
+  idFlipAssembly.classList.remove('flipped');
+  idOverlay.classList.add('open');
+  idOverlay.setAttribute('aria-hidden', 'false');
+  setPageInert(true);
+
+  if (idReducedMotion()) {
+    idPhys.y = 0; idPhys.vy = 0; idPhys.targetY = 0;
+    idPhys.angle = 0; idPhys.va = 0; idPhys.targetAngle = 0;
+    idPhys.pullX = 0; idPhys.vx = 0;
+    _renderIdTransform();
+    requestAnimationFrame(() => idOverlay.classList.add('visible'));
+  } else {
+    idPhys.y = -Math.max(540, window.innerHeight * 0.72);
+    idPhys.vy = 14;
+    idPhys.targetY = 0;
+    idPhys.angle = -7;
+    idPhys.va = 1.6;
+    idPhys.targetAngle = 0;
+    idPhys.pullX = 0; idPhys.vx = 0;
+    _renderIdTransform();
+    requestAnimationFrame(() => {
+      idOverlay.classList.add('visible');
+      _wakeIdPhysics();
+    });
+  }
 }
+
+function _retractIdCard(immediate = false) {
+  idOverlay.classList.remove('visible');
+  if (immediate || idReducedMotion()) {
+    if (idPhys.raf) { cancelAnimationFrame(idPhys.raf); idPhys.raf = null; }
+    idPhys.closing = false;
+    idOverlay.classList.remove('open');
+    idOverlay.setAttribute('aria-hidden', 'true');
+    return;
+  }
+  idPhys.closing = true;
+  idPhys.targetY = -Math.max(780, window.innerHeight * 0.95);
+  idPhys.vy = -12;
+  idPhys.targetAngle = 4;
+  _wakeIdPhysics();
+}
+
+idPendulum.addEventListener('pointerdown', (e) => {
+  if (e.target.closest('a')) return;
+  idPhys.dragging = true;
+  idPhys.dragMoved = false;
+  idPhys.startX = e.clientX; idPhys.startY = e.clientY;
+  idPhys.lastX = e.clientX; idPhys.lastY = e.clientY;
+  idPhys.lastT = performance.now();
+  idPhys.vx = 0; idPhys.vy = 0;
+  idPendulum.classList.add('dragging');
+  try { idPendulum.setPointerCapture(e.pointerId); } catch (_) {}
+});
+
+idPendulum.addEventListener('pointermove', (e) => {
+  const rect = idPendulum.getBoundingClientRect();
+  if (rect.width > 0 && rect.height > 0) {
+    const gx = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100)).toFixed(1) + '%';
+    const gy = Math.max(0, Math.min(100, ((e.clientY - rect.top) / rect.height) * 100)).toFixed(1) + '%';
+    idSheens.forEach(s => { s.style.setProperty('--gx', gx); s.style.setProperty('--gy', gy); });
+  }
+  if (!idPhys.dragging) return;
+  const dx = e.clientX - idPhys.startX;
+  const dy = e.clientY - idPhys.startY;
+  if (Math.hypot(dx, dy) > 6) idPhys.dragMoved = true;
+
+  const now = performance.now();
+  const dt = Math.max(8, now - idPhys.lastT);
+  const instVx = (e.clientX - idPhys.lastX) / dt;
+  const instVy = (e.clientY - idPhys.lastY) / dt;
+  idPhys.lastX = e.clientX; idPhys.lastY = e.clientY; idPhys.lastT = now;
+
+  idPhys.pullX = Math.max(-190, Math.min(190, dx * 0.28));
+  idPhys.y = Math.max(-160, Math.min(180, dy * 0.42));
+  idPhys.angle = Math.max(-22, Math.min(22, -dx * 0.055));
+  idPhys.vx = instVx * 3.2;
+  idPhys.vy = instVy * 3.2;
+  idPhys.va = -instVx * 2.4;
+  _renderIdTransform();
+});
+
+function _endIdDrag() {
+  if (!idPhys.dragging) return;
+  idPhys.dragging = false;
+  idPendulum.classList.remove('dragging');
+  if (!idPhys.dragMoved) {
+    _toggleIdFlip();
+  } else {
+    idPhys.targetY = 0;
+    idPhys.targetAngle = 0;
+    _wakeIdPhysics();
+  }
+}
+idPendulum.addEventListener('pointerup', _endIdDrag);
+idPendulum.addEventListener('pointercancel', _endIdDrag);
+
+idOverlay.addEventListener('click', (e) => {
+  if (e.target === idOverlay || e.target.id === 'idStage') closeModal(false);
+});
+
 
 function openContactModal() {
   state.modal = 'contact';
   state.modalId = 'contact';
   _pushModalHash('#/contact');
   const btnP = document.getElementById('btnProfile');
-  const btnC = document.getElementById('btnContact');
-  btnC.classList.add('active'); btnC.setAttribute('aria-pressed', 'true');
-  btnP.classList.remove('active'); btnP.setAttribute('aria-pressed', 'false');
+  if (btnP) { btnP.classList.remove('active'); btnP.setAttribute('aria-pressed', 'false'); }
 
   modalHeaderTitle.innerHTML = `
     <span>Colophon · Let's Collaborate</span>
@@ -2744,7 +3512,7 @@ function _clearModalHash() {
 
 function setPageInert(on) {
   Array.from(document.body.children).forEach(el => {
-    if (el === modalBackdrop || el.id === 'lightbox' || el.id === 'toast' || el.tagName === 'SCRIPT') return;
+    if (el === modalBackdrop || el.id === 'idOverlay' || el.id === 'btnProfile' || el.id === 'lightbox' || el.id === 'toast' || el.tagName === 'SCRIPT') return;
     el.inert = on;
   });
 }
@@ -2768,13 +3536,12 @@ function closeModal(fromPopState = false) {
   state.modalId = null;
   modalBackdrop.classList.remove('open');
   modalBackdrop.setAttribute('aria-hidden', 'true');
+  if (idOverlay.classList.contains('open')) _retractIdCard(false);
   setPageInert(false);
   // Stop any playing YouTube iframe audio immediately on close
   modalBody.innerHTML = '';
   const btnP = document.getElementById('btnProfile');
-  const btnC = document.getElementById('btnContact');
-  btnP.classList.remove('active'); btnP.setAttribute('aria-pressed', 'false');
-  btnC.classList.remove('active'); btnC.setAttribute('aria-pressed', 'false');
+  if (btnP) { btnP.classList.remove('active'); btnP.setAttribute('aria-pressed', 'false'); }
   if (wasOpen && !fromPopState) _clearModalHash();
   if (_lastFocusedEl && typeof _lastFocusedEl.focus === 'function') {
     _lastFocusedEl.focus({ preventScroll: true });
@@ -2797,7 +3564,8 @@ function applyHashRoute() {
   if (route === 'profile') {
     openProfileModal();
   } else if (route === 'contact') {
-    openContactModal();
+    openProfileModal();
+    setTimeout(() => { if (state.modal === 'profile' && !idPhys.flipped) _toggleIdFlip(); }, 180);
   } else {
     const matchIdx = PROJECTS.findIndex(p => p.id === route);
     if (matchIdx >= 0) {
@@ -2823,8 +3591,46 @@ document.getElementById('btnViewProjects').addEventListener('click', goShelfPage
 document.getElementById('btnHomeTitle').addEventListener('click', goHomePage2);
 document.getElementById('btnPrev').addEventListener('click', () => setActive(state.activeIdx - 1));
 document.getElementById('btnNext').addEventListener('click', () => setActive(state.activeIdx + 1));
-document.getElementById('btnProfile').addEventListener('click', openProfileModal);
-document.getElementById('btnContact').addEventListener('click', openContactModal);
+const bmBtn = document.getElementById('btnProfile');
+let bmDragging = false, bmStartY = 0, bmPull = 0, bmMoved = false;
+
+bmBtn.addEventListener('pointerdown', (e) => {
+  bmDragging = true;
+  bmMoved = false;
+  bmStartY = e.clientY;
+  bmPull = 0;
+  bmBtn.classList.add('dragging');
+  try { bmBtn.setPointerCapture(e.pointerId); } catch (_) {}
+});
+
+bmBtn.addEventListener('pointermove', (e) => {
+  if (!bmDragging) return;
+  const dy = e.clientY - bmStartY;
+  if (Math.abs(dy) > 5) bmMoved = true;
+  bmPull = Math.max(-30, Math.min(140, dy * 0.8));
+  if (window.innerWidth > 720) bmBtn.style.height = `${(bmBtn.classList.contains('active') ? 270 : 190) + bmPull}px`;
+});
+
+function _endBookmarkPull() {
+  if (!bmDragging) return;
+  bmDragging = false;
+  bmBtn.classList.remove('dragging');
+  bmBtn.style.height = '';
+  if (state.modal === 'profile') {
+    if (!bmMoved || bmPull < -10) closeModal(false);
+  } else {
+    if (!bmMoved || bmPull > 18) openProfileModal();
+  }
+}
+bmBtn.addEventListener('pointerup', _endBookmarkPull);
+bmBtn.addEventListener('pointercancel', _endBookmarkPull);
+bmBtn.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' || e.key === ' ') {
+    e.preventDefault();
+    if (state.modal === 'profile') closeModal(false);
+    else openProfileModal();
+  }
+});
 document.getElementById('btnCloseModal').addEventListener('click', () => closeModal(false));
 
 modalBackdrop.addEventListener('click', (e) => {
