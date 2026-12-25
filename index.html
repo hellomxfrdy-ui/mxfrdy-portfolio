@@ -1568,6 +1568,8 @@
   body.building > header, body.building .hero-books-3d, body.building .nav-pill-bar,
   body.building #btnViewProjects { opacity: 0 !important; pointer-events: none !important; transition: none !important; }
   body.building .hero-wordmark-sharp { opacity: 0; }
+  body.building .bookmark-pull { opacity: 0 !important; pointer-events: none !important; transition: none !important; }
+  .bookmark-pull:not(.active):not(.dragging) { z-index: 45; }
   .hero-wordmark-sharp { transition: opacity .35s ease; }
   #buildLayer { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 40; pointer-events: none; overflow: hidden; transition: opacity .4s ease; }
 
@@ -2079,7 +2081,7 @@
 <!-- Page 2: Centered MXFRDY + View Projects outlined pill button -->
 <div class="hero-wordmark-wrap" id="heroWrap">
   <div class="hero-wordmark-stack" id="wordmarkStack">
-    <img class="hero-wordmark-img hero-wordmark-sharp" src="assets/hero-wordmark.webp" decoding="async" fetchpriority="high" alt="MXFRDY">
+    <img class="hero-wordmark-img hero-wordmark-sharp" src="assets/hero-wordmark.svg" decoding="async" fetchpriority="high" alt="MXFRDY">
   </div>
   <button class="proto-pill-btn" id="btnViewProjects" type="button">View Projects</button>
 </div>
@@ -2327,9 +2329,11 @@ const PROJECTS = [
     coverImg: "assets/majemuk-cover.webp", previewImg: "assets/majemuk-preview.webp",
     description: 'Comprehensive visual identity for Majemuk Creative in Bintaro, Jakarta Selatan — built around bold royal-blue dithered textures, geometric emblem marks, lanyards, ID cards, business stationery, and editorial print collateral.',
     pages: [
-      { img: "assets/majemuk-page-1.webp", label: 'Logo & Emblem System' },
-      { img: "assets/majemuk-page-2.webp", label: 'ID Badges, Lanyard & Business Cards' },
-      { img: "assets/majemuk-page-3.webp", label: 'Stickers & Editorial Poster' }
+      { img: "assets/majemuk-page-1.webp", label: 'Brand Identity Showcase' },
+      { img: "assets/majemuk-page-2.webp", label: 'ID Badges & Lanyards' },
+      { img: "assets/majemuk-page-3.webp", label: 'Business Card Stationery' },
+      { img: "assets/majemuk-page-4.webp", label: 'Editorial Prints & Campaign' },
+      { img: "assets/majemuk-page-5.webp", label: 'Logo Colorway System' }
     ],
     links: []
   },
@@ -2340,12 +2344,13 @@ const PROJECTS = [
     subtitle: 'Tax Consulting Identity', year: '2024',
     spineBg: '#1f4d3b', spineFg: '#f2ead4',
     coverImg: "assets/palem-cover.webp", previewImg: "assets/palem-preview.webp",
-    description: 'Brand identity for Palem Consulting ("Make Tax Easy Task"), pairing an origami-inspired emerald emblem with dark charcoal stationery, laptop stickers, office feature walls, and architectural storefront window graphics.',
+    description: 'Brand identity for Palem Consulting ("Make Tax Easy Task"), pairing the official origami-inspired emerald logo system (8 lockups across 4 colorways) with refreshed dark charcoal stationery, die-cut laptop stickers, office feature walls, and architectural storefront window graphics.',
     pages: [
-      { img: "assets/palem-page-1.webp", label: 'Primary Wordmark & Symbol' },
-      { img: "assets/palem-page-2.webp", label: 'Stationery & Print System' },
-      { img: "assets/palem-page-3.webp", label: 'Merchandise & Office Wall Graphic' },
-      { img: "assets/palem-page-4.webp", label: 'Storefront Window Display' }
+      { img: "assets/palem-page-1.webp", label: 'Primary Wordmark & Symbol', sub: 'Official 4× Bright Green Lockup' },
+      { img: "assets/palem-page-2.webp", label: 'Stationery & Print System', sub: 'Folder · Notebook · Business Card · Silver Card' },
+      { img: "assets/palem-page-3.webp", label: 'Merchandise & Office Wall Graphic', sub: 'Die-Cut Laptop Stickers & Feature Wall' },
+      { img: "assets/palem-page-4.webp", label: 'Storefront Window Display', sub: 'Frosted Emerald Glass & Triple-Repeat Mark' },
+      { img: "assets/palem-page-5.webp", label: 'Logo Lockup Matrix & Palette', sub: '8 Official Variants · 4 Colorways' }
     ],
     links: []
   },
@@ -2358,8 +2363,15 @@ const PROJECTS = [
     coverImg: "assets/sibakong-cover.webp", previewImg: "assets/sibakong-preview.webp",
     description: 'Retro Hong Kong-style halal noodle brand campaign for Sibakong Bakmie. Rich crimson sun-ray backdrops, ornamental gold borders, food highlights, halal certification posts, and multi-outlet operational schedules.',
     pages: [
-      { img: "assets/sibakong-page-1.webp", label: 'Brand Showcase & Instagram Feed' },
-      { img: "assets/sibakong-page-2.webp", label: 'Campaign Grid & Outlet Cards' }
+      { img: "assets/sibakong-page-1.webp", label: 'Brand Identity & Instagram Mockup' },
+      { img: "assets/sibakong-page-2.webp", label: 'Campaign Grid — 12 Selected Works' },
+      { img: "assets/sibakong-page-3.webp", label: 'Featured Post & New Menu Highlights' },
+      { img: "assets/sibakong-art-wheel.webp", label: 'Six-Bowl Hero Showcase' },
+      { img: "assets/sibakong-art-showcase.webp", label: 'Nikmat Jamur & Bakso Flatlay' },
+      { img: "assets/sibakong-art-mantou.webp", label: 'New Menu — Mantou Hongkong' },
+      { img: "assets/sibakong-art-milktea.webp", label: 'New Teh Susu Launch' },
+      { img: "assets/sibakong-art-pangsit.webp", label: 'Pangsit Special Halal' },
+      { img: "assets/sibakong-art-hours.webp", label: 'Multi-Outlet Operational Hours' }
     ],
     links: []
   },
@@ -2367,13 +2379,17 @@ const PROJECTS = [
     id: 'tapak', index: '04', roman: 'IV',
     title: 'Sate Tapak Sakti', spineTitle: 'Tapak Sakti', coverTitle: 'TAPAK SAKTI',
     category: 'social', categoryLabel: 'Social Media Design', categoryShort: 'SOCIAL',
-    subtitle: 'Sate Maranggi Social Grid', year: '2024',
+    subtitle: 'Sate Maranggi Social Grid', year: '2023–2024',
     spineBg: '#5c3526', spineFg: '#f7e5c6',
     coverImg: "assets/tapak-cover.webp", previewImg: "assets/tapak-preview.webp",
-    description: 'Fiery, high-energy social media system for Sate Maranggi Tapak Sakti (@satetapaksakti), highlighting charcoal flame imagery, bold hand-lettered promo headlines, bundle packs, and bottled sauce campaigns.',
+    description: 'Fiery, high-energy social media system for Sate Maranggi Tapak Sakti (@satetapaksakti), featuring a refreshed Instagram profile & story mockup, all 12 final campaign artboards, real-caption feed post mockups, charcoal flame visuals, bundle packs, and bottled Bumbu Jawara sauce campaigns.',
     pages: [
-      { img: "assets/tapak-page-1.webp", label: 'Identity & Profile Preview' },
-      { img: "assets/tapak-page-2.webp", label: 'Promotional Feed & Packaging' }
+      { img: "assets/tapak-page-1.webp", label: 'Instagram Profile & Story Mockup', sub: '@satetapaksakti · Refreshed System' },
+      { img: "assets/tapak-page-2.webp", label: 'Complete 12-Post Feed Archive', sub: 'EP Final · 12 × 1080×1080 Artboards' },
+      { img: "assets/tapak-page-3.webp", label: 'Feed Post & Packaging Mockup', sub: 'Real Copy · Bundle & Bumbu Spotlight' },
+      { img: "assets/tapak-art-02.webp", label: 'Paketan Sakti — Grilling Kit', sub: '50 Tusuk Sate · Artboard 2' },
+      { img: "assets/tapak-art-08.webp", label: 'Jawaranya Bumbu', sub: 'Bottled Sauce Campaign · Artboard 8' },
+      { img: "assets/tapak-art-11.webp", label: 'Selalu Sakti Buat Kamu!', sub: 'Hero Dish Visual · Artboard 11' }
     ],
     links: []
   },
@@ -2381,15 +2397,24 @@ const PROJECTS = [
     id: 'jago', index: '05', roman: 'V',
     title: 'Panci Jago', spineTitle: 'Panci Jago', coverTitle: 'PANCI JAGO',
     category: 'social', categoryLabel: 'Social Media Design', categoryShort: 'SOCIAL',
-    subtitle: 'Cookware Social Content', year: '2024',
+    subtitle: 'Cookware Social & Motion', year: '2023–2024',
     spineBg: '#304b69', spineFg: '#f3ebd8',
     coverImg: "assets/jago-cover.webp", previewImg: "assets/jago-preview.webp",
-    description: 'Clean, product-forward social media visuals for cookware brand Panci Jago — combining crisp studio cookware renders, bold navy typography, sweeping red ribbons, and seasonal greeting templates.',
+    description: 'Product-forward social media system and motion graphics for cookware brand Panci Jago (Baim Wong Brand) — uniting a refreshed @pancijago Instagram profile & story mockup, a seamless 3-slide product banner (Stir Wok White Marble 28 CM, Panci Andalan Si Jago, Semi Pressure Pot 8 L), seven campaign feed artboards, and two promotional motion graphic cuts.',
     pages: [
-      { img: "assets/jago-page-1.webp", label: 'Brand Feed & Story Format' },
-      { img: "assets/jago-page-2.webp", label: 'Product & Seasonal Carousel Posts' }
+      { img: "assets/jago-page-1.webp", label: 'Instagram Profile & Story Mockup', sub: '@pancijago · Refreshed Brand Layout' },
+      { img: "assets/jago-triptych.webp", label: 'Seamless 3-Slide Product Banner', sub: 'Stir Wok 28 CM · Hero · Pressure Pot 8 L' },
+      { img: "assets/jago-page-2.webp", label: 'Campaign Feed Grid (4×2)', sub: 'All 7 Artboard Posts & Brand Summary' },
+      { img: "assets/jago-prod-1.webp", label: 'Stir Wok — White Marble 28 CM', sub: 'Product Slide 01 · Spec Card' },
+      { img: "assets/jago-prod-2.webp", label: 'Panci Andalan Si Jago', sub: 'Product Slide 02 · Center Hero' },
+      { img: "assets/jago-prod-3.webp", label: 'Semi Pressure Pot — 8 Liter', sub: 'Product Slide 03 · Stainless Steel' },
+      { img: "assets/jago-art-1.webp", label: 'Hadapi Semua Masakan Dengan Si Jago!', sub: 'Campaign Key Visual · Artboard 1' },
+      { img: "assets/jago-art-6.webp", label: 'Jalani Aktivitasmu Dengan Jago', sub: 'Pastel Cookware Lineup · Artboard 6' }
     ],
-    links: []
+    links: [
+      { label: 'Motion Panci Jago (Audio)', url: 'https://drive.google.com/file/d/1zdLAHNicJEZXydEN7X4Nf0KvTEwPWknb/view?usp=drivesdk', thumb: 'assets/jago-video-audio.webp' },
+      { label: 'Motion Panci Jago (No Audio)', url: 'https://drive.google.com/file/d/1fuqM4aS8QZQgBg3Lp2TI1pS0iP8IsLfw/view?usp=drivesdk', thumb: 'assets/jago-video-silent.webp' }
+    ]
   },
   {
     id: 'amerta', index: '06', roman: 'VI',
@@ -2577,6 +2602,7 @@ const PROJECTS = [
   }
 ];
 
+const ROLES = { majemuk: 'Lead designer (main person in charge)', palem: 'Lead designer (main person in charge)' };
 const STORIES = {
  "majemuk": [
   "Give Majemuk Creative a recognisable identity across print and merchandise.",
@@ -2584,9 +2610,9 @@ const STORIES = {
   "Logo system, ID cards, lanyards, business stationery, stickers, poster."
  ],
  "palem": [
-  "Create an identity for a tax consultancy built around the line “Make Tax Easy Task”.",
-  "An origami-inspired emerald emblem set against dark charcoal.",
-  "Wordmark, stationery, laptop stickers, office wall and storefront graphics."
+  "Refresh Palem Consulting's tax consultancy identity (“Make Tax Easy Task”) using the official 4× logo archive.",
+  "Origami-inspired emerald emblem across Bright Green, Dark Green, White, and Black paired with matte charcoal and architectural glass.",
+  "Primary lockup, regenerated stationery flat-lay, laptop stickers & office wall, storefront window display, and official logo lockup matrix."
  ],
  "sibakong": [
   "Promote a halal noodle brand with several outlets on Instagram.",
@@ -2594,14 +2620,14 @@ const STORIES = {
   "Feed posts, food highlights, halal certification posts, outlet schedules."
  ],
  "tapak": [
-  "Build a social media look for a Sate Maranggi brand and its promos.",
-  "Charcoal flame imagery and bold hand-lettered headlines.",
-  "Profile visuals, promo posts, bundle pack and bottled sauce campaigns."
+  "Build a bold social media identity for Sate Maranggi Tapak Sakti (@satetapaksakti) across teaser, launch, and promo posts.",
+  "Charcoal flame imagery, deep ember reds, and hand-lettered headlines paired with cohesive dark-mode IG mockups.",
+  "Refreshed profile & story mockup, all 12 EP Final campaign artboards, real-caption feed close-ups, Paketan Sakti, Bundle Set, and Bumbu Jawara visuals."
  ],
  "jago": [
-  "Present Panci Jago cookware clearly on social media.",
-  "Product-forward layouts with navy type and red ribbons.",
-  "Feed and story formats, product carousels, seasonal greetings."
+  "Build a cohesive social media and motion identity for Panci Jago (Baim Wong Brand) cookware.",
+  "Deep navy typography, gold ornate frames, sweeping red ribbons, and clean studio product cutouts across connected grid rows.",
+  "Updated @pancijago IG profile & story mockup, 3-slide seamless product banner, 7 campaign feed artboards, and 2 motion graphic videos."
  ],
  "amerta": [
   "Give a property developer in Sukabumi a consistent editorial feed.",
@@ -3081,10 +3107,17 @@ function openProjectModal(projectId) {
       actionParts.push(`<a class="pill-action-ghost" href="${escapeAttr(y.url)}" target="_blank" rel="noopener">Open on YouTube ↗</a>`);
     });
   }
+  let firstDriveAdded = false;
   otherLinks.forEach(l => {
-    if (/drive\.google\.com\/file\/d\//.test(l.url)) {
-      actionParts.push(`<button class="pill-action" type="button" data-play-drive-primary>▶ Play Video Here</button>`);
-      actionParts.push(`<a class="pill-action-ghost" href="${escapeAttr(l.url)}" target="_blank" rel="noopener">Open in Google Drive ↗</a>`);
+    const dMatch = l.url.match(/drive\.google\.com\/file\/d\/([\w-]+)/);
+    if (dMatch) {
+      const dId = dMatch[1];
+      if (!firstDriveAdded) {
+        actionParts.push(`<button class="pill-action" type="button" data-play-drive-primary="${dId}">▶ Play Video Here</button>`);
+        firstDriveAdded = true;
+      }
+      const extLabel = otherLinks.length > 1 ? `${escapeAttr(l.label)} ↗` : 'Open in Google Drive ↗';
+      actionParts.push(`<a class="pill-action-ghost" href="${escapeAttr(l.url)}" target="_blank" rel="noopener">${extLabel}</a>`);
     } else {
       actionParts.push(`<a class="pill-action" href="${escapeAttr(l.url)}" target="_blank" rel="noopener">▶ ${escapeAttr(l.label)}</a>`);
     }
@@ -3150,14 +3183,17 @@ function openProjectModal(projectId) {
 
   const previewLbIdx = lbIndexBySrc.has(p.previewImg) ? lbIndexBySrc.get(p.previewImg) : 0;
 
-  const driveIds = otherLinks.map(l => (l.url.match(/drive\.google\.com\/file\/d\/([\w-]+)/) || [])[1]).filter(Boolean);
-  const driveHtml = driveIds.map(id => `
+  const driveItems = otherLinks.map(l => {
+    const id = (l.url.match(/drive\.google\.com\/file\/d\/([\w-]+)/) || [])[1];
+    return id ? { id, label: l.label || p.title, url: l.url, thumb: l.thumb || p.previewImg } : null;
+  }).filter(Boolean);
+  const driveHtml = driveItems.map(item => `
     <div class="video-card">
-      <div class="video-stage" data-drive-stage="${id}">
-        <button class="video-facade" type="button" data-play-drive="${id}" aria-label="Play ${escapeAttr(p.title)} video">
-          <img src="${p.previewImg}" alt="" style="object-fit:contain">
+      <div class="video-stage" data-drive-stage="${item.id}">
+        <button class="video-facade" type="button" data-play-drive="${item.id}" aria-label="Play ${escapeAttr(item.label)}">
+          <img src="${escapeAttr(item.thumb)}" alt="${escapeAttr(item.label)}" style="object-fit:${item.thumb !== p.previewImg ? 'cover' : 'contain'}">
           <span class="video-play-btn" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5l9.5 5.5L4 13.5V2.5z"/></svg></span>
-          <span class="video-play-label">Click to play video</span>
+          <span class="video-play-label">Click to play · ${escapeAttr(item.label)}</span>
         </button>
       </div>
     </div>`).join('');
@@ -3171,7 +3207,7 @@ function openProjectModal(projectId) {
       <div>
         <div class="cover-showcase-label">Original Full-Color Preview · Volume ${p.roman}</div>
         <p class="project-desc">${p.description}</p>
-        <dl class="story">${['The brief','Approach','Deliverables'].map((h, i) => `<dt>${h}</dt><dd>${STORIES[p.id][i]}</dd>`).join('')}</dl>
+        <dl class="story">${ROLES[p.id] ? `<dt>My role</dt><dd>${ROLES[p.id]}</dd>` : ''}${['The brief','Approach','Deliverables'].map((h, i) => `<dt>${h}</dt><dd>${STORIES[p.id][i]}</dd>`).join('')}</dl>
         <p class="ai-modal-note">*Shelf book cover is an AI-generated placeholder illustration; click any image to view fullscreen.</p>
         ${linksHtml ? '<div style="margin-top:14px">' + linksHtml + '</div>' : ''}
       </div>
@@ -3189,16 +3225,18 @@ function openProjectModal(projectId) {
   });
 
   // Google Drive player: swap the thumbnail for the Drive preview on click
-  const playDrive = (scroll) => {
-    const stage = modalBody.querySelector('[data-drive-stage]');
+  const playDrive = (id, scroll) => {
+    const stage = id
+      ? modalBody.querySelector(`[data-drive-stage="${id}"]`)
+      : modalBody.querySelector('[data-drive-stage]');
     if (!stage) return;
     if (scroll) stage.scrollIntoView({ behavior: 'smooth', block: 'center' });
     if (!stage.querySelector('iframe')) {
       stage.innerHTML = `<iframe src="https://drive.google.com/file/d/${stage.dataset.driveStage}/preview" title="${escapeAttr(p.title)} video" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
     }
   };
-  modalBody.querySelectorAll('[data-play-drive]').forEach(b => b.addEventListener('click', () => playDrive(false)));
-  modalBody.querySelectorAll('[data-play-drive-primary]').forEach(b => b.addEventListener('click', () => playDrive(true)));
+  modalBody.querySelectorAll('[data-play-drive]').forEach(b => b.addEventListener('click', () => playDrive(b.dataset.playDrive, false)));
+  modalBody.querySelectorAll('[data-play-drive-primary]').forEach(b => b.addEventListener('click', () => playDrive(b.dataset.playDrivePrimary, true)));
 
   // Wire inline YouTube play facades
   const activateVideo = (vIdx, shouldScroll) => {
@@ -4162,7 +4200,7 @@ if (window.location.hash) {
 (() => {
   const body = document.body;
   if (!body.classList.contains('building')) return;
-  const GLYPHS = ["M617.9,483.5c19,1.7,36,1.1,56.4-.6,4-.3,5.4,1.7,4.5,5.7l-1.1,6.8c-.9,4-2.8,5.7-6.8,5.7-11.1,0-14.7,9.4-17.3,22.4-3.7,19-10.5,52.7-13.6,71.7-3.1,18.4-9.1,51.9-11.6,70-2,12.8-2,22.4,9.4,22.4s5.4,1.7,4.8,5.7l-1.4,6.8c-.6,4-2.6,5.7-6.5,5.7-21.5-2-42.5-2-64.6,0-2,0-5.7-.6-4.8-5.7l1.4-6.8c.6-4,2.6-5.7,6.5-5.7,10.8,0,14.7-9.4,17.3-22.4l14.7-78.8c2.3-12.2,7.9-44.8,10.5-62.9v-.8l-99.2,178.5h-6.2l-41.1-178.5c-5.1,24.9-10.2,49-15,76.2-5.7,32.6-9.6,55.5-11.1,66.3-2,12.8-2,22.4,15.6,22.4s5.4,1.7,4.8,5.7l-1.4,6.8c-.6,4-2.5,5.7-6.5,5.7-21-2-41.9-2-63.5,0-2,0-5.7-.6-4.8-5.7l1.4-6.8c.6-4,2.5-5.7,6.5-5.7,14.2,0,21.5-9.4,24.1-22.4,3.7-18.1,10.2-51.6,13.3-70,3.4-19,9.4-52.7,11.9-71.7,2-12.2-6.2-25.2-42.5-25.2s-82.7,33.2-82.7,75.7,14.5,40,33.2,40,25.5-11.9,25.5-22.4-1.1-7.1-4-8.8c11.6-15,35.1-7.9,31.7,14.7-3.7,20.4-28.6,31.5-54.4,31.5s-66-23.2-66-60.1c0-55.3,60.9-88.4,117.9-88.4s50.4,6.8,89.5,2.6c3.7-.6,7.7,1.4,8.5,4.8l30.3,136.9,78.2-136.9c2.3-4.3,5.1-4.5,8.2-4.3Z", "M708,564c-7.9-12.8-14.2-18.7-23-18.7s-5.7-1.7-5.1-5.7l1.1-6.8c.6-4,2-5.7,6.2-5.7,16.4,1.1,51.6,2,70.8,0,2.3,0,5.7.6,5.1,5.7l-1.1,6.8c-.6,4-2.3,5.7-6.5,5.7-13.3,0-12.5,11.9-9.6,18.4l13.9,36,26.6-36.6c8.5-10.8,6.5-17.9-6.5-17.9s-5.1-1.7-3.4-5.7l2.5-6.8c2.3-4,4.5-5.7,8.5-5.7,21.8,2,35.4,2,58.1,0,2.3,0,5.7.6,4.8,5.7l-1.7,6.8c-.9,4-3.4,5.7-7.4,5.7-13.9,0-24.7,11.3-35.4,23.8l-38,49.9,23.2,49.9c8.2,12.8,14.5,18.7,23.5,18.7s6,1.7,5.4,5.7l-1.1,6.8c-.6,4-2.6,5.7-6.5,5.7-19.3-1.1-51.9-2-71.7,0-2,0-5.7-.6-5.1-5.7l1.4-6.8c.6-4,2.3-5.7,6.2-5.7,13.3,0,12.5-11.9,9.9-18.4l-12.8-31.2-24.4,31.7c-8.8,10.8-6.5,17.9,6.5,17.9s4.8,1.7,3.4,5.7l-2.8,6.8c-2.3,4-4.3,5.7-8.2,5.7-22.1-2-35.7-2-57.5,0-2,0-6.5-.6-5.4-5.7l1.4-6.8c.6-4,3.4-5.7,7.4-5.7,13.3,0,24.7-11.3,35.4-23.8l36-45.3-1.7-4.5-22.7-49.9Z", "M871.8,568.3c2-13,1.4-22.4-9.4-22.4s-5.7-.6-4.8-5.7l1.4-7.4c.6-4,2.5-5.7,6.5-5.7,37.1,1.4,74,1.4,111.1,0,4-.3,6.5,1.4,8.2,5.1l13.3,44.8c2,6.2-13.6,8.8-17.3,1.7-8.2-15.9-24.1-32.9-44.8-32.9h-10.2c-11.1,0-14.5,9.4-17.3,22.4-2,9.1-6.8,30.9-7.9,38-.9,4,.6,5.7,4.5,5.7h17.9c4,0,10.5-4.2,11.6-8.8l1.1-4.3c.9-4,2.6-5.7,6.5-5.7h10.2c4,0,6,1.7,4.8,5.7-4,14.7-8.2,33.4-8.8,47.3-.6,4-2.5,5.7-6.5,5.7h-10.2c-4,0-5.7-1.7-4.8-5.7l1.1-5.1c.8-5.1-3.4-9.9-9.1-9.9h-17c-2.3,0-5.4.8-6.2,3.4v.6l-5.1,30c-1.7,12.8-.3,22.4,12.5,22.4h6.8c3.4,0,4.5,2,4,5.7l-1.4,6.8c-.6,4-2.5,5.7-6.5,5.7-23.5-2-48.5-2-72.5,0-2,0-5.7-.6-4.8-5.7l1.4-6.8c.6-4,2.6-5.7,6.5-5.7,10.8,0,14.5-9.4,17.3-22.4l7.9-38.8c2.6-14.7,8.5-47.9,9.9-58.1Z", "M1085.4,698.9c-10.8-23-13.3-26.6-26.4-58.1-2.3-5.4-.9-9.1,4.5-9.1s5.4-.3,5.7-.3c26.4-2.6,47.9-28.3,43.6-55.5-2.3-14.5-9.4-30.6-35.7-30.6s-15.6,9.4-18.1,22.4c-4.8,20.4-14.7,77.1-17.3,97.5-2,12.8-2,22.4,9.4,22.4s5.4,1.7,4.8,5.7l-1.4,6.8c-.6,4-2.6,5.7-6.5,5.7-21-2-41.9-2-63.5,0-2,0-5.7-.6-4.8-5.7l1.4-6.8c.6-4,2.6-5.7,6.5-5.7,10.8,0,14.7-9.4,17.3-22.4,4.8-20.4,14.7-77.1,17.3-97.5,2-13,1.4-22.4-9.4-22.4s-5.7-.6-4.8-5.7l1.4-6.8c.6-4,2.6-5.7,6.5-5.7,20.1,2,44.2,0,67.2,0,51.3,0,66,24.9,68.9,48.7,3.7,30.6-19,61.2-51.3,70l13.6,23c7.9,13.3,14.5,18.7,23.5,18.7s6,1.7,5.4,5.7l-1.1,6.8c-.6,4-4.3,5.7-8.2,5.7-11.1-.6-30.3-.6-39.7,0-5.4,0-7.1-3.1-8.8-6.8Z", "M1148.1,705.7c-2,0-5.7-.6-4.8-5.7l1.4-6.8c.6-4,2.6-5.7,6.5-5.7,10.8,0,14.7-9.4,17.3-22.4,4.8-20.4,14.5-77.1,17.3-97.5,1.7-13,1.4-22.4-9.4-22.4s-5.7-.6-4.8-5.7l1.4-6.8c.6-4,2.6-5.7,6.5-5.7,23.8,2,47.9,0,74.5,0,51,0,76.2,37.7,76.2,76.5s-36.3,106.5-108.2,102.3c-23.5-1.4-44.8-2.5-74-.3ZM1222,687.6h1.7c43.1,2,68.6-45.1,68.6-85.6s-13.9-56.7-44.2-56.7-22.7,9.4-25.5,22.4c-4.5,20.4-14.5,77.1-17.3,97.5-1.7,12.8-2.6,22.1,16.7,22.4Z", "M1634.3,469.4c0,20.1-24.7,41.7-79.1,41.7s-30.6-3.7-45.6-9.9c-49,49-94.9,127.5-99.7,164.1-1.7,12.8-2,22.4,9.4,22.4s5.4,1.7,4.8,5.7l-1.4,6.8c-.6,4-2.6,5.7-6.5,5.7-20.7-2-41.7-2-62.9,0-2,0-5.7-.6-4.8-5.7l1.4-6.8c.6-4,2.5-5.7,6.5-5.7,10.8,0,14.5-9.4,17.3-22.4,2-9.4,1.4-4.8,3.4-16.7.9-4,.6-7.4-.6-11.1l-27.8-73.4c-4.5-12.8-9.9-18.7-16.4-18.7s-5.4-1.7-4.5-5.7l1.7-6.8c.9-4,2.8-5.7,6.8-5.7,15.9,1.1,47.3,2,64.3,0,2,0,5.1.6,4.3,5.7l-1.7,6.8c-.9,4-2.8,5.7-6.8,5.7-12.8,0-13,11.9-11.1,18.4l15.6,48.7c1.1,3.7,2.6,4,4.5.3,26.1-52.7,52.7-94.4,79.6-124.1-60.1-34.6-117.3-96.9-168.3-96.9s-64.6,24.1-64.6,62.3,12.8,43.9,34,43.9,25.8-13,25.8-24.4-1.1-6.2-3.7-7.9c4.3-5.7,9.9-8.2,15-8.2,8.2,0,15.6,6.2,15.6,17.9,0,24.7-27.2,38.3-54.4,38.3s-65.5-24.1-65.5-61.8,58.7-81.3,108-81.3,126.7,63.2,178.5,98c25.2-21.8,50.4-33.2,76.2-33.2s52.7,16.4,52.7,34ZM1582.5,458c-15.9.3-34,9.6-52.7,24.7,11.3,5.4,22.1,8.5,32.9,8.5,26.1,0,38.3-11.3,38.3-20.7s-6.2-12.5-18.4-12.5Z"];
+  const GLYPHS = ["M617.9,483.5c19,1.7,36,1.1,56.4-.6,4-.3,5.4,1.7,4.5,5.7l-1.1,6.8c-.9,4-2.8,5.7-6.8,5.7-11.1,0-14.7,9.4-17.3,22.4-3.7,19-10.5,52.7-13.6,71.7-3.1,18.4-9.1,51.9-11.6,70-2,12.8-2,22.4,9.4,22.4s5.4,1.7,4.8,5.7l-1.4,6.8c-.6,4-2.6,5.7-6.5,5.7-21.5-2-42.5-2-64.6,0-2,0-5.7-.6-4.8-5.7l1.4-6.8c.6-4,2.6-5.7,6.5-5.7,10.8,0,14.7-9.4,17.3-22.4l14.7-78.8c2.3-12.2,7.9-44.8,10.5-62.9v-.8l-99.2,178.5h-6.2l-41.1-178.5c-5.1,24.9-10.2,49-15,76.2-5.7,32.6-9.6,55.5-11.1,66.3-2,12.8-2,22.4,15.6,22.4s5.4,1.7,4.8,5.7l-1.4,6.8c-.6,4-2.5,5.7-6.5,5.7-21-2-41.9-2-63.5,0-2,0-5.7-.6-4.8-5.7l1.4-6.8c.6-4,2.5-5.7,6.5-5.7,14.2,0,21.5-9.4,24.1-22.4,3.7-18.1,10.2-51.6,13.3-70,3.4-19,9.4-52.7,11.9-71.7,2-12.2-6.2-25.2-42.5-25.2s-82.7,33.2-82.7,75.7,14.5,40,33.2,40,25.5-11.9,25.5-22.4c-2-19,30-19,27.7,5.9-3.7,20.4-28.6,31.5-54.4,31.5s-66-23.2-66-60.1c0-55.3,60.9-88.4,117.9-88.4s50.4,6.8,89.5,2.6c3.7-.6,7.7,1.4,8.5,4.8l30.3,136.9,78.2-136.9c2.3-4.3,5.1-4.5,8.2-4.3Z", "M708,564c-7.9-12.8-14.2-18.7-23-18.7s-5.7-1.7-5.1-5.7l1.1-6.8c.6-4,2-5.7,6.2-5.7,16.4,1.1,51.6,2,70.8,0,2.3,0,5.7.6,5.1,5.7l-1.1,6.8c-.6,4-2.3,5.7-6.5,5.7-13.3,0-12.5,11.9-9.6,18.4l13.9,36,26.6-36.6c8.5-10.8,6.5-17.9-6.5-17.9s-5.1-1.7-3.4-5.7l2.5-6.8c2.3-4,4.5-5.7,8.5-5.7,21.8,2,35.4,2,58.1,0,2.3,0,5.7.6,4.8,5.7l-1.7,6.8c-.9,4-3.4,5.7-7.4,5.7-13.9,0-24.7,11.3-35.4,23.8l-38,49.9,23.2,49.9c8.2,12.8,14.5,18.7,23.5,18.7s6,1.7,5.4,5.7l-1.1,6.8c-.6,4-2.6,5.7-6.5,5.7-19.3-1.1-51.9-2-71.7,0-2,0-5.7-.6-5.1-5.7l1.4-6.8c.6-4,2.3-5.7,6.2-5.7,13.3,0,12.5-11.9,9.9-18.4l-12.8-31.2-24.4,31.7c-8.8,10.8-6.5,17.9,6.5,17.9s4.8,1.7,3.4,5.7l-2.8,6.8c-2.3,4-4.3,5.7-8.2,5.7-22.1-2-35.7-2-57.5,0-2,0-6.5-.6-5.4-5.7l1.4-6.8c.6-4,3.4-5.7,7.4-5.7,13.3,0,24.7-11.3,35.4-23.8l36-45.3-1.7-4.5-22.7-49.9Z", "M871.8,568.3c2-13,1.4-22.4-9.4-22.4s-5.7-.6-4.8-5.7l1.4-7.4c.6-4,2.5-5.7,6.5-5.7,37.1,1.4,74,1.4,111.1,0,4-.3,6.5,1.4,8.2,5.1l13.3,44.8c2,6.2-13.6,8.8-17.3,1.7-8.2-15.9-24.1-32.9-44.8-32.9h-10.2c-11.1,0-14.5,9.4-17.3,22.4-2,9.1-6.8,30.9-7.9,38-.9,4,.6,5.7,4.5,5.7h17.9c4,0,10.5-4.2,11.6-8.8l1.1-4.3c.9-4,2.6-5.7,6.5-5.7h10.2c4,0,6,1.7,4.8,5.7-4,14.7-8.2,33.4-8.8,47.3-.6,4-2.5,5.7-6.5,5.7h-10.2c-4,0-5.7-1.7-4.8-5.7l1.1-5.1c.8-5.1-3.4-9.9-9.1-9.9h-17c-2.3,0-5.4.8-6.2,3.4v.6l-5.1,30c-1.7,12.8-.3,22.4,12.5,22.4h6.8c3.4,0,4.5,2,4,5.7l-1.4,6.8c-.6,4-2.5,5.7-6.5,5.7-23.5-2-48.5-2-72.5,0-2,0-5.7-.6-4.8-5.7l1.4-6.8c.6-4,2.6-5.7,6.5-5.7,10.8,0,14.5-9.4,17.3-22.4l7.9-38.8c2.6-14.7,8.5-47.9,9.9-58.1Z", "M1085.4,698.9c-10.8-23-13.3-26.6-26.4-58.1-2.3-5.4-.9-9.1,4.5-9.1s5.4-.3,5.7-.3c26.4-2.6,47.9-28.3,43.6-55.5-2.3-14.5-9.4-30.6-35.7-30.6s-15.6,9.4-18.1,22.4c-4.8,20.4-14.7,77.1-17.3,97.5-2,12.8-2,22.4,9.4,22.4s5.4,1.7,4.8,5.7l-1.4,6.8c-.6,4-2.6,5.7-6.5,5.7-21-2-41.9-2-63.5,0-2,0-5.7-.6-4.8-5.7l1.4-6.8c.6-4,2.6-5.7,6.5-5.7,10.8,0,14.7-9.4,17.3-22.4,4.8-20.4,14.7-77.1,17.3-97.5,2-13,1.4-22.4-9.4-22.4s-5.7-.6-4.8-5.7l1.4-6.8c.6-4,2.6-5.7,6.5-5.7,20.1,2,44.2,0,67.2,0,51.3,0,66,24.9,68.9,48.7,3.7,30.6-19,61.2-51.3,70l13.6,23c7.9,13.3,14.5,18.7,23.5,18.7s6,1.7,5.4,5.7l-1.1,6.8c-.6,4-4.3,5.7-8.2,5.7-11.1-.6-30.3-.6-39.7,0-5.4,0-7.1-3.1-8.8-6.8Z", "M1148.1,705.7c-2,0-5.7-.6-4.8-5.7l1.4-6.8c.6-4,2.6-5.7,6.5-5.7,10.8,0,14.7-9.4,17.3-22.4,4.8-20.4,14.5-77.1,17.3-97.5,1.7-13,1.4-22.4-9.4-22.4s-5.7-.6-4.8-5.7l1.4-6.8c.6-4,2.6-5.7,6.5-5.7,23.8,2,47.9,0,74.5,0,51,0,76.2,37.7,76.2,76.5s-36.3,106.5-108.2,102.3c-23.5-1.4-44.8-2.5-74-.3ZM1222,687.6h1.7c43.1,2,68.6-45.1,68.6-85.6s-13.9-56.7-44.2-56.7-22.7,9.4-25.5,22.4c-4.5,20.4-14.5,77.1-17.3,97.5-1.7,12.8-2.6,22.1,16.7,22.4Z", "M1634.3,469.4c0,20.1-24.7,41.7-79.1,41.7c-55,9-130,104-145.3,154.2-1.7,12.8-2,22.4,9.4,22.4s5.4,1.7,4.8,5.7l-1.4,6.8c-.6,4-2.6,5.7-6.5,5.7-20.7-2-41.7-2-62.9,0-2,0-5.7-.6-4.8-5.7l1.4-6.8c.6-4,2.5-5.7,6.5-5.7,10.8,0,14.5-9.4,17.3-22.4,2-9.4,1.4-4.8,3.4-16.7.9-4,.6-7.4-.6-11.1l-27.8-73.4c-4.5-12.8-9.9-18.7-16.4-18.7s-5.4-1.7-4.5-5.7l1.7-6.8c.9-4,2.8-5.7,6.8-5.7,15.9,1.1,47.3,2,64.3,0,2,0,5.1.6,4.3,5.7l-1.7,6.8c-.9,4-2.8,5.7-6.8,5.7-12.8,0-13,11.9-11.1,18.4l15.6,48.7c1.1,3.7,2.6,4,4.5.3,26.1-52.7,52.7-94.4,79.6-124.1-60.1-34.6-117.3-96.9-168.3-96.9s-64.6,24.1-64.6,62.3,12.8,43.9,34,43.9,25.8-13,25.8-24.4c-1-9,4-16.1,11.3-16.1,8.2,0,15.6,6.2,15.6,17.9,0,24.7-27.2,38.3-54.4,38.3s-65.5-24.1-65.5-61.8,58.7-81.3,108-81.3,126.7,63.2,178.5,98c25.2-21.8,50.4-33.2,76.2-33.2s52.7,16.4,52.7,34ZM1582.5,458c-15.9.3-34,9.6-52.7,24.7,11.3,5.4,22.1,8.5,32.9,8.5,26.1,0,38.3-11.3,38.3-20.7s-6.2-12.5-18.4-12.5Z"];
   const NS = 'http://www.w3.org/2000/svg';
   const img = document.querySelector('.hero-wordmark-sharp');
   const layer = document.createElementNS(NS, 'svg');
@@ -4260,13 +4298,12 @@ if (window.location.hash) {
     const art = el('g', {}, layer);
     const letters = GLYPHS.map(d => el('path', { d, fill: '#0000ff', 'fill-opacity': 0, stroke: '#0000ff' }, art));
 
-    // Map the SVG glyphs exactly onto the real wordmark image (8px padding in a 1200x314 bitmap)
+    // Same viewBox as assets/hero-wordmark.svg, so intro and resting logo line up exactly
     const boxes = letters.map(p => p.getBBox());
     const minX = Math.min(...boxes.map(b => b.x)), maxX = Math.max(...boxes.map(b => b.x + b.width));
     const minY = Math.min(...boxes.map(b => b.y)), maxY = Math.max(...boxes.map(b => b.y + b.height));
-    const k = r.width / 1200;
-    const s = 1185 * k / (maxX - minX);
-    const tx = r.left + 8 * k - minX * s, ty = r.top + 8 * k - minY * s;
+    const s = r.width / 1371.864;
+    const tx = r.left - 273.868 * s, ty = r.top - 358.025 * s;
     art.setAttribute('transform', `translate(${tx} ${ty}) scale(${s})`);
     const X = v => tx + v * s, Y = v => ty + v * s;
 
@@ -4381,7 +4418,7 @@ if (window.location.hash) {
     function reveal() {
       revealed = true;
       body.classList.remove('building');
-      document.querySelectorAll('body > header, #btnViewProjects, .nav-pill-bar').forEach(n =>
+      document.querySelectorAll('body > header, #btnViewProjects, .nav-pill-bar, .bookmark-pull').forEach(n =>
         n.animate([{ opacity: 0 }, { opacity: getComputedStyle(n).opacity }], { duration: 700, easing: 'ease-out' }));
       document.querySelectorAll('.h3d-slot').forEach((n, i) => {
         const b = n.getBoundingClientRect(), side = b.left + b.width / 2 < W / 2 ? -1 : 1;
