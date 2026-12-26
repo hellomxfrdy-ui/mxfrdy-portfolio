@@ -917,6 +917,13 @@
     letter-spacing: 0.04em;
   }
 
+  .caption { margin-top: 28px; }
+  .ed-signs.ed-signs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  @media (max-width: 720px) {
+    .caption { margin-top: 18px; }
+    .ed-signs.ed-signs { grid-template-columns: 1fr; }
+  }
+
   /* Bottom Shelf Controls — matching Proto-Porto outlined pill style */
   .shelf-nav {
     width: 100%;
@@ -2693,20 +2700,18 @@
     </div>
 
     <div class="caption" id="caption"></div>
-    <div class="ai-disclaimer">*Book covers are AI-generated placeholders — open any volume to view original full-color project work.</div>
 
     <div class="shelf-nav">
-      <button class="arrow-btn" id="btnPrev" type="button" aria-label="Previous project">←</button>
+      <button class="arrow-btn" id="btnPrev" type="button" aria-label="Previous project"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4"/></svg></button>
       <div class="dots" id="dots"></div>
-      <button class="arrow-btn" id="btnNext" type="button" aria-label="Next project">→</button>
+      <button class="arrow-btn" id="btnNext" type="button" aria-label="Next project"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
     </div>
   </div>
 </main>
 
 <footer>
   <span aria-hidden="true"></span>
-  <span class="hint hint-desktop">Scroll, drag, or use ← → keys · Click the open book to inspect full color</span>
-  <span class="hint hint-touch">Swipe or tap a book · Tap the open cover to inspect</span>
+  <span aria-hidden="true"></span>
   <span><a href="https://instagram.com/mxfrdy" target="_blank" rel="noopener">IG / @mxfrdy</a></span>
 </footer>
 
@@ -2898,8 +2903,8 @@
   </div>
   <div class="lightbox-stage" id="lbStage">
     <img class="lightbox-img" id="lbImg" src="" alt="" decoding="async">
-    <button class="lb-nav prev" id="lbPrevBtn" type="button" aria-label="Previous image">←</button>
-    <button class="lb-nav next" id="lbNextBtn" type="button" aria-label="Next image">→</button>
+    <button class="lb-nav prev" id="lbPrevBtn" type="button" aria-label="Previous image"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4"/></svg></button>
+    <button class="lb-nav next" id="lbNextBtn" type="button" aria-label="Next image"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
   </div>
   <div class="lightbox-ftr" id="lbFtr">Click image to zoom · Use ← → keys to browse · Press Esc to close</div>
 </div>
@@ -2932,7 +2937,6 @@ const PROJECTS = [
       { img: "assets/warkop-olim/wp-ig-trio.webp", label: 'Instagram Trio Phone Showcase' },
       { img: "assets/warkop-olim/wp-merch-tote.webp", label: 'Totebags Studio Mockup' },
       { img: "assets/warkop-olim/wp-menu-lineup.webp", label: '5-Branch Menu Lineup' },
-      { img: "assets/warkop-olim/wp-sign-acrylic.webp", label: 'Acrylic Signage 2×2 Grid' },
       { img: "assets/warkop-olim/wp-canopy-3q.webp", label: 'Canopy Tent 3/4 View' }
     ],
     links: []
@@ -3523,7 +3527,6 @@ function renderCaptionAndDots(list) {
   caption.innerHTML = `
     <h1>${p.title}</h1>
     <div class="cap-cat">${p.categoryLabel} · ${p.subtitle}</div>
-    <div class="cap-sub">Volume ${p.roman} — ${p.year} &nbsp;·&nbsp; ${state.activeIdx + 1} of ${list.length}</div>
   `;
 
   dots.innerHTML = list.map((_, idx) =>
@@ -3642,7 +3645,7 @@ function renderLightboxItem() {
   const item = lightboxState.items[lightboxState.index];
   if (!item) return;
   setLightboxZoom(false);
-  lbImg.src = item.src;
+  lbImg.src = item.src || item.img;
   lbImg.alt = item.label || 'Project image';
   lbImg.onerror = () => {
     if (lbImg.src.includes('maxresdefault')) {
@@ -4335,7 +4338,6 @@ function openProjectModal(projectId) {
       ['assets/warkop-olim/wp-jersey.webp','Jersey Rusdi67'],
       ['assets/warkop-olim/wp-vest.webp','SPV Staff Vest'],
       ['assets/warkop-olim/wp-idcard.webp','ID Card — Hilman'],
-      ['assets/warkop-olim/wp-acrylic-sign.webp','Acrylic Signage 2×2'],
       ['assets/warkop-olim/wp-standing-signs.webp','Markas & Carousel Standing Signs'],
       ['assets/warkop-olim/wp-table-qr.webp','Table QR — Bekasi B1'],
       ['assets/warkop-olim/wp-pager-stickers.webp','Pager Stickers 01 & 02'],
@@ -4378,17 +4380,15 @@ function openProjectModal(projectId) {
             <div>
               <div class="ed-eyebrow">Wayfinding &amp; Service</div>
               <h3 class="ed-section-title">Signage, QR &amp; Pagers</h3>
-              <p class="ed-text">High-contrast acrylic signs, standing Markas &amp; Carousel boards, Bekasi B1 table QR displays, and numbered pager stickers keep daily service legible.</p>
+              <p class="ed-text">Standing Markas &amp; Carousel boards, Bekasi B1 table QR displays, and numbered pager stickers keep daily service legible.</p>
             </div>
             <div class="ed-dark-specs">
-              <span>Acrylic 2×2 interior signage</span>
               <span>Bekasi B1 table QR system</span>
               <span>Custom pager stickers 01 &amp; 02</span>
             </div>
           </div>
           <div class="ed-dark-right is-padded">
-            <div class="ed-grid-2" style="padding:0;gap:0;">
-              <div class="ed-tile is-auto"><img src="assets/warkop-olim/wp-acrylic-sign.webp" alt="Acrylic Signage" class="ed-zoomable" data-ed-lb="assets/warkop-olim/wp-acrylic-sign.webp" data-ed-lb-title="Acrylic Signage 2×2"></div>
+            <div class="ed-grid-2 ed-signs" style="padding:0;gap:0;">
               <div class="ed-tile is-auto"><img src="assets/warkop-olim/wp-standing-signs.webp" alt="Standing Signs" class="ed-zoomable" data-ed-lb="assets/warkop-olim/wp-standing-signs.webp" data-ed-lb-title="Markas & Carousel Standing Signs"></div>
               <div class="ed-tile is-auto"><img src="assets/warkop-olim/wp-table-qr.webp" alt="Table QR Bekasi" class="ed-zoomable" data-ed-lb="assets/warkop-olim/wp-table-qr.webp" data-ed-lb-title="Table QR — Bekasi B1"></div>
               <div class="ed-tile is-auto"><img src="assets/warkop-olim/wp-pager-stickers.webp" alt="Pager Stickers" class="ed-zoomable" data-ed-lb="assets/warkop-olim/wp-pager-stickers.webp" data-ed-lb-title="Pager Stickers 01 & 02"></div>
@@ -4469,7 +4469,6 @@ function openProjectModal(projectId) {
     addLb('assets/warkop-olim/wp-menu-tent.webp', 'KTG Table Tent Card');
     addLb('assets/warkop-olim/wp-menu-bopet.webp', 'Polim × Bopet Boards');
     // Folder 03: Signage, QR & Pagers (4)
-    addLb('assets/warkop-olim/wp-sign-acrylic.webp', 'Acrylic Signage 2×2 Grid');
     addLb('assets/warkop-olim/wp-sign-standing.webp', 'Markas & Carousel Standing Signs');
     addLb('assets/warkop-olim/wp-sign-qr.webp', 'Table QR — Bekasi B1');
     addLb('assets/warkop-olim/wp-sign-pager.webp', 'Pager Stickers 01 & 02');
@@ -4516,9 +4515,8 @@ function openProjectModal(projectId) {
         </section>
 
         <section class="ed-sec-band" id="ed-sec-signage">
-          ${edSecHeaderHTML('Folder 03 · Wayfinding', 'Signage, Table QR &amp; Pagers', 'Acrylic outlet signage, Markas and Carousel standing boards, Bekasi table QR stands, and custom buzzer pager stickers.')}
-          <div class="ed-grid-2" style="padding:0;gap:0;">
-            <div class="ed-tile is-auto"><img src="assets/warkop-olim/wp-sign-acrylic.webp" alt="Acrylic Signage" class="ed-zoomable" data-ed-lb="assets/warkop-olim/wp-sign-acrylic.webp" data-ed-lb-title="Acrylic Signage 2×2 Grid"></div>
+          ${edSecHeaderHTML('Folder 03 · Wayfinding', 'Signage, Table QR &amp; Pagers', 'Markas and Carousel standing boards, Bekasi table QR stands, and custom buzzer pager stickers.')}
+          <div class="ed-grid-2 ed-signs" style="padding:0;gap:0;">
             <div class="ed-tile is-auto"><img src="assets/warkop-olim/wp-sign-standing.webp" alt="Standing Signs" class="ed-zoomable" data-ed-lb="assets/warkop-olim/wp-sign-standing.webp" data-ed-lb-title="Markas & Carousel Standing Signs"></div>
             <div class="ed-tile is-auto"><img src="assets/warkop-olim/wp-sign-qr.webp" alt="Table QR Bekasi" class="ed-zoomable" data-ed-lb="assets/warkop-olim/wp-sign-qr.webp" data-ed-lb-title="Table QR — Bekasi B1"></div>
             <div class="ed-tile is-auto"><img src="assets/warkop-olim/wp-sign-pager.webp" alt="Pager Stickers" class="ed-zoomable" data-ed-lb="assets/warkop-olim/wp-sign-pager.webp" data-ed-lb-title="Pager Stickers 01 & 02"></div>
@@ -4905,6 +4903,10 @@ function openProjectModal(projectId) {
       openLightbox(lbItems, idxFound, img);
     });
   });
+
+  const figs = Array.from(modalBody.querySelectorAll('[data-lb]'));
+  const figItems = figs.map(f => ({ src: f.getAttribute('data-lb'), label: f.querySelector('img').alt }));
+  figs.forEach((f, i) => f.addEventListener('click', () => openLightbox(figItems, i, f)));
 
   // Minimal Swiss footer (NO thank-you page, NO page numbers)
   modalFooter.innerHTML = `
