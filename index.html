@@ -11,11 +11,11 @@
 <meta property="og:site_name" content="MXFRDY — Portfolio 2026">
 <meta property="og:title" content="MXFRDY — Portfolio 2026">
 <meta property="og:description" content="Interactive antique bookshelf portfolio of Muhammad Rizki Ferdiansyah featuring branding, social media, motion design, and 3D work.">
-<meta property="og:image" content="assets/share.jpg">
+<meta property="og:image" content="assets/_site/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="MXFRDY — Portfolio 2026">
 <meta name="twitter:description" content="Interactive antique bookshelf portfolio of Muhammad Rizki Ferdiansyah featuring branding, social media, motion design, and 3D work.">
-<meta name="twitter:image" content="assets/share.jpg">
+<meta name="twitter:image" content="assets/_site/share.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500&display=swap" rel="stylesheet">
@@ -1568,8 +1568,6 @@
   body.building > header, body.building .hero-books-3d, body.building .nav-pill-bar,
   body.building #btnViewProjects { opacity: 0 !important; pointer-events: none !important; transition: none !important; }
   body.building .hero-wordmark-sharp { opacity: 0; }
-  body.building .bookmark-pull { opacity: 0 !important; pointer-events: none !important; transition: none !important; }
-  .bookmark-pull:not(.active):not(.dragging) { z-index: 45; }
   .hero-wordmark-sharp { transition: opacity .35s ease; }
   #buildLayer { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 40; pointer-events: none; overflow: hidden; transition: opacity .4s ease; }
 
@@ -1930,7 +1928,7 @@
     position: fixed;
     top: -4px;
     left: clamp(24px, 4vw, 56px);
-    z-index: 86;
+    z-index: 38;
     width: 40px;
     height: 296px;
     padding: 36px 0 34px;
@@ -2052,15 +2050,610 @@
     body .bookmark-pull.active:hover { transform: none; height: 270px; }
   }
 
-  /* Ribbon always sits behind any open window */
-  body .bookmark-pull, body .bookmark-pull.active, body .bookmark-pull.dragging { z-index: 45; }
-  body.intro-running .bookmark-pull { opacity: 0 !important; visibility: hidden; pointer-events: none !important; }
-  /* menu sits a little lower; on phones the script centres it above the books */
-  body .nav-pill-bar { top: 88px; }
+  /* =========================================================
+     SWISS SEAMLESS EDITORIAL CASE STUDY VIEW (All 17 Projects)
+     ========================================================= */
+  .modal-sheet.is-editorial {
+    background: #f1f1ee;
+    color: #111111;
+    width: min(1220px, 100%);
+    max-height: 92vh;
+    border-radius: 10px;
+    border: 1px solid rgba(17, 17, 17, 0.14);
+    box-shadow: 0 36px 90px rgba(0, 0, 0, 0.34);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  .modal-sheet.is-editorial .modal-hdr {
+    height: 46px;
+    min-height: 46px;
+    padding: 0 24px;
+    background: #f1f1ee;
+    border-bottom: 1px solid rgba(17, 17, 17, 0.14);
+    gap: 16px;
+  }
+  .modal-sheet.is-editorial .modal-hdr-title {
+    flex-direction: row;
+    align-items: center;
+    gap: 16px;
+    min-width: 0;
+  }
+  .modal-sheet.is-editorial .ed-topbar-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #111111;
+    white-space: nowrap;
+  }
+  .modal-sheet.is-editorial .ed-dot-blue {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #0000ff;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+  .modal-sheet.is-editorial .ed-topbar-meta {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    font-size: 10.5px;
+    color: #777772;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .modal-sheet.is-editorial .box-btn {
+    padding: 5px 11px;
+    font-size: 10.5px;
+    font-weight: 500;
+    border-color: rgba(17, 17, 17, 0.18);
+    border-radius: 4px;
+    background: transparent;
+    color: #111111;
+  }
+  .modal-sheet.is-editorial .box-btn:hover {
+    background: #111111;
+    border-color: #111111;
+    color: #ffffff;
+  }
+  .modal-sheet.is-editorial .modal-body {
+    padding: 0;
+    gap: 0;
+    overflow-y: auto;
+    scroll-behavior: smooth;
+    background: #f1f1ee;
+  }
+  .modal-sheet.is-editorial .modal-ftr {
+    padding: 12px 24px;
+    background: #f1f1ee;
+    border-top: 1px solid rgba(17, 17, 17, 0.14);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .ed-ftr-meta {
+    font-size: 10.5px;
+    color: #777772;
+  }
+  .ed-ftr-nav {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .ed-ftr-btn {
+    padding: 6px 12px;
+    font-size: 11px;
+    font-weight: 500;
+    color: #111111;
+    border: 1px solid rgba(17, 17, 17, 0.18);
+    border-radius: 4px;
+    background: transparent;
+    transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+  }
+  .ed-ftr-btn:hover {
+    background: #111111;
+    border-color: #111111;
+    color: #f1f1ee;
+  }
+
+  /* Seamless Swiss editorial canvas inside modal-body */
+  .ed-canvas {
+    width: 100%;
+    color: #111111;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  .ed-canvas img {
+    display: block;
+    max-width: 100%;
+  }
+  .ed-zoomable {
+    cursor: zoom-in;
+    transition: opacity 0.2s ease, transform 0.28s ease;
+  }
+  .ed-zoomable:hover {
+    opacity: 0.94;
+  }
+
+  /* Typography — intentionally small, restrained, editorial */
+  .ed-eyebrow {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #82827c;
+    margin-bottom: 12px;
+  }
+  .ed-title {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: clamp(22px, 2.2vw, 26px);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+    color: #111111;
+    margin-bottom: 10px;
+  }
+  .ed-section-title {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.3;
+    color: #111111;
+    margin-bottom: 6px;
+  }
+  .ed-text {
+    font-size: 12px;
+    line-height: 1.62;
+    color: #5a5a56;
+    max-width: 300px;
+  }
+  .ed-text-wide {
+    font-size: 12px;
+    line-height: 1.62;
+    color: #5a5a56;
+    max-width: 480px;
+  }
+
+  /* Hero section */
+  .ed-hero {
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    border-bottom: 1px solid rgba(17, 17, 17, 0.14);
+    min-height: 460px;
+  }
+  .ed-hero-left {
+    border-right: 1px solid rgba(17, 17, 17, 0.14);
+    padding: 36px 32px 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: #f1f1ee;
+  }
+  .ed-meta-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 16px;
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(17, 17, 17, 0.14);
+  }
+  .ed-meta-k {
+    font-size: 9.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #82827c;
+    margin-bottom: 3px;
+  }
+  .ed-meta-v {
+    font-size: 11px;
+    color: #111111;
+    font-weight: 500;
+  }
+
+  /* Text-only clickable Table of Contents (no side preview, no page numbers) */
+  .ed-toc {
+    margin-top: 28px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(17, 17, 17, 0.14);
+  }
+  .ed-toc-label {
+    font-size: 9.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #82827c;
+    margin-bottom: 8px;
+  }
+  .ed-toc-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+  }
+  .ed-toc-link {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 7px 0;
+    border-bottom: 1px solid rgba(17, 17, 17, 0.08);
+    font-size: 11.5px;
+    font-weight: 500;
+    color: #111111;
+    text-align: left;
+    transition: color 0.16s ease, padding-left 0.16s ease;
+  }
+  .ed-toc-list li:last-child .ed-toc-link {
+    border-bottom: none;
+  }
+  .ed-toc-link:hover,
+  .ed-toc-link.active {
+    color: #0000ff;
+    padding-left: 3px;
+  }
+  .ed-toc-link .ed-arrow {
+    font-size: 10px;
+    color: #82827c;
+  }
+  .ed-toc-link:hover .ed-arrow,
+  .ed-toc-link.active .ed-arrow {
+    color: #0000ff;
+  }
+
+  .ed-hero-right {
+    background: #d8d8d8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 28px 36px;
+    overflow: hidden;
+  }
+  .ed-hero-right.is-dark {
+    background: #181b22;
+  }
+  .ed-hero-right img {
+    width: 100%;
+    max-width: 660px;
+    height: auto;
+    object-fit: contain;
+  }
+  .ed-hero-right.is-fullbleed {
+    padding: 0;
+  }
+  .ed-hero-right.is-fullbleed img {
+    max-width: 100%;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Section header strip */
+  .ed-sec-band {
+    border-bottom: 1px solid rgba(17, 17, 17, 0.14);
+    background: #f1f1ee;
+  }
+  .ed-sec-hdr {
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    border-bottom: 1px solid rgba(17, 17, 17, 0.14);
+  }
+  .ed-sec-hdr-l {
+    border-right: 1px solid rgba(17, 17, 17, 0.14);
+    padding: 24px 32px;
+  }
+  .ed-sec-hdr-r {
+    padding: 24px 32px;
+    display: flex;
+    align-items: center;
+  }
+  .ed-pad-canvas {
+    padding: 28px 32px;
+  }
+  .ed-pad-canvas.is-bleed {
+    padding: 0;
+  }
+  .ed-pad-canvas > img {
+    width: 100%;
+    border: none;
+  }
+  .ed-triptych-caps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin-top: 10px;
+    font-size: 10.5px;
+    color: #82827c;
+    text-align: center;
+  }
+
+  /* Dark contrast band */
+  .ed-dark-band {
+    background: #181b22;
+    color: #f2f2ef;
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+  .ed-dark-left {
+    border-right: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 36px 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .ed-dark-left .ed-eyebrow { color: rgba(255, 255, 255, 0.52); }
+  .ed-dark-left .ed-section-title { color: #f5f5f2; }
+  .ed-dark-left .ed-text { color: rgba(255, 255, 255, 0.68); }
+  .ed-dark-specs {
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    padding-top: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 10.5px;
+    color: rgba(255, 255, 255, 0.6);
+  }
+  .ed-dark-right {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: #181b22;
+  }
+  .ed-dark-right img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .ed-dark-right.is-padded {
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .ed-dark-right.is-padded img {
+    height: auto;
+    border: none;
+  }
+
+  /* Warm alabaster detail band */
+  .ed-warm-band {
+    background: #ebeae6;
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    border-bottom: 1px solid rgba(17, 17, 17, 0.14);
+  }
+  .ed-warm-left {
+    border-right: 1px solid rgba(17, 17, 17, 0.14);
+    padding: 32px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .ed-warm-left img.is-phone {
+    width: 242px;
+    height: auto;
+  }
+  .ed-warm-left img.is-fill {
+    width: 100%;
+    height: auto;
+    border: none;
+  }
+  .ed-warm-right {
+    padding: 34px 32px 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 24px;
+    min-width: 0;
+  }
+  .ed-detail-pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    align-items: end;
+  }
+  .ed-detail-pair img {
+    width: 100%;
+    height: auto;
+    border: none;
+  }
+  .ed-figcap {
+    font-size: 10px;
+    color: #82827c;
+    margin-top: 7px;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  /* Side margins for full-width sections */
+  .ed-section { padding-bottom: 32px; }
+  .ed-section > :not(.ed-sec-hdr) { margin-left: 32px; margin-right: 32px; }
+  .ed-section > :first-child:not(.ed-sec-hdr) { margin-top: 28px; }
+  .ed-section > .ed-sec-hdr + * { margin-top: 24px; }
+  @media (max-width: 860px) {
+    .ed-section { padding-bottom: 24px; }
+    .ed-section > :not(.ed-sec-hdr) { margin-left: 20px; margin-right: 20px; }
+    #ed-sec-kv > div:first-child { grid-template-columns: 1fr !important; gap: 8px !important; }
+    #ed-sec-films > div:not(.ed-video-wrap):not(.ed-sec-hdr) { margin-left: 20px !important; margin-right: 20px !important; }
+  }
+
+  /* Minimal color palette row */
+  .ed-palette {
+    border-top: 1px solid rgba(17, 17, 17, 0.14);
+    padding-top: 14px;
+  }
+  .ed-palette-title {
+    font-size: 9.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #82827c;
+    margin-bottom: 10px;
+  }
+  .ed-swatches {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .ed-swatch {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  .ed-swatch-dot {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    border: 1px solid rgba(17, 17, 17, 0.14);
+  }
+  .ed-swatch-hex {
+    font-size: 10px;
+    font-weight: 600;
+    color: #111111;
+  }
+  .ed-swatch-name {
+    font-size: 9.5px;
+    color: #82827c;
+  }
+
+  /* Archive grids */
+  .ed-grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    padding: 26px 32px 32px;
+  }
+  .ed-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    padding: 26px 32px 32px;
+  }
+  .ed-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    padding: 26px 32px 32px;
+  }
+  .ed-tile img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border: none;
+    outline: none;
+    box-shadow: none;
+  }
+  .ed-tile.is-auto img {
+    aspect-ratio: auto;
+  }
+  .ed-tile.is-wide img {
+    aspect-ratio: 16 / 9;
+  }
+
+  /* Seamless video cinema band (for Animation, 3D, 2D & Panci Jago Motion) */
+  .ed-video-band {
+    background: #14161c;
+    color: #f2f2ef;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .ed-video-band .ed-sec-hdr {
+    border-bottom-color: rgba(255, 255, 255, 0.1);
+  }
+  .ed-video-band .ed-sec-hdr-l {
+    border-right-color: rgba(255, 255, 255, 0.1);
+  }
+  .ed-video-band .ed-eyebrow { color: rgba(255, 255, 255, 0.52); }
+  .ed-video-band .ed-section-title { color: #f5f5f2; }
+  .ed-video-band .ed-text-wide { color: rgba(255, 255, 255, 0.68); }
+  .ed-video-wrap {
+    padding: 28px 32px 32px;
+    display: grid;
+    gap: 20px;
+  }
+  .ed-video-wrap.is-two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ed-video-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #0c0d11;
+    overflow: hidden;
+    border: none;
+  }
+  .ed-video-frame iframe,
+  .ed-video-frame video {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+  }
+  .ed-video-cap {
+    margin-top: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 10.5px;
+    color: rgba(255, 255, 255, 0.66);
+  }
+  .ed-video-cap a {
+    color: #93a8ff;
+    text-decoration: none;
+  }
+  .ed-video-cap a:hover {
+    text-decoration: underline;
+  }
+
+  /* Responsive editorial layout */
+  @media (max-width: 860px) {
+    .modal-sheet.is-editorial .ed-topbar-meta { display: none; }
+    .ed-hero,
+    .ed-sec-hdr,
+    .ed-dark-band,
+    .ed-warm-band {
+      grid-template-columns: 1fr;
+    }
+    .ed-hero-left,
+    .ed-sec-hdr-l,
+    .ed-dark-left,
+    .ed-warm-left {
+      border-right: none;
+      border-bottom: 1px solid rgba(17, 17, 17, 0.14);
+      padding: 24px 20px;
+    }
+    .ed-dark-left {
+      border-bottom-color: rgba(255, 255, 255, 0.12);
+    }
+    .ed-sec-hdr-r,
+    .ed-warm-right,
+    .ed-pad-canvas,
+    .ed-hero-right,
+    .ed-video-wrap {
+      padding: 20px;
+    }
+    .ed-grid-4,
+    .ed-grid-3 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      padding: 20px;
+    }
+    .ed-grid-2,
+    .ed-video-wrap.is-two,
+    .ed-detail-pair {
+      grid-template-columns: 1fr;
+    }
+    .ed-swatches {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
 </style>
 </head>
 <body class="stage-intro">
-<script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.body.classList.add('building', 'intro-running');</script>
+<script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.body.classList.add('building');</script>
 
 <!-- Minimal Top Header matching Proto-Porto.pdf -->
 <header>
@@ -2087,7 +2680,7 @@
 <!-- Page 2: Centered MXFRDY + View Projects outlined pill button -->
 <div class="hero-wordmark-wrap" id="heroWrap">
   <div class="hero-wordmark-stack" id="wordmarkStack">
-    <img class="hero-wordmark-img hero-wordmark-sharp" src="assets/hero-wordmark.svg" decoding="async" fetchpriority="high" alt="MXFRDY">
+    <img class="hero-wordmark-img hero-wordmark-sharp" src="assets/_site/hero-wordmark.webp" decoding="async" fetchpriority="high" alt="MXFRDY">
   </div>
   <button class="proto-pill-btn" id="btnViewProjects" type="button">View Projects</button>
 </div>
@@ -2160,8 +2753,7 @@
               </div>
 
               <div class="id-photo-frame">
-                <img src="assets/me-portrait.webp" alt="Portrait of Muhammad Rizki Ferdiansyah" decoding="async">
-                <span class="id-photo-tag">@mxfrdy</span>
+                <img src="assets/_site/me-portrait.webp" alt="Portrait of Muhammad Rizki Ferdiansyah" decoding="async">
               </div>
 
               <div class="id-fields">
@@ -2179,7 +2771,7 @@
                 </div>
                 <div class="id-field">
                   <span class="id-field-label">Area</span>
-                  <span class="id-field-val">Serpong, Banten</span>
+                  <span class="id-field-val">Jakarta</span>
                 </div>
               </div>
 
@@ -2215,7 +2807,7 @@
                 </div>
                 <div class="id-back-block">
                   <small>Area</small>
-                  <p>Serpong, Banten, Indonesia</p>
+                  <p>Jakarta, Indonesia</p>
                 </div>
                 <div class="id-back-block">
                   <small>Tools</small>
@@ -2327,202 +2919,240 @@ const CATEGORIES = [
 
 const PROJECTS = [
   {
-    id: 'majemuk', index: '01', roman: 'I',
+    id: 'warkopolim', index: '01', roman: 'I',
+    title: 'Warkopolim', spineTitle: 'Warkopolim', coverTitle: 'WARKOPOLIM',
+    category: 'branding', categoryLabel: 'Visual Branding', categoryShort: 'BRAND',
+    subtitle: 'Full Brand & Social System', year: '2026',
+    spineBg: '#c84b18', spineFg: '#f7f0de',
+    coverImg: "assets/warkop-olim/wp-cover.webp", previewImg: "assets/warkop-olim/wp-ig-wall.webp",
+    description: 'Comprehensive brand activation, spatial, merchandise, menu, signage, canopy tent, and Instagram campaign system for Warkopolim across Jakarta, Bogor, Bintaro, Depok, and Bekasi.',
+    pages: [
+      { img: "assets/warkop-olim/wp-ig-wall.webp", label: 'Instagram Diagonal Feed Wall' },
+      { img: "assets/warkop-olim/wp-ig-profile.webp", label: 'Instagram Profile Grid' },
+      { img: "assets/warkop-olim/wp-ig-trio.webp", label: 'Instagram Trio Phone Showcase' },
+      { img: "assets/warkop-olim/wp-merch-tote.webp", label: 'Totebags Studio Mockup' },
+      { img: "assets/warkop-olim/wp-menu-lineup.webp", label: '5-Branch Menu Lineup' },
+      { img: "assets/warkop-olim/wp-sign-acrylic.webp", label: 'Acrylic Signage 2×2 Grid' },
+      { img: "assets/warkop-olim/wp-canopy-3q.webp", label: 'Canopy Tent 3/4 View' }
+    ],
+    links: []
+  },
+  {
+    id: 'majemuk', index: '02', roman: 'II',
     title: 'Majemuk Creative', spineTitle: 'Majemuk', coverTitle: 'MAJEMUK',
     category: 'branding', categoryLabel: 'Visual Branding', categoryShort: 'BRAND',
     subtitle: 'Identity System · Collateral', year: '2024',
     spineBg: '#1e335c', spineFg: '#f5ebd1',
-    coverImg: "assets/majemuk-cover.webp", previewImg: "assets/majemuk-preview.webp",
+    coverImg: "assets/majemuk/majemuk-cover.webp", previewImg: "assets/majemuk/majemuk-preview.webp",
     description: 'Comprehensive visual identity for Majemuk Creative in Bintaro, Jakarta Selatan — built around bold royal-blue dithered textures, geometric emblem marks, lanyards, ID cards, business stationery, and editorial print collateral.',
     pages: [
-      { img: "assets/majemuk-page-1.webp", label: 'Brand Identity Showcase' },
-      { img: "assets/majemuk-page-2.webp", label: 'ID Badges & Lanyards' },
-      { img: "assets/majemuk-page-3.webp", label: 'Business Card Stationery' },
-      { img: "assets/majemuk-page-4.webp", label: 'Editorial Prints & Campaign' },
-      { img: "assets/majemuk-page-5.webp", label: 'Logo Colorway System' }
+      { img: "assets/majemuk/majemuk-page-1.webp", label: 'Brand Identity Showcase' },
+      { img: "assets/majemuk/majemuk-page-2.webp", label: 'ID Badges & Lanyards' },
+      { img: "assets/majemuk/majemuk-page-3.webp", label: 'Business Card Stationery' },
+      { img: "assets/majemuk/majemuk-page-4.webp", label: 'Editorial Prints & Campaign' },
+      { img: "assets/majemuk/majemuk-page-5.webp", label: 'Logo Colorway System' }
     ],
     links: []
   },
   {
-    id: 'palem', index: '02', roman: 'II',
+    id: 'palem', index: '03', roman: 'III',
     title: 'Palem Consulting', spineTitle: 'Palem Co.', coverTitle: 'PALEM CO.',
     category: 'branding', categoryLabel: 'Visual Branding', categoryShort: 'BRAND',
     subtitle: 'Tax Consulting Identity', year: '2024',
     spineBg: '#1f4d3b', spineFg: '#f2ead4',
-    coverImg: "assets/palem-cover.webp", previewImg: "assets/palem-preview.webp",
+    coverImg: "assets/palem/palem-cover.webp", previewImg: "assets/palem/palem-preview.webp",
     description: 'Brand identity for Palem Consulting ("Make Tax Easy Task"), pairing the official origami-inspired emerald logo system (8 lockups across 4 colorways) with refreshed dark charcoal stationery, die-cut laptop stickers, office feature walls, and architectural storefront window graphics.',
     pages: [
-      { img: "assets/palem-page-1.webp", label: 'Primary Wordmark & Symbol', sub: 'Official 4× Bright Green Lockup' },
-      { img: "assets/palem-page-2.webp", label: 'Stationery & Print System', sub: 'Folder · Notebook · Business Card · Silver Card' },
-      { img: "assets/palem-page-3.webp", label: 'Merchandise & Office Wall Graphic', sub: 'Die-Cut Laptop Stickers & Feature Wall' },
-      { img: "assets/palem-page-4.webp", label: 'Storefront Window Display', sub: 'Frosted Emerald Glass & Triple-Repeat Mark' },
-      { img: "assets/palem-page-5.webp", label: 'Logo Lockup Matrix & Palette', sub: '8 Official Variants · 4 Colorways' }
+      { img: "assets/palem/palem-page-1.webp", label: 'Primary Wordmark & Symbol', sub: 'Official 4× Bright Green Lockup' },
+      { img: "assets/palem/palem-page-2.webp", label: 'Stationery & Print System', sub: 'Folder · Notebook · Business Card · Silver Card' },
+      { img: "assets/palem/palem-page-3.webp", label: 'Merchandise & Office Wall Graphic', sub: 'Die-Cut Laptop Stickers & Feature Wall' },
+      { img: "assets/palem/palem-page-4.webp", label: 'Storefront Window Display', sub: 'Frosted Emerald Glass & Triple-Repeat Mark' },
+      { img: "assets/palem/palem-page-5.webp", label: 'Logo Lockup Matrix & Palette', sub: '8 Official Variants · 4 Colorways' }
     ],
     links: []
   },
   {
-    id: 'sibakong', index: '03', roman: 'III',
+    id: 'sibakong', index: '04', roman: 'IV',
     title: 'Sibakong Bakmie', spineTitle: 'Sibakong', coverTitle: 'SIBAKONG',
     category: 'social', categoryLabel: 'Social Media Design', categoryShort: 'SOCIAL',
     subtitle: 'F&B Instagram Campaign', year: '2024',
     spineBg: '#b83a34', spineFg: '#f8e6bd',
-    coverImg: "assets/sibakong-cover.webp", previewImg: "assets/sibakong-preview.webp",
+    coverImg: "assets/sibakong/sibakong-cover.webp", previewImg: "assets/sibakong/sibakong-preview.webp",
     description: 'Retro Hong Kong-style halal noodle brand campaign for Sibakong Bakmie. Rich crimson sun-ray backdrops, ornamental gold borders, food highlights, halal certification posts, and multi-outlet operational schedules.',
     pages: [
-      { img: "assets/sibakong-page-1.webp", label: 'Brand Identity & Instagram Mockup' },
-      { img: "assets/sibakong-page-2.webp", label: 'Campaign Grid — 12 Selected Works' },
-      { img: "assets/sibakong-page-3.webp", label: 'Featured Post & New Menu Highlights' },
-      { img: "assets/sibakong-art-wheel.webp", label: 'Six-Bowl Hero Showcase' },
-      { img: "assets/sibakong-art-showcase.webp", label: 'Nikmat Jamur & Bakso Flatlay' },
-      { img: "assets/sibakong-art-mantou.webp", label: 'New Menu — Mantou Hongkong' },
-      { img: "assets/sibakong-art-milktea.webp", label: 'New Teh Susu Launch' },
-      { img: "assets/sibakong-art-pangsit.webp", label: 'Pangsit Special Halal' },
-      { img: "assets/sibakong-art-hours.webp", label: 'Multi-Outlet Operational Hours' }
+      { img: "assets/sibakong/sibakong-page-1.webp", label: 'Brand Identity & Instagram Mockup' },
+      { img: "assets/sibakong/sibakong-page-2.webp", label: 'Campaign Grid — 12 Selected Works' },
+      { img: "assets/sibakong/sibakong-page-3.webp", label: 'Featured Post & New Menu Highlights' },
+      { img: "assets/sibakong/sibakong-art-wheel.webp", label: 'Six-Bowl Hero Showcase' },
+      { img: "assets/sibakong/sibakong-art-showcase.webp", label: 'Nikmat Jamur & Bakso Flatlay' },
+      { img: "assets/sibakong/sibakong-art-mantou.webp", label: 'New Menu — Mantou Hongkong' },
+      { img: "assets/sibakong/sibakong-art-milktea.webp", label: 'New Teh Susu Launch' },
+      { img: "assets/sibakong/sibakong-art-pangsit.webp", label: 'Pangsit Special Halal' },
+      { img: "assets/sibakong/sibakong-art-hours.webp", label: 'Multi-Outlet Operational Hours' }
     ],
     links: []
   },
   {
-    id: 'tapak', index: '04', roman: 'IV',
+    id: 'dinasti', index: '05', roman: 'V',
+    title: 'Bakmie Dinasti', spineTitle: 'Bakmie Dinasti', coverTitle: 'DINASTI',
+    category: 'social', categoryLabel: 'Social Media Design', categoryShort: 'SOCIAL',
+    subtitle: 'Brand & F&B Social System', year: '2024',
+    spineBg: '#083848', spineFg: '#f8f8e8',
+    coverImg: "assets/bakso-dinasti/dinasti-cover.webp", previewImg: "assets/bakso-dinasti/bd-collage.webp",
+    description: 'Hong Kong-style halal black pepper noodle identity and social media campaign for Bakmie Dinasti (@bakmiedinasti), uniting a bold 3D retro wordmark, Dinasti Navy & Crimson system, Instagram mockups, takeaway packaging, tote bag, wall signage, and dine-in bowlware.',
+    pages: [
+      { img: "assets/bakso-dinasti/bd-collage.webp", label: 'Social Campaign Collage' },
+      { img: "assets/bakso-dinasti/bd-trio.webp", label: 'Post Trio Flatlay' },
+      { img: "assets/bakso-dinasti/bd-feedwall.webp", label: 'Instagram Feed Wall' },
+      { img: "assets/bakso-dinasti/bd-accordion.webp", label: 'Accordion Carousel Mockup' },
+      { img: "assets/bakso-dinasti/bd-logo-cover.webp", label: 'Primary Logo Mark' },
+      { img: "assets/bakso-dinasti/bd-packaging.webp", label: 'Takeaway Packaging' },
+      { img: "assets/bakso-dinasti/bd-bowl.webp", label: 'Bowl & Iced Tea Cup' }
+    ],
+    links: []
+  },
+  {
+    id: 'tapak', index: '06', roman: 'VI',
     title: 'Sate Tapak Sakti', spineTitle: 'Tapak Sakti', coverTitle: 'TAPAK SAKTI',
     category: 'social', categoryLabel: 'Social Media Design', categoryShort: 'SOCIAL',
     subtitle: 'Sate Maranggi Social Grid', year: '2023–2024',
     spineBg: '#5c3526', spineFg: '#f7e5c6',
-    coverImg: "assets/tapak-cover.webp", previewImg: "assets/tapak-preview.webp",
+    coverImg: "assets/sate-tapak-sakti/tapak-cover.webp", previewImg: "assets/sate-tapak-sakti/tapak-preview.webp",
     description: 'Fiery, high-energy social media system for Sate Maranggi Tapak Sakti (@satetapaksakti), featuring a refreshed Instagram profile & story mockup, all 12 final campaign artboards, real-caption feed post mockups, charcoal flame visuals, bundle packs, and bottled Bumbu Jawara sauce campaigns.',
     pages: [
-      { img: "assets/tapak-page-1.webp", label: 'Instagram Profile & Story Mockup', sub: '@satetapaksakti · Refreshed System' },
-      { img: "assets/tapak-page-2.webp", label: 'Complete 12-Post Feed Archive', sub: 'EP Final · 12 × 1080×1080 Artboards' },
-      { img: "assets/tapak-page-3.webp", label: 'Feed Post & Packaging Mockup', sub: 'Real Copy · Bundle & Bumbu Spotlight' },
-      { img: "assets/tapak-art-02.webp", label: 'Paketan Sakti — Grilling Kit', sub: '50 Tusuk Sate · Artboard 2' },
-      { img: "assets/tapak-art-08.webp", label: 'Jawaranya Bumbu', sub: 'Bottled Sauce Campaign · Artboard 8' },
-      { img: "assets/tapak-art-11.webp", label: 'Selalu Sakti Buat Kamu!', sub: 'Hero Dish Visual · Artboard 11' }
+      { img: "assets/sate-tapak-sakti/tapak-page-1.webp", label: 'Instagram Profile & Story Mockup', sub: '@satetapaksakti · Refreshed System' },
+      { img: "assets/sate-tapak-sakti/tapak-page-2.webp", label: 'Complete 12-Post Feed Archive', sub: 'EP Final · 12 × 1080×1080 Artboards' },
+      { img: "assets/sate-tapak-sakti/tapak-page-3.webp", label: 'Feed Post & Packaging Mockup', sub: 'Real Copy · Bundle & Bumbu Spotlight' },
+      { img: "assets/sate-tapak-sakti/tapak-art-02.webp", label: 'Paketan Sakti — Grilling Kit', sub: '50 Tusuk Sate · Artboard 2' },
+      { img: "assets/sate-tapak-sakti/tapak-art-08.webp", label: 'Jawaranya Bumbu', sub: 'Bottled Sauce Campaign · Artboard 8' },
+      { img: "assets/sate-tapak-sakti/tapak-art-11.webp", label: 'Selalu Sakti Buat Kamu!', sub: 'Hero Dish Visual · Artboard 11' }
     ],
     links: []
   },
   {
-    id: 'jago', index: '05', roman: 'V',
+    id: 'jago', index: '07', roman: 'VII',
     title: 'Panci Jago', spineTitle: 'Panci Jago', coverTitle: 'PANCI JAGO',
     category: 'social', categoryLabel: 'Social Media Design', categoryShort: 'SOCIAL',
     subtitle: 'Cookware Social & Motion', year: '2023–2024',
     spineBg: '#304b69', spineFg: '#f3ebd8',
-    coverImg: "assets/jago-cover.webp", previewImg: "assets/jago-preview.webp",
+    coverImg: "assets/panci-jago/jago-cover.webp", previewImg: "assets/panci-jago/jago-preview.webp",
     description: 'Product-forward social media system and motion graphics for cookware brand Panci Jago (Baim Wong Brand) — uniting a refreshed @pancijago Instagram profile & story mockup, a seamless 3-slide product banner (Stir Wok White Marble 28 CM, Panci Andalan Si Jago, Semi Pressure Pot 8 L), seven campaign feed artboards, and two promotional motion graphic cuts.',
     pages: [
-      { img: "assets/jago-page-1.webp", label: 'Instagram Profile & Story Mockup', sub: '@pancijago · Refreshed Brand Layout' },
-      { img: "assets/jago-triptych.webp", label: 'Seamless 3-Slide Product Banner', sub: 'Stir Wok 28 CM · Hero · Pressure Pot 8 L' },
-      { img: "assets/jago-page-2.webp", label: 'Campaign Feed Grid (4×2)', sub: 'All 7 Artboard Posts & Brand Summary' },
-      { img: "assets/jago-prod-1.webp", label: 'Stir Wok — White Marble 28 CM', sub: 'Product Slide 01 · Spec Card' },
-      { img: "assets/jago-prod-2.webp", label: 'Panci Andalan Si Jago', sub: 'Product Slide 02 · Center Hero' },
-      { img: "assets/jago-prod-3.webp", label: 'Semi Pressure Pot — 8 Liter', sub: 'Product Slide 03 · Stainless Steel' },
-      { img: "assets/jago-art-1.webp", label: 'Hadapi Semua Masakan Dengan Si Jago!', sub: 'Campaign Key Visual · Artboard 1' },
-      { img: "assets/jago-art-6.webp", label: 'Jalani Aktivitasmu Dengan Jago', sub: 'Pastel Cookware Lineup · Artboard 6' }
+      { img: "assets/panci-jago/jago-page-1.webp", label: 'Instagram Profile & Story Mockup', sub: '@pancijago · Refreshed Brand Layout' },
+      { img: "assets/panci-jago/jago-triptych.webp", label: 'Seamless 3-Slide Product Banner', sub: 'Stir Wok 28 CM · Hero · Pressure Pot 8 L' },
+      { img: "assets/panci-jago/jago-page-2.webp", label: 'Campaign Feed Grid (4×2)', sub: 'All 7 Artboard Posts & Brand Summary' },
+      { img: "assets/panci-jago/jago-prod-1.webp", label: 'Stir Wok — White Marble 28 CM', sub: 'Product Slide 01 · Spec Card' },
+      { img: "assets/panci-jago/jago-prod-2.webp", label: 'Panci Andalan Si Jago', sub: 'Product Slide 02 · Center Hero' },
+      { img: "assets/panci-jago/jago-prod-3.webp", label: 'Semi Pressure Pot — 8 Liter', sub: 'Product Slide 03 · Stainless Steel' },
+      { img: "assets/panci-jago/jago-art-1.webp", label: 'Hadapi Semua Masakan Dengan Si Jago!', sub: 'Campaign Key Visual · Artboard 1' },
+      { img: "assets/panci-jago/jago-art-6.webp", label: 'Jalani Aktivitasmu Dengan Jago', sub: 'Pastel Cookware Lineup · Artboard 6' }
     ],
     links: [
-      { label: 'Motion Panci Jago (Audio)', url: 'https://drive.google.com/file/d/1zdLAHNicJEZXydEN7X4Nf0KvTEwPWknb/view?usp=drivesdk', thumb: 'assets/jago-video-audio.webp' },
-      { label: 'Motion Panci Jago (No Audio)', url: 'https://drive.google.com/file/d/1fuqM4aS8QZQgBg3Lp2TI1pS0iP8IsLfw/view?usp=drivesdk', thumb: 'assets/jago-video-silent.webp' }
+      { label: 'Motion Panci Jago (with Audio)', localVideo: 'assets/panci-jago/jago-motion-audio.mp4', thumb: 'assets/panci-jago/jago-video-audio.webp', url: 'assets/panci-jago/jago-motion-audio.mp4' },
+      { label: 'Motion Panci Jago (No Audio)', localVideo: 'assets/panci-jago/jago-motion.mp4', thumb: 'assets/panci-jago/jago-video-silent.webp', url: 'assets/panci-jago/jago-motion.mp4' }
     ]
   },
   {
-    id: 'amerta', index: '06', roman: 'VI',
+    id: 'amerta', index: '08', roman: 'VIII',
     title: 'Amerta Property', spineTitle: 'Amerta', coverTitle: 'AMERTA',
     category: 'social', categoryLabel: 'Social Media Design', categoryShort: 'SOCIAL',
     subtitle: 'Real Estate Developer Feed', year: '2024',
     spineBg: '#1f5c63', spineFg: '#f1e9d6',
-    coverImg: "assets/amerta-cover.webp", previewImg: "assets/amerta-preview.webp",
+    coverImg: "assets/amerta/amerta-cover.webp", previewImg: "assets/amerta/amerta-preview.webp",
     description: 'Editorial social media design for Amerta Mitra Propertindo in Sukabumi, West Java. Balanced architectural photography, warm terracotta and deep teal storytelling tiles, and home interior tips for Instagram Stories.',
     pages: [
-      { img: "assets/amerta-page-1.webp", label: 'Brand Profile & Story Mockup' },
-      { img: "assets/amerta-page-2.webp", label: 'Editorial Feed System' }
+      { img: "assets/amerta/amerta-page-1.webp", label: 'Brand Profile & Story Mockup' },
+      { img: "assets/amerta/amerta-page-2.webp", label: 'Editorial Feed System' }
     ],
     links: []
   },
   {
-    id: 'active', index: '07', roman: 'VII',
+    id: 'active', index: '09', roman: 'IX',
     title: 'Get Active Festival', spineTitle: 'Get Active', coverTitle: 'GET ACTIVE',
     category: 'social', categoryLabel: 'Social Media Design', categoryShort: 'SOCIAL',
     subtitle: 'Sports & Event Campaign', year: '2023',
     spineBg: '#9e302a', spineFg: '#f8e9cb',
-    coverImg: "assets/active-cover.webp", previewImg: "assets/active-preview.webp",
+    coverImg: "assets/get-active/active-cover.webp", previewImg: "assets/get-active/active-preview.webp",
     description: 'Dynamic red-and-white visual campaign for Get Active Festival, including TikTok Challenge competition posters (with MAP & Sekolah Relawan), running stories, and high-impact editorial cutouts.',
     pages: [
-      { img: "assets/active-page-1.webp", label: 'Festival Identity & Mobile Stories' },
-      { img: "assets/active-page-2.webp", label: 'TikTok Challenge & Social Posts' }
+      { img: "assets/get-active/active-page-1.webp", label: 'Festival Identity & Mobile Stories' },
+      { img: "assets/get-active/active-page-2.webp", label: 'TikTok Challenge & Social Posts' }
     ],
     links: []
   },
   {
-    id: 'lucas', index: '08', roman: 'VIII',
+    id: 'lucas', index: '10', roman: 'X',
     title: 'Lucas', spineTitle: 'Lucas', coverTitle: 'LUCAS',
     category: 'animation', categoryLabel: 'Animation', categoryShort: 'ANIM',
     subtitle: '2D Animation Series Project', year: '2024',
     spineBg: '#2a2f59', spineFg: '#f5e8cc',
-    coverImg: "assets/lucas-cover.webp", previewImg: 'https://i.ytimg.com/vi/4r7-Nf9jt5o/maxresdefault.jpg',
+    coverImg: "assets/lucas/lucas-cover.webp", previewImg: 'https://i.ytimg.com/vi/4r7-Nf9jt5o/maxresdefault.jpg',
     description: 'Original 2D animated series development featuring character turnarounds, expression sketches, painted background studies, and atmospheric animated sequence frames.',
     pages: [
       { img: 'https://i.ytimg.com/vi/4r7-Nf9jt5o/maxresdefault.jpg', label: 'Lucas — Episode Still' },
-      { img: "assets/lucas-page-1.webp", label: 'Character Design & Sketches' },
-      { img: "assets/lucas-page-2.webp", label: 'Action Poses & Background Art' }
+      { img: "assets/lucas/lucas-page-1.webp", label: 'Character Design & Sketches' },
+      { img: "assets/lucas/lucas-page-2.webp", label: 'Action Poses & Background Art' }
     ],
     links: [
       { label: 'Watch Lucas on YouTube', url: 'https://www.youtube.com/watch?v=4r7-Nf9jt5o' }
     ]
   },
   {
-    id: 'jsd', index: '09', roman: 'IX',
+    id: 'jsd', index: '11', roman: 'XI',
     title: 'Hai Dudu × JSD', spineTitle: 'Dudu × JSD', coverTitle: 'DUDU × JSD',
     category: 'animation', categoryLabel: 'Animation', categoryShort: 'ANIM',
     subtitle: '2024 Animation Teaser', year: '2024',
     spineBg: '#264f8a', spineFg: '#f5e8ca',
-    coverImg: "assets/jsd-cover.webp", previewImg: 'https://i.ytimg.com/vi/HqwrkzCJ1tM/maxresdefault.jpg',
+    coverImg: "assets/dudu-jsd/jsd-cover.webp", previewImg: 'https://i.ytimg.com/vi/HqwrkzCJ1tM/maxresdefault.jpg',
     description: 'Collaborative 2D/3D hybrid animation teaser for Hai Dudu × JSD 2024 (with myBCA), blending expressive hand-drawn characters over street-sports environments and skate ramps.',
     pages: [
       { img: 'https://i.ytimg.com/vi/HqwrkzCJ1tM/maxresdefault.jpg', label: 'Hai Dudu × JSD 2024 — Key Visual' },
-      { img: "assets/jsd-page-1.webp", label: 'Teaser Storyboard' }
+      { img: "assets/dudu-jsd/jsd-page-1.webp", label: 'Teaser Storyboard' }
     ],
     links: [
       { label: 'Watch Teaser on YouTube', url: 'https://youtu.be/HqwrkzCJ1tM' }
     ]
   },
   {
-    id: 'ramayana', index: '10', roman: 'X',
+    id: 'ramayana', index: '12', roman: 'XII',
     title: 'Hai Dudu × Ramayana', spineTitle: 'Ramayana', coverTitle: 'RAMAYANA',
     category: 'animation', categoryLabel: 'Animation', categoryShort: 'ANIM',
     subtitle: '2024 Animation Teaser', year: '2024',
     spineBg: '#8a5a24', spineFg: '#faf0d6',
-    coverImg: "assets/ramayana-cover.webp", previewImg: "assets/ramayana-preview.webp",
+    coverImg: "assets/dudu-ramayana/ramayana-cover.webp", previewImg: "assets/dudu-ramayana/ramayana-preview.webp",
     description: 'Promotional animated teaser and red-line storyboard created for Hai Dudu × Ramayana Prime 2024, mixing playful 2D character animation with live retail footage.',
     pages: [
-      { img: "assets/ramayana-page-1.webp", label: 'Hai Dudu × Ramayana — Frame' },
-      { img: "assets/ramayana-page-2.webp", label: 'Teaser Storyboard & Compositing Guide' }
+      { img: "assets/dudu-ramayana/ramayana-page-1.webp", label: 'Hai Dudu × Ramayana — Frame' },
+      { img: "assets/dudu-ramayana/ramayana-page-2.webp", label: 'Teaser Storyboard & Compositing Guide' }
     ],
     links: [
-      { label: 'Watch Teaser on Google Drive', url: 'https://drive.google.com/file/d/1rmpeqWM-Im7t_7GaAJIUz5ms0B30qE0i/view' }
+      { label: 'Ramayana × Dudu Teaser', localVideo: 'assets/dudu-ramayana/ramayana-teaser.mp4', thumb: 'assets/dudu-ramayana/ramayana-video-poster.webp', url: 'assets/dudu-ramayana/ramayana-teaser.mp4' }
     ]
   },
   {
-    id: 'imx', index: '11', roman: 'XI',
+    id: 'imx', index: '13', roman: 'XIII',
     title: 'Hai Dudu × IMX', spineTitle: 'Dudu × IMX', coverTitle: 'DUDU × IMX',
     category: 'animation', categoryLabel: 'Animation', categoryShort: 'ANIM',
     subtitle: '2024 Drift Animation Teaser', year: '2024',
     spineBg: '#2b2826', spineFg: '#f0d894',
-    coverImg: "assets/imx-cover.webp", previewImg: "assets/imx-preview.webp",
+    coverImg: "assets/dudu-imx/imx-cover.webp", previewImg: "assets/dudu-imx/imx-preview.webp",
     description: 'High-octane stylized automotive teaser for Hai Dudu × IMX 2024, showcasing custom character-livery drift cars, speed lines, and dynamic cel-shaded storyboard panels.',
     pages: [
-      { img: "assets/imx-page-1.webp", label: 'Livery Front 3/4 Frame' },
-      { img: "assets/imx-page-2.webp", label: 'Rear Lights & Night Sequence' },
-      { img: "assets/imx-page-3.webp", label: 'Teaser Storyboard' }
+      { img: "assets/dudu-imx/imx-page-1.webp", label: 'Livery Front 3/4 Frame' },
+      { img: "assets/dudu-imx/imx-page-2.webp", label: 'Rear Lights & Night Sequence' },
+      { img: "assets/dudu-imx/imx-page-3.webp", label: 'Teaser Storyboard' }
     ],
     links: [
-      { label: 'Watch Teaser on Google Drive', url: 'https://drive.google.com/file/d/1cWQf6uD8UzFm9WTGN1DezYlykA_fPCkA/view' }
+      { label: 'Hai Dudu × IMX Teaser', localVideo: 'assets/dudu-imx/imx-teaser.mp4', thumb: 'assets/dudu-imx/imx-video-poster.webp', url: 'assets/dudu-imx/imx-teaser.mp4' }
     ]
   },
   {
-    id: 'dara', index: '12', roman: 'XII',
+    id: 'dara', index: '14', roman: 'XIV',
     title: 'Dara Nanggroe', spineTitle: 'Dara Nanggroe', coverTitle: 'DARA',
     category: 'animation', categoryLabel: 'Animation', categoryShort: '3D',
     subtitle: '3D Motion Graphic Project', year: '2024',
     spineBg: '#593d24', spineFg: '#f6dfaa',
-    coverImg: "assets/dara-cover.webp", previewImg: 'https://i.ytimg.com/vi/0FMbEv6jGYM/maxresdefault.jpg',
+    coverImg: "assets/dara-nanggroe/dara-cover.webp", previewImg: 'https://i.ytimg.com/vi/0FMbEv6jGYM/maxresdefault.jpg',
     description: '3D motion graphic exploration crafted in Cinema 4D and After Effects featuring glowing ornamental motion studies for Dara Nanggroe.',
     pages: [
       { img: 'https://i.ytimg.com/vi/0FMbEv6jGYM/maxresdefault.jpg', label: 'Dara Nanggroe', sub: '3D Motion Graphic Project' }
@@ -2532,27 +3162,27 @@ const PROJECTS = [
     ]
   },
   {
-    id: 'elgoog', index: '13', roman: 'XIII',
+    id: 'elgoog', index: '15', roman: 'XV',
     title: 'Elgoog Emoh', spineTitle: 'Elgoog Emoh', coverTitle: 'ELGOOG',
     category: 'animation', categoryLabel: 'Animation', categoryShort: '3D',
     subtitle: '3D Motion Graphic Project', year: '2024',
     spineBg: '#2c4454', spineFg: '#f4e8cf',
-    coverImg: "assets/elgoog-cover.webp", previewImg: 'https://i.ytimg.com/vi/X6CX6H2Wzj0/maxresdefault.jpg',
+    coverImg: "assets/elgoog-emoh/elgoog-cover.webp", previewImg: 'https://i.ytimg.com/vi/X6CX6H2Wzj0/maxresdefault.jpg',
     description: '3D product visualization loop and motion graphic study crafted in Cinema 4D and After Effects for Elgoog Emoh.',
     pages: [
       { img: 'https://i.ytimg.com/vi/X6CX6H2Wzj0/maxresdefault.jpg', label: 'Elgoog Emoh', sub: '3D Motion Graphic Project' }
     ],
     links: [
-      { label: 'Watch Elgoog Emoh', url: 'https://youtu.be/X6CX6H2Wzj0?si=ROWqQC3WIraObetL' }
+      { label: 'Watch Elgoog Emoh', url: 'https://youtu.be/X6CX6H2Wzj0' }
     ]
   },
   {
-    id: 'ryan', index: '14', roman: 'XIV',
+    id: 'ryan', index: '16', roman: 'XVI',
     title: 'Ryan Dimsum Logo', spineTitle: 'Ryan Dimsum', coverTitle: 'RYAN DIMSUM',
     category: 'animation', categoryLabel: 'Animation', categoryShort: '2D',
-    subtitle: '2D Animation Project', year: '2023—2024',
+    subtitle: '2D Animation Project', year: '2023–2024',
     spineBg: '#8c2f26', spineFg: '#f6dfaa',
-    coverImg: "assets/ryan-cover.webp", previewImg: 'https://i.ytimg.com/vi/-IqDIpYjQ8U/maxresdefault.jpg',
+    coverImg: "assets/ryan-dimsum/ryan-cover.webp", previewImg: 'https://i.ytimg.com/vi/-IqDIpYjQ8U/maxresdefault.jpg',
     description: '2D logo animation commission crafted for Ryan Dimsum.',
     pages: [
       { img: 'https://i.ytimg.com/vi/-IqDIpYjQ8U/maxresdefault.jpg', label: 'Ryan Dimsum Logo', sub: '2D Animation Project' }
@@ -2562,12 +3192,12 @@ const PROJECTS = [
     ]
   },
   {
-    id: 'qualita', index: '15', roman: 'XV',
+    id: 'qualita', index: '17', roman: 'XVII',
     title: 'Qualita Wrapfolio 2023', spineTitle: 'Qualita 2023', coverTitle: 'QUALITA',
     category: 'animation', categoryLabel: 'Animation', categoryShort: '2D',
     subtitle: '2D Motion Graphic Project', year: '2023',
     spineBg: '#4f6336', spineFg: '#f4e8cf',
-    coverImg: "assets/qualita-cover.webp", previewImg: 'https://i.ytimg.com/vi/PXabTb6Q9Bk/maxresdefault.jpg',
+    coverImg: "assets/qualita/qualita-cover.webp", previewImg: 'https://i.ytimg.com/vi/PXabTb6Q9Bk/maxresdefault.jpg',
     description: '2D motion graphic year-end recap reel created for Qualita Wrapfolio 2023.',
     pages: [
       { img: 'https://i.ytimg.com/vi/PXabTb6Q9Bk/maxresdefault.jpg', label: 'Qualita Wrapfolio 2023', sub: '2D Motion Graphic Project' }
@@ -2577,12 +3207,12 @@ const PROJECTS = [
     ]
   },
   {
-    id: 'maple', index: '16', roman: 'XVI',
+    id: 'maple', index: '18', roman: 'XVIII',
     title: '1st Year of The Maple Media', spineTitle: 'Maple Media', coverTitle: 'MAPLE',
     category: 'animation', categoryLabel: 'Animation', categoryShort: '2D',
     subtitle: '2D Motion Graphic Project', year: '2024',
     spineBg: '#824926', spineFg: '#f6dfaa',
-    coverImg: "assets/maple-cover.webp", previewImg: 'https://i.ytimg.com/vi/Odo2M3j6Tj0/maxresdefault.jpg',
+    coverImg: "assets/maple-media/maple-cover.webp", previewImg: 'https://i.ytimg.com/vi/Odo2M3j6Tj0/maxresdefault.jpg',
     description: '2D editorial motion graphic celebrating the first anniversary of The Maple Media.',
     pages: [
       { img: 'https://i.ytimg.com/vi/Odo2M3j6Tj0/maxresdefault.jpg', label: '1st Year of The Maple Media', sub: '2D Motion Graphic Project' }
@@ -2592,23 +3222,45 @@ const PROJECTS = [
     ]
   },
   {
-    id: 'deets', index: '17', roman: 'XVII',
-    title: 'Ecommurz - The #DEETS!', spineTitle: 'The #DEETS!', coverTitle: '#DEETS!',
+    id: 'deets', index: '19', roman: 'XIX',
+    title: 'Ecommurz — The #DEETS!', spineTitle: 'The #DEETS!', coverTitle: '#DEETS!',
     category: 'animation', categoryLabel: 'Animation', categoryShort: '2D',
     subtitle: '2D Motion Graphic Project', year: '2024',
     spineBg: '#4a2e57', spineFg: '#f4e8cf',
-    coverImg: "assets/deets-cover.webp", previewImg: 'https://i.ytimg.com/vi/PNcSLKUtYG8/maxresdefault.jpg',
+    coverImg: "assets/deets/deets-cover.webp", previewImg: 'https://i.ytimg.com/vi/PNcSLKUtYG8/maxresdefault.jpg',
     description: '2D motion graphic commission created for Ecommurz — The #DEETS!.',
     pages: [
-      { img: 'https://i.ytimg.com/vi/PNcSLKUtYG8/maxresdefault.jpg', label: 'Ecommurz - The #DEETS!', sub: '2D Motion Graphic Project' }
+      { img: 'https://i.ytimg.com/vi/PNcSLKUtYG8/maxresdefault.jpg', label: 'Ecommurz — The #DEETS!', sub: '2D Motion Graphic Project' }
     ],
     links: [
-      { label: 'Watch Ecommurz - The #DEETS!', url: 'https://youtu.be/PNcSLKUtYG8?si=QpGQ4gBzIK5KjZ49' }
+      { label: 'Watch Ecommurz — The #DEETS!', url: 'https://youtu.be/PNcSLKUtYG8' }
+    ]
+  },
+  {
+    id: 'bjak', index: '20', roman: 'XX',
+    title: 'BJAK+', spineTitle: 'BJAK+', coverTitle: 'BJAK+',
+    category: 'animation', categoryLabel: 'Animation', categoryShort: '3D',
+    subtitle: '4-in-1 Jumpstarter Launch', year: '2025–2026',
+    spineBg: '#0a2558', spineFg: '#f2f4f8',
+    coverImg: "assets/bjak/bjak-cover.webp", previewImg: "assets/bjak/bjak-key-cover.webp",
+    description: 'Full 3D/2D product launch campaign for BJAK+ 4-in-1 Jumpstarter (Geometry Design & Floral Edition) created for TikTok Shop — encompassing two main films (Final Teaser & Silhouette Teaser), Cinema 4D viewport-to-textured passes, animatics, storyboards, shotlists, and final key stills.',
+    pages: [
+      { img: "assets/bjak/bjak-key-cover.webp", label: 'Key Visual — Two Editions' },
+      { img: "assets/bjak/bjak-sil-hero.webp", label: 'Silhouette Teaser — Hero Still' },
+      { img: "assets/bjak/bjak-ft-s1.webp", label: 'Final Teaser — Smoke Reveal' },
+      { img: "assets/bjak/bjak-ft-s6.webp", label: 'Final Teaser — Shot S_6' },
+      { img: "assets/bjak/bjak-ft-s15.webp", label: 'Final Teaser — Shot S_15' },
+      { img: "assets/bjak/bjak-ft-sb1.webp", label: 'Final Teaser — Storyboard 1' },
+      { img: "assets/bjak/bjak-sil-sb1.webp", label: 'Silhouette Teaser — Storyboard 1' }
+    ],
+    links: [
+      { label: 'BJAK+ Final Teaser', driveId: '12vHj15XCK_h-7B5ky6l_PU3UT57GCm3S', url: 'https://drive.google.com/file/d/12vHj15XCK_h-7B5ky6l_PU3UT57GCm3S/view?usp=drivesdk' },
+      { label: 'Silhouette Teaser (Lens Flare)', driveId: '1qgb6rlMuWHZqRolSIqGAFhpskHaOVDNG', url: 'https://drive.google.com/file/d/1qgb6rlMuWHZqRolSIqGAFhpskHaOVDNG/view?usp=drivesdk' },
+      { label: 'Silhouette Teaser (No Lens Flare)', driveId: '151SFlreJQ9s6IE9x1qBcg7ruBNLxXA90', url: 'https://drive.google.com/file/d/151SFlreJQ9s6IE9x1qBcg7ruBNLxXA90/view?usp=drivesdk' }
     ]
   }
 ];
 
-const ROLES = { majemuk: 'Lead designer (main person in charge)', palem: 'Lead designer (main person in charge)' };
 const STORIES = {
  "majemuk": [
   "Give Majemuk Creative a recognisable identity across print and merchandise.",
@@ -2697,7 +3349,7 @@ const STORIES = {
  ]
 };
 
-const ME_IMG = "assets/me-portrait.webp";
+const ME_IMG = "assets/_site/me-portrait.webp";
 
 const state = {
   filter: 'all',
@@ -3078,12 +3730,220 @@ lbStage.addEventListener('touchend', (e) => {
 }, { passive: true });
 
 /* Modals */
+const EDITORIAL_META = {
+  majemuk: {
+    client: 'Majemuk Creative', platform: 'Brand Identity', format: 'Print & Collateral',
+    scope: 'Visual Identity', deliverables: 'Logo, IDs, Stationery', direction: 'Royal Blue & Dither',
+    summary: 'Visual identity system for Majemuk Creative in Bintaro, built around royal-blue textures, geometric marks, and clean editorial print.',
+    palette: [['#0000FF','Royal Blue'],['#111111','Ink Black'],['#D8D8D8','Flat Gray'],['#FFFFFF','Paper White']]
+  },
+  palem: {
+    client: 'Palem Consulting', platform: 'Brand Identity', format: 'Identity & Spatial',
+    scope: 'Tax Advisory Brand', deliverables: '8 Lockups & Stationery', direction: 'Emerald & Charcoal',
+    summary: 'Identity system for Palem Consulting uniting an origami-inspired emerald mark, charcoal stationery, office graphics, and storefront vinyl.',
+    palette: [['#1F4D3B','Deep Pine'],['#232629','Charcoal'],['#34B56C','Emerald'],['#F2F2EF','Off-White']]
+  },
+  'warkopolim-brand': {
+    client: 'Warkopolim', platform: 'Brand & Print', format: 'Merch, Menus & Signage',
+    scope: 'Outlet Collateral', deliverables: 'Uniforms, Menus & Canopy', direction: 'Retro Warkop Orange',
+    summary: 'Complete physical identity system for Warkopolim across outlets — uniting staff uniforms, branch-specific hardcover menus, acrylic signage, QR stands, pagers, and pop-up canopy tents.',
+    palette: [['#E84D0E','Polim Orange'],['#2B2D2F','Charcoal'],['#F4EFE2','Warm Ivory'],['#F4C430','Mustard']]
+  },
+  'warkopolim-sosmed': {
+    client: 'Warkopolim', platform: 'Instagram', format: 'Feed & Stories · Oct 2026',
+    scope: 'Community Campaign', deliverables: 'Profile, Feed Wall & Stories', direction: 'Vintage Print Energy',
+    summary: 'October 2026 social campaign for @warkopolim covering community activations including Poundfit Bintaro, Play Date Bogor, Pop Up Syahdu Vol. 3, and #PrayForKalimantan.',
+    palette: [['#E84D0E','Polim Orange'],['#F4C430','Mustard'],['#1F1D1B','Espresso'],['#F5F1E6','Newsprint']]
+  },
+  warkopolim: {
+    client: 'Warkopolim (Grind Boys)', platform: 'Brand, Print & Social', format: 'Multi-Outlet System',
+    scope: 'Identity, Merch & Social', deliverables: 'Menus, Signage, Tent & IG', direction: 'Signature Orange & Charcoal',
+    summary: 'Multi-outlet brand system for Warkopolim spanning 5-branch illustrated hardcover menus, crew uniforms, table QR & pagers, pop-up canopy tents, and community Instagram campaigns.',
+    role: 'Graphic designer, responsible for the works',
+    palette: [['#D8480A','Warkop Orange'],['#2A2A2A','Charcoal'],['#F4EFE2','Warm Cream'],['#E8A317','Mustard Gold']]
+  },
+  dinasti: {
+    client: 'Bakmie Dinasti', platform: 'Instagram & Brand', format: 'Social, Logo & Packaging',
+    scope: 'Identity & Social Feed', deliverables: 'Logo, Feed & Mockups', direction: 'Dinasti Navy & Crimson',
+    summary: 'Hong Kong-style halal black pepper noodle brand and Instagram campaign for @bakmiedinasti, pairing a bold retro wordmark with crisp packaging and dine-in applications.',
+    palette: [['#083848','Dinasti Navy'],['#D83828','Crimson Red'],['#F8F8E8','Warm Cream'],['#D8B888','Gold Sand']]
+  },
+  sibakong: {
+    client: 'Sibakong Bakmie', platform: 'Instagram & Print', format: '1080 × 1080 px / A3',
+    scope: 'F&B Campaign System', deliverables: 'Feed Mockups & Posters', direction: 'Retro HK Crimson',
+    summary: 'Retro Hong Kong-style halal noodle campaign pairing crimson backdrops, gold frames, Instagram mockups, and A3 outlet posters.',
+    palette: [['#9B1C1C','Crimson'],['#D4AF37','Gold'],['#1F1F1F','Ink'],['#F4EFE6','Cream']]
+  },
+  tapak: {
+    client: 'Baim Wong Product', platform: 'Instagram', format: '1080 × 1080 px',
+    scope: 'Launch & Feed Grid', deliverables: '8 Core Posts + Arc', direction: 'Crimson & Ember',
+    summary: 'Instagram launch campaign for Sate Maranggi Tapak Sakti, moving from teaser silhouettes into flame-driven product and bundle posts.',
+    palette: [['#7A0E0E','Ember'],['#B61C1C','Flame'],['#F59E0B','Amber'],['#1A1A1A','Charcoal']]
+  },
+  jago: {
+    client: 'Baim Wong Brand', platform: 'Instagram', format: '1080 × 1080 px',
+    scope: 'Feed & Launch Grid', deliverables: '8 Core Posts + Triptych', direction: 'Clean Marble & Navy',
+    summary: 'Instagram campaign and grid system for cookware brand Panci Jago, balancing bold product specs with clear visual rhythm.',
+    palette: [['#1B325F','Navy'],['#D4AF37','Gold'],['#C91818','Crimson'],['#F5F5F7','Marble']]
+  },
+  amerta: {
+    client: 'Amerta Mitra Propertindo', platform: 'Instagram', format: '1080 × 1080 px',
+    scope: 'Property Social Feed', deliverables: 'Profile & Story System', direction: 'Teal & Terracotta',
+    summary: 'Editorial social feed for Amerta Property in Sukabumi, combining architectural photography with warm terracotta and teal tiles.',
+    palette: [['#1F5C63','Deep Teal'],['#C47A52','Terracotta'],['#1E2426','Slate'],['#F1E9D6','Sand']]
+  },
+  active: {
+    client: 'MAP & Sekolah Relawan', platform: 'Instagram & TikTok', format: 'Social & Campaign',
+    scope: 'Event Campaign', deliverables: 'Stories & Challenge Posters', direction: 'Red & Editorial White',
+    summary: 'High-energy sports campaign for Get Active Festival, featuring TikTok challenge posters, running stories, and sharp editorial cutouts.',
+    palette: [['#B82822','Signal Red'],['#141414','Jet Black'],['#E6E6E2','Stone'],['#FFFFFF','White']]
+  },
+  lucas: {
+    client: 'Original IP', platform: 'YouTube', format: '16:9 2D Series',
+    scope: 'Series Development', deliverables: 'Episode, Characters & BG', direction: 'Hand-Drawn 2D',
+    summary: 'Original 2D animated series development with character turnarounds, expression studies, and painted background sequences.'
+  },
+  jsd: {
+    client: 'Hai Dudu × JSD', platform: 'YouTube', format: '16:9 Hybrid Teaser',
+    scope: 'Event Teaser', deliverables: 'Teaser & Storyboard', direction: '2D / 3D Hybrid',
+    summary: 'Hybrid animation teaser for Hai Dudu × JSD 2024 with myBCA, pairing expressive 2D characters over street-sports environments.'
+  },
+  ramayana: {
+    client: 'Hai Dudu × Ramayana', platform: 'Digital Video', format: '16:9 Campaign Teaser',
+    scope: 'Retail Teaser', deliverables: 'Teaser & Red-Line Board', direction: '2D + Live Action',
+    summary: 'Promotional animated teaser and storyboard for Hai Dudu × Ramayana Prime 2024, blending 2D character motion with live retail footage.'
+  },
+  imx: {
+    client: 'Hai Dudu × IMX', platform: 'Digital Video', format: '16:9 Drift Teaser',
+    scope: 'Automotive Teaser', deliverables: 'Teaser & Storyboard', direction: 'Cel-Shaded Speed',
+    summary: 'Stylized automotive teaser for Hai Dudu × IMX 2024 featuring custom character-livery drift cars, speed lines, and night sequences.'
+  },
+  dara: {
+    client: 'Dara Nanggroe', platform: 'YouTube', format: '16:9 3D Motion',
+    scope: '3D Visual Study', deliverables: 'Cinema 4D & AE Film', direction: 'Ornamental 3D',
+    summary: '3D motion graphic exploration built in Cinema 4D and After Effects featuring glowing ornamental motion studies.'
+  },
+  elgoog: {
+    client: 'Elgoog Emoh', platform: 'YouTube', format: '16:9 3D Motion',
+    scope: '3D Product Motion', deliverables: 'Cinema 4D & AE Loop', direction: 'Studio Visualization',
+    summary: '3D product visualization loop and motion graphic study crafted in Cinema 4D and After Effects.'
+  },
+  ryan: {
+    client: 'Ryan Dimsum', platform: 'YouTube', format: '16:9 2D Motion',
+    scope: 'Logo Animation', deliverables: 'Animated Brand Sting', direction: 'Clean 2D Character',
+    summary: '2D animated logo commission crafted for Ryan Dimsum.'
+  },
+  qualita: {
+    client: 'Qualita', platform: 'YouTube', format: '16:9 Motion Reel',
+    scope: 'Year-End Recap', deliverables: 'Wrapfolio 2023 Film', direction: 'Dynamic 2D Motion',
+    summary: '2D motion graphic year-end recap reel created for Qualita Wrapfolio 2023.'
+  },
+  maple: {
+    client: 'The Maple Media', platform: 'YouTube', format: '16:9 Editorial Motion',
+    scope: 'Anniversary Film', deliverables: '1st Year Motion Piece', direction: 'Editorial 2D',
+    summary: '2D editorial motion graphic celebrating the first anniversary of The Maple Media.'
+  },
+  bjak: {
+    client: 'BJAK+ (TikTok Shop)', platform: 'TikTok & Social Video', format: '9:16 3D/2D Launch',
+    scope: 'Full Launch Campaign', deliverables: '2 Main Films + Boards', direction: 'Cobalt & Porcelain',
+    summary: 'Complete 3D/2D product launch campaign for the BJAK+ 4-in-1 Jumpstarter across two signature editions — Geometry Design and Floral Edition — featuring the Final Teaser and Silhouette Teaser from Cinema 4D blocking through final After Effects compositing.',
+    palette: [['#062A6E','Cobalt Blue'],['#0A46C2','Flare Blue'],['#F4F6FA','Porcelain'],['#0D1017','Obsidian']]
+  },
+  deets: {
+    client: 'Ecommurz', platform: 'YouTube', format: '16:9 2D Motion',
+    scope: 'Show Motion Package', deliverables: 'The #DEETS! Motion', direction: 'Bold Typography',
+    summary: '2D motion graphic commission created for Ecommurz — The #DEETS!.'
+  }
+};
+
+function edPaletteHTML(palette) {
+  if (!palette || !palette.length) return '';
+  return `
+    <div class="ed-palette">
+      <div class="ed-palette-title">Color Palette</div>
+      <div class="ed-swatches">
+        ${palette.map(([hex, name]) => `
+          <div class="ed-swatch">
+            <span class="ed-swatch-dot" style="background:${hex};"></span>
+            <div>
+              <div class="ed-swatch-hex">${hex}</div>
+              <div class="ed-swatch-name">${name}</div>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
+}
+
+function edSecHeaderHTML(eyebrow, title, desc) {
+  return `
+    <div class="ed-sec-hdr">
+      <div class="ed-sec-hdr-l">
+        <div class="ed-eyebrow">${eyebrow}</div>
+        <h3 class="ed-section-title">${title}</h3>
+      </div>
+      <div class="ed-sec-hdr-r">
+        <p class="ed-text-wide">${desc}</p>
+      </div>
+    </div>
+  `;
+}
+
+function edHeroHTML(p, meta, toc, heroImg, heroOpts = {}) {
+  const heroClass = ['ed-hero-right', heroOpts.dark ? 'is-dark' : '', heroOpts.full ? 'is-fullbleed' : ''].filter(Boolean).join(' ');
+  return `
+    <section class="ed-hero" id="ed-sec-overview">
+      <div class="ed-hero-left">
+        <div>
+          <div class="ed-eyebrow">${p.categoryLabel}</div>
+          <h2 class="ed-title">${p.title}</h2>
+          <p class="ed-text">${meta.summary}</p>
+          <div class="ed-meta-grid">
+            <div><div class="ed-meta-k">Client</div><div class="ed-meta-v">${meta.client}</div></div>
+            <div><div class="ed-meta-k">Platform</div><div class="ed-meta-v">${meta.platform}</div></div>
+            <div style="grid-column:1/-1"><div class="ed-meta-k">Format</div><div class="ed-meta-v">${meta.format}</div></div>
+            <div><div class="ed-meta-k">Scope</div><div class="ed-meta-v">${meta.scope}</div></div>
+            <div><div class="ed-meta-k">Deliverables</div><div class="ed-meta-v">${meta.deliverables}</div></div>
+            <div><div class="ed-meta-k">Direction</div><div class="ed-meta-v">${meta.direction}</div></div>
+            <div><div class="ed-meta-k">Year</div><div class="ed-meta-v">${p.year}</div></div>
+            ${meta.role ? `<div style="grid-column:1/-1"><div class="ed-meta-k">My role</div><div class="ed-meta-v">${meta.role}</div></div>` : ''}
+          </div>
+        </div>
+        <nav class="ed-toc" aria-label="Contents">
+          <div class="ed-toc-label">Contents</div>
+          <ul class="ed-toc-list">
+            ${toc.map((t, i) => `
+              <li>
+                <button type="button" class="ed-toc-link${i === 0 ? ' active' : ''}" data-ed-jump="${t.id}">
+                  <span>${t.label}</span><span class="ed-arrow">↓</span>
+                </button>
+              </li>
+            `).join('')}
+          </ul>
+        </nav>
+      </div>
+      <div class="${heroClass}">
+        <img src="${escapeAttr(heroImg)}" alt="${escapeAttr(p.title)}" class="ed-zoomable" data-ed-lb="${escapeAttr(heroImg)}" data-ed-lb-title="${escapeAttr(p.title)}">
+      </div>
+    </section>
+  `;
+}
+
 function openProjectModal(projectId) {
   const list = getVisible();
   const idx = PROJECTS.findIndex(p => p.id === projectId);
   if (idx < 0) return;
   const p = PROJECTS[idx];
+  const meta = EDITORIAL_META[p.id] || {
+    client: p.title, platform: p.categoryLabel, format: p.subtitle,
+    scope: p.subtitle, deliverables: p.categoryLabel, direction: 'Editorial',
+    summary: p.description
+  };
   const visIdx = list.findIndex(item => item.id === projectId);
+  const prevProject = visIdx >= 0
+    ? list[(visIdx - 1 + list.length) % list.length]
+    : PROJECTS[(idx - 1 + PROJECTS.length) % PROJECTS.length];
   const nextProject = visIdx >= 0
     ? list[(visIdx + 1) % list.length]
     : PROJECTS[(idx + 1) % PROJECTS.length];
@@ -3091,181 +3951,976 @@ function openProjectModal(projectId) {
   state.modal = 'project';
   state.modalId = projectId;
   _pushModalHash('#/' + encodeURIComponent(projectId));
+
+  const sheet = document.getElementById('modalSheet');
+  if (sheet) sheet.classList.add('is-editorial');
+
   modalHeaderTitle.innerHTML = `
-    <span>Vol. ${p.roman} · ${p.categoryLabel} · ${p.year}</span>
-    <h2>${p.title}</h2>
+    <div class="ed-topbar-brand"><span class="ed-dot-blue"></span>${p.title}</div>
   `;
 
-  // Detect any YouTube links so they become playable directly inside the website
+  // Collect lightbox items cleanly
+  const lbItems = [];
+  const addLb = (img, label, sub = '') => {
+    if (!img) return;
+    if (!lbItems.some(it => it.img === img)) lbItems.push({ img, label: label || p.title, sub });
+  };
+
+  // Detect YouTube & local videos
   const ytEntries = [];
-  const otherLinks = [];
+  const localVideos = [];
   (p.links || []).forEach(l => {
     const ytId = getYouTubeId(l.url);
     if (ytId) ytEntries.push({ ...l, ytId });
-    else otherLinks.push(l);
-  });
-  const ytIdSet = new Set(ytEntries.map(y => y.ytId));
-
-  const actionParts = [];
-  if (ytEntries.length) {
-    actionParts.push(`<button class="pill-action" type="button" data-play-primary="0">▶ Play Video Here</button>`);
-    ytEntries.forEach(y => {
-      actionParts.push(`<a class="pill-action-ghost" href="${escapeAttr(y.url)}" target="_blank" rel="noopener">Open on YouTube ↗</a>`);
-    });
-  }
-  let firstDriveAdded = false;
-  otherLinks.forEach(l => {
-    const dMatch = l.url.match(/drive\.google\.com\/file\/d\/([\w-]+)/);
-    if (dMatch) {
-      const dId = dMatch[1];
-      if (!firstDriveAdded) {
-        actionParts.push(`<button class="pill-action" type="button" data-play-drive-primary="${dId}">▶ Play Video Here</button>`);
-        firstDriveAdded = true;
-      }
-      const extLabel = otherLinks.length > 1 ? `${escapeAttr(l.label)} ↗` : 'Open in Google Drive ↗';
-      actionParts.push(`<a class="pill-action-ghost" href="${escapeAttr(l.url)}" target="_blank" rel="noopener">${extLabel}</a>`);
-    } else {
-      actionParts.push(`<a class="pill-action" href="${escapeAttr(l.url)}" target="_blank" rel="noopener">▶ ${escapeAttr(l.label)}</a>`);
-    }
-  });
-  const linksHtml = actionParts.length ? `<div class="watch-row">${actionParts.join('')}</div>` : '';
-
-  // Inline playable YouTube card(s)
-  const videosHtml = ytEntries.map((y, vIdx) => `
-    <div class="video-card" data-video-card="${vIdx}">
-      <div class="video-stage" data-yt-stage="${vIdx}" data-yt-id="${escapeAttr(y.ytId)}" data-yt-title="${escapeAttr(y.label || p.title)}">
-        <button class="video-facade" type="button" data-play-yt="${vIdx}" aria-label="Play ${escapeAttr(y.label || p.title)}">
-          <img loading="lazy" decoding="async" src="https://i.ytimg.com/vi/${escapeAttr(y.ytId)}/maxresdefault.jpg" alt="${escapeAttr(y.label || p.title)}" onerror="if(this.src.includes('maxresdefault'))this.src=this.src.replace('maxresdefault','hqdefault')">
-          <span class="video-play-btn" aria-hidden="true">
-            <svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5l9.5 5.5L4 13.5V2.5z"/></svg>
-          </span>
-          <span class="video-play-label">Click to play video</span>
-        </button>
-      </div>
-      <div class="art-card-cap">
-        <strong>${escapeAttr(p.title)}</strong>
-        <span class="video-card-badge">● Playable YouTube</span>
-      </div>
-    </div>
-  `).join('');
-
-  // Skip static duplicate gallery cards that are purely the same YouTube thumbnail already shown in the player above
-  const displayPages = (p.pages || []).filter(pg => {
-    const m = typeof pg.img === 'string' && pg.img.match(/i\.ytimg\.com\/vi\/([a-zA-Z0-9_-]{11})\//);
-    return !(m && ytIdSet.has(m[1]));
+    else if (l.localVideo) localVideos.push(l);
   });
 
-  // Build ordered lightbox list (all distinct project stills so users can cycle smoothly through everything)
-  const lightboxItems = [];
-  const seenSrc = new Set();
-  const addLbItem = (src, label, sub) => {
-    if (!src || seenSrc.has(src)) return;
-    seenSrc.add(src);
-    lightboxItems.push({ src, label, sub });
-  };
-  addLbItem(p.previewImg, `${p.title} — Preview`, `Volume ${p.roman} · ${p.categoryLabel} (${p.year})`);
-  (p.pages || []).forEach(pg => {
-    addLbItem(pg.img, pg.label, pg.sub || `${p.title} · ${p.categoryLabel}`);
-  });
-  const lbIndexBySrc = new Map(lightboxItems.map((it, i) => [it.src, i]));
+  let html = '';
 
-  const galleryClass = p.twoCol ? 'gallery-grid two-col' : 'gallery-grid';
-  const galleryHtml = displayPages.length
-    ? `<div class="${galleryClass}">${displayPages.map(pg => {
-        const lbIdx = lbIndexBySrc.has(pg.img) ? lbIndexBySrc.get(pg.img) : 0;
-        return `
-          <div class="art-card">
-            <button class="zoomable-frame" type="button" data-lb-idx="${lbIdx}" aria-label="View ${escapeAttr(pg.label)} fullscreen">
-              <img loading="lazy" decoding="async" src="${pg.img}" alt="${escapeAttr(pg.label)}" onerror="if(this.src.includes('maxresdefault'))this.src=this.src.replace('maxresdefault','hqdefault')">
-              <span class="zoom-hint-badge" aria-hidden="true">⤢ Fullscreen</span>
-            </button>
-            <div class="art-card-cap">
-              <strong>${escapeAttr(pg.label)}</strong>
-              <span>${escapeAttr(pg.sub || p.categoryLabel)}</span>
+  if (p.id === 'jago') {
+    const toc = [
+      { id: 'ed-sec-overview', label: 'Overview' },
+      { id: 'ed-sec-triptych', label: 'Launch Triptych' },
+      { id: 'ed-sec-feedwall', label: 'Feed Wall' },
+      { id: 'ed-sec-promo', label: 'Product & Promo' },
+      { id: 'ed-sec-archive', label: 'Campaign Archive' },
+      { id: 'ed-sec-motion', label: 'Motion Cuts' }
+    ];
+    addLb('assets/panci-jago/pj-hero.webp', 'Panci Jago — Campaign Overview');
+    addLb('assets/panci-jago/pj-triptych.webp', 'Seamless Launch Triptych');
+    addLb('assets/panci-jago/pj-feedwall.webp', '9-Grid Feed Wall');
+    addLb('assets/panci-jago/pj-phone.webp', 'Instagram Mobile Post Mockup');
+    addLb('assets/panci-jago/pj-detail-1.webp', 'Anti Karat — Close-up Detail');
+    addLb('assets/panci-jago/pj-detail-2.webp', 'Semi Pressure Pot — Feature Post');
+    const posts = [
+      ['assets/panci-jago/pj-post-01.webp','Stir Wok 28 CM','Product'],
+      ['assets/panci-jago/pj-post-02.webp','Panci Andalan','Hero'],
+      ['assets/panci-jago/pj-post-03.webp','Semi Pressure Pot','Product'],
+      ['assets/panci-jago/pj-post-04.webp','Keluarga Jago','Set'],
+      ['assets/panci-jago/pj-post-05.webp','Stir Wok Variants','Product'],
+      ['assets/panci-jago/pj-post-06.webp','Pressure Pot Red','Product'],
+      ['assets/panci-jago/pj-post-07.webp','Anti Karat','Detail'],
+      ['assets/panci-jago/pj-post-08.webp','Campaign Visual','Promo']
+    ];
+    posts.forEach(([img, cap, tag]) => addLb(img, cap, tag));
+    html = `
+      <div class="ed-canvas">
+        ${edHeroHTML(p, meta, toc, 'assets/panci-jago/pj-hero.webp')}
+        <section class="ed-sec-band" id="ed-sec-triptych">
+          ${edSecHeaderHTML('Launch Grid', 'Seamless Launch Triptych', 'Three connected Instagram frames unite hero talent, key cookware specs, and a continuous ribbon accent across the profile row.')}
+          <div class="ed-pad-canvas">
+            <img src="assets/panci-jago/pj-triptych.webp" alt="Seamless Launch Triptych" class="ed-zoomable" data-ed-lb="assets/panci-jago/pj-triptych.webp" data-ed-lb-title="Seamless Launch Triptych">
+            <div class="ed-triptych-caps"><span>Stir Wok 28 CM</span><span>Hero Anchor Post</span><span>Semi Pressure Pot 8L</span></div>
+          </div>
+        </section>
+        <section class="ed-dark-band" id="ed-sec-feedwall">
+          <div class="ed-dark-left">
+            <div>
+              <div class="ed-eyebrow">Grid Rhythm</div>
+              <h3 class="ed-section-title">9-Grid Feed Wall</h3>
+              <p class="ed-text">Consistent framing alternates between product close-ups, family sets, and promo callouts so the feed reads cohesively at a glance.</p>
             </div>
-          </div>`;
-      }).join('')}</div>`
-    : '';
-
-  const previewLbIdx = lbIndexBySrc.has(p.previewImg) ? lbIndexBySrc.get(p.previewImg) : 0;
-
-  const driveItems = otherLinks.map(l => {
-    const id = (l.url.match(/drive\.google\.com\/file\/d\/([\w-]+)/) || [])[1];
-    return id ? { id, label: l.label || p.title, url: l.url, thumb: l.thumb || p.previewImg } : null;
-  }).filter(Boolean);
-  const driveHtml = driveItems.map(item => `
-    <div class="video-card">
-      <div class="video-stage" data-drive-stage="${item.id}">
-        <button class="video-facade" type="button" data-play-drive="${item.id}" aria-label="Play ${escapeAttr(item.label)}">
-          <img src="${escapeAttr(item.thumb)}" alt="${escapeAttr(item.label)}" style="object-fit:${item.thumb !== p.previewImg ? 'cover' : 'contain'}">
-          <span class="video-play-btn" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5l9.5 5.5L4 13.5V2.5z"/></svg></span>
-          <span class="video-play-label">Click to play · ${escapeAttr(item.label)}</span>
-        </button>
+            <div class="ed-dark-specs">
+              <span>Structured navy frame border</span>
+              <span>Shared marble surface lighting</span>
+              <span>Balanced white space &amp; crimson ribbons</span>
+            </div>
+          </div>
+          <div class="ed-dark-right">
+            <img src="assets/panci-jago/pj-feedwall.webp" alt="9-Grid Feed Wall" class="ed-zoomable" data-ed-lb="assets/panci-jago/pj-feedwall.webp" data-ed-lb-title="9-Grid Feed Wall">
+          </div>
+        </section>
+        <section class="ed-warm-band" id="ed-sec-promo">
+          <div class="ed-warm-left">
+            <img src="assets/panci-jago/pj-phone.webp" alt="Instagram Post Mockup" class="is-phone ed-zoomable" data-ed-lb="assets/panci-jago/pj-phone.webp" data-ed-lb-title="Instagram Mobile Post Mockup">
+          </div>
+          <div class="ed-warm-right">
+            <div>
+              <div class="ed-eyebrow">Detail System</div>
+              <h3 class="ed-section-title">Product &amp; Promo Focus</h3>
+              <p class="ed-text-wide">Feature posts isolate material durability and everyday utility with restrained copy, clean icon specs, and high-contrast accents.</p>
+              <div class="ed-detail-pair" style="margin-top:20px;">
+                <figure>
+                  <img src="assets/panci-jago/pj-detail-1.webp" alt="Anti Karat Detail" class="ed-zoomable" data-ed-lb="assets/panci-jago/pj-detail-1.webp" data-ed-lb-title="Anti Karat — Close-up Detail">
+                  <figcaption class="ed-figcap"><span>Anti Karat — Close-up detail</span></figcaption>
+                </figure>
+                <figure>
+                  <img src="assets/panci-jago/pj-detail-2.webp" alt="Semi Pressure Pot" class="ed-zoomable" data-ed-lb="assets/panci-jago/pj-detail-2.webp" data-ed-lb-title="Semi Pressure Pot — Feature Post">
+                  <figcaption class="ed-figcap"><span>Semi Pressure Pot — Feature post</span></figcaption>
+                </figure>
+              </div>
+            </div>
+            ${edPaletteHTML(meta.palette)}
+          </div>
+        </section>
+        <section class="ed-sec-band" id="ed-sec-archive">
+          ${edSecHeaderHTML('Archive', 'Campaign Archive', 'Complete Instagram post set pairing hero campaign artwork, individual SKU specs, and promo creatives across the launch window.')}
+          <div class="ed-grid-4">
+            ${posts.map(([img, cap, tag]) => `
+              <div class="ed-tile">
+                <img src="${img}" alt="${escapeAttr(cap)}" class="ed-zoomable" data-ed-lb="${img}" data-ed-lb-title="${escapeAttr(cap)}">
+                <div class="ed-figcap"><span>${cap}</span><span>${tag}</span></div>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+        <section class="ed-video-band" id="ed-sec-motion">
+          ${edSecHeaderHTML('Motion', 'Motion Cuts', 'Promotional motion graphic cuts delivered alongside the static Instagram campaign in audio and silent social formats.')}
+          <div class="ed-video-wrap is-two">
+            ${localVideos.map(v => `
+              <div>
+                <div class="ed-video-frame">
+                  <video controls preload="metadata" poster="${escapeAttr(v.thumb || '')}">
+                    <source src="${escapeAttr(v.localVideo)}" type="video/mp4">
+                  </video>
+                </div>
+                <div class="ed-video-cap"><span>${v.label}</span></div>
+              </div>
+            `).join('')}
+          </div>
+        </section>
       </div>
-    </div>`).join('');
-
-  modalBody.innerHTML = `
-    <div class="cover-showcase">
-      <button class="zoomable-frame" type="button" data-lb-idx="${previewLbIdx}" aria-label="View ${escapeAttr(p.title)} preview fullscreen">
-        <img loading="lazy" decoding="async" src="${p.previewImg}" alt="${escapeAttr(p.title)} thumbnail preview" onerror="if(this.src.includes('maxresdefault'))this.src=this.src.replace('maxresdefault','hqdefault')">
-        <span class="zoom-hint-badge" aria-hidden="true">⤢ Fullscreen</span>
-      </button>
-      <div>
-        <div class="cover-showcase-label">Original Full-Color Preview · Volume ${p.roman}</div>
-        <p class="project-desc">${p.description}</p>
-        <dl class="story">${ROLES[p.id] ? `<dt>My role</dt><dd>${ROLES[p.id]}</dd>` : ''}${['The brief','Approach','Deliverables'].map((h, i) => `<dt>${h}</dt><dd>${STORIES[p.id][i]}</dd>`).join('')}</dl>
-        <p class="ai-modal-note">*Shelf book cover is an AI-generated placeholder illustration; click any image to view fullscreen.</p>
-        ${linksHtml ? '<div style="margin-top:14px">' + linksHtml + '</div>' : ''}
+    `;
+  } else if (p.id === 'tapak') {
+    const toc = [
+      { id: 'ed-sec-overview', label: 'Overview' },
+      { id: 'ed-sec-arc', label: 'Launch Arc' },
+      { id: 'ed-sec-feedwall', label: 'Feed Wall' },
+      { id: 'ed-sec-promo', label: 'Bundle & Promo' },
+      { id: 'ed-sec-archive', label: 'Campaign Archive' }
+    ];
+    addLb('assets/sate-tapak-sakti/sts-hero.webp', 'Sate Tapak Sakti — Overview');
+    addLb('assets/sate-tapak-sakti/sts-arc.webp', 'Teaser-to-Reveal Launch Arc');
+    addLb('assets/sate-tapak-sakti/sts-feedwall.webp', '9-Grid Feed Wall');
+    addLb('assets/sate-tapak-sakti/sts-phone.webp', 'Instagram Mobile Post Mockup');
+    addLb('assets/sate-tapak-sakti/sts-detail-1.webp', 'Paketan Sakti — Grilling Kit');
+    addLb('assets/sate-tapak-sakti/sts-detail-2.webp', 'Bundle Set — Packaging Focus');
+    const posts = [
+      ['assets/sate-tapak-sakti/sts-post-01.webp','Jawara Reveal','Hero'],
+      ['assets/sate-tapak-sakti/sts-post-02.webp','Paketan Sakti','Kit'],
+      ['assets/sate-tapak-sakti/sts-post-03.webp','Silhouette Teaser','Teaser'],
+      ['assets/sate-tapak-sakti/sts-post-04.webp','Bundle Set','Pack'],
+      ['assets/sate-tapak-sakti/sts-post-05.webp','Full Jawara','Bundle'],
+      ['assets/sate-tapak-sakti/sts-post-06.webp','Beli 2 Hemat','Promo'],
+      ['assets/sate-tapak-sakti/sts-post-07.webp','Jawaranya Bumbu','Sauce'],
+      ['assets/sate-tapak-sakti/sts-post-08.webp','Gak Ada Lawan','Brand']
+    ];
+    posts.forEach(([img, cap, tag]) => addLb(img, cap, tag));
+    html = `
+      <div class="ed-canvas">
+        ${edHeroHTML(p, meta, toc, 'assets/sate-tapak-sakti/sts-hero.webp')}
+        <section class="ed-sec-band" id="ed-sec-arc">
+          ${edSecHeaderHTML('Launch Sequence', 'Teaser-to-Reveal Arc', 'Three-step Instagram sequence building anticipation from mystery footprints and silhouettes into the full Jawara reveal.')}
+          <div class="ed-pad-canvas">
+            <img src="assets/sate-tapak-sakti/sts-arc.webp" alt="Teaser-to-Reveal Launch Arc" class="ed-zoomable" data-ed-lb="assets/sate-tapak-sakti/sts-arc.webp" data-ed-lb-title="Teaser-to-Reveal Launch Arc">
+            <div class="ed-triptych-caps"><span>Footprints Teaser</span><span>Silhouette Teaser</span><span>Jawara Reveal</span></div>
+          </div>
+        </section>
+        <section class="ed-dark-band" id="ed-sec-feedwall">
+          <div class="ed-dark-left">
+            <div>
+              <div class="ed-eyebrow">Grid Rhythm</div>
+              <h3 class="ed-section-title">9-Grid Feed Wall</h3>
+              <p class="ed-text">High-energy crimson and fire visuals anchor launch teasers, grilling kits, and sauce promos inside a unified social wall.</p>
+            </div>
+            <div class="ed-dark-specs">
+              <span>Consistent ember &amp; crimson backdrop</span>
+              <span>Expressive custom display lettering</span>
+              <span>Product-first bundle storytelling</span>
+            </div>
+          </div>
+          <div class="ed-dark-right">
+            <img src="assets/sate-tapak-sakti/sts-feedwall.webp" alt="9-Grid Feed Wall" class="ed-zoomable" data-ed-lb="assets/sate-tapak-sakti/sts-feedwall.webp" data-ed-lb-title="9-Grid Feed Wall">
+          </div>
+        </section>
+        <section class="ed-warm-band" id="ed-sec-promo">
+          <div class="ed-warm-left">
+            <img src="assets/sate-tapak-sakti/sts-phone.webp" alt="Instagram Mobile Post" class="is-phone ed-zoomable" data-ed-lb="assets/sate-tapak-sakti/sts-phone.webp" data-ed-lb-title="Instagram Mobile Post Mockup">
+          </div>
+          <div class="ed-warm-right">
+            <div>
+              <div class="ed-eyebrow">Campaign &amp; Promos</div>
+              <h3 class="ed-section-title">Bundle &amp; Promo Focus</h3>
+              <p class="ed-text-wide">Curated social assets highlighting special bundle packs, grilling kits, and bottled Bumbu Jawara sauces for @satetapaksakti.</p>
+              <div class="ed-detail-pair" style="margin-top:20px;">
+                <figure>
+                  <img src="assets/sate-tapak-sakti/sts-detail-1.webp" alt="Paketan Sakti" class="ed-zoomable" data-ed-lb="assets/sate-tapak-sakti/sts-detail-1.webp" data-ed-lb-title="Paketan Sakti — Grilling Kit">
+                  <figcaption class="ed-figcap"><span>Paketan Sakti — Grilling kit</span></figcaption>
+                </figure>
+                <figure>
+                  <img src="assets/sate-tapak-sakti/sts-detail-2.webp" alt="Bundle Set" class="ed-zoomable" data-ed-lb="assets/sate-tapak-sakti/sts-detail-2.webp" data-ed-lb-title="Bundle Set — Packaging Focus">
+                  <figcaption class="ed-figcap"><span>Bundle Set — Packaging focus</span></figcaption>
+                </figure>
+              </div>
+            </div>
+            ${edPaletteHTML(meta.palette)}
+          </div>
+        </section>
+        <section class="ed-sec-band" id="ed-sec-archive">
+          ${edSecHeaderHTML('Archive', 'Campaign Archive', 'Eight core Instagram campaign posts spanning teasers, hero talent, packaged satay bundles, and sauce highlights.')}
+          <div class="ed-grid-4">
+            ${posts.map(([img, cap, tag]) => `
+              <div class="ed-tile">
+                <img src="${img}" alt="${escapeAttr(cap)}" class="ed-zoomable" data-ed-lb="${img}" data-ed-lb-title="${escapeAttr(cap)}">
+                <div class="ed-figcap"><span>${cap}</span><span>${tag}</span></div>
+              </div>
+            `).join('')}
+          </div>
+        </section>
       </div>
-    </div>
-    ${videosHtml}
-    ${driveHtml}
-    ${galleryHtml}
-  `;
+    `;
+  } else if (p.id === 'bjak') {
+    const toc = [
+      { id: 'ed-sec-overview', label: 'Overview' },
+      { id: 'ed-sec-films', label: 'Watch Films' },
+      { id: 'ed-sec-ft-board', label: 'Final Teaser Storyboard' },
+      { id: 'ed-sec-st-board', label: 'Silhouette Storyboard' },
+      { id: 'ed-sec-kv', label: 'Early KV Shotlist' }
+    ];
+    const ftBoards = [
+      ['assets/bjak/bjak-ft-01.webp', '01 · Opening Drop', 'Floral Edition tilts into frame with subtle side sway.'],
+      ['assets/bjak/bjak-ft-02.webp', '02 · Profile Turn', 'Vertical close-up rotating to reveal the side silhouette.'],
+      ['assets/bjak/bjak-ft-03.webp', '03 · Top Ports', 'Dynamic overhead angle showing USB and LED top bezel.'],
+      ['assets/bjak/bjak-ft-04.webp', '04 · Rising Edge', 'Low-angle push showcasing porcelain texture and floral wrap.'],
+      ['assets/bjak/bjak-ft-05.webp', '05 · Hose Reveal', 'Braided air-inflation hose emerging along the rear body.'],
+      ['assets/bjak/bjak-ft-06.webp', '06 · Dual Editions', 'Floral and Geometry units enter side-by-side.'],
+      ['assets/bjak/bjak-ft-07.webp', '07 · Tandem Spin', 'Counter-rotating choreography revealing both faces.'],
+      ['assets/bjak/bjak-ft-08.webp', '08 · Jump Start', 'Side callout highlighting jump-start output port.'],
+      ['assets/bjak/bjak-ft-09.webp', '09 · Emergency Inflation', 'Horizontal close-up marking inflation nozzle connection.'],
+      ['assets/bjak/bjak-ft-10.webp', '10 · USB Smart Output', 'Top-port macro callout for smart charging output.'],
+      ['assets/bjak/bjak-ft-11.webp', '11 · Built-in LED', 'Close-up highlighting integrated emergency lighting.'],
+      ['assets/bjak/bjak-ft-12.webp', '12 · End Card', 'BJAK+ Plus 4-in-1 Jumpstarter dual-edition lockup.']
+    ];
+    const ftAlts = [
+      ['assets/bjak/bjak-ft-08a.webp', '08a · Jump Start (Live)', 'Live-action car hood connection matching shot 08.'],
+      ['assets/bjak/bjak-ft-09a.webp', '09a · Tire Inflation (Live)', 'Live braided-hose inflation reference for shot 09.'],
+      ['assets/bjak/bjak-ft-10a.webp', '10a · USB Output (Live)', 'Live smart charging at 90% readout for shot 10.'],
+      ['assets/bjak/bjak-ft-11a.webp', '11a · LED Light (Live)', 'Live built-in LED beam test for shot 11.']
+    ];
+    const stBoards = [
+      ['assets/bjak/bjak-st-01.webp', '01 · Red Block', 'Tight vertical silhouette framing with front dial alignment.'],
+      ['assets/bjak/bjak-st-02.webp', '02 · 3/4 Rim', 'Overhead isometric silhouette highlighting top-port contour.'],
+      ['assets/bjak/bjak-st-03.webp', '03 · Cobalt Smoke', 'Dark device floating inside swirling cobalt mist.'],
+      ['assets/bjak/bjak-st-04.webp', '04 · Twin Editions', 'Side-by-side obsidian monoliths emerging in low light.'],
+      ['assets/bjak/bjak-st-05.webp', '05 · Diagonal Sweep', 'Dynamic lighting sweep across control dial and body.'],
+      ['assets/bjak/bjak-st-06.webp', '06 · Final Pairing', 'Symmetric dual-unit reveal locked on horizon line.']
+    ];
+    const kvShots = [
+      ['assets/bjak/bjak-kv-01.webp', 'S_1 · Edge Tease', 'Dark silhouette contour against deep cobalt gradient.'],
+      ['assets/bjak/bjak-kv-02.webp', 'S_2 · Rim Catch', 'Warm specular rim highlight grazing the top bezel.'],
+      ['assets/bjak/bjak-kv-03.webp', 'S_3 · Mist Halo', 'Backlit smoke framing centered floating silhouette.'],
+      ['assets/bjak/bjak-kv-04.webp', 'S_4 · Pedestal Duo', 'Floral and Geometry units atop dark billowing plinth.'],
+      ['assets/bjak/bjak-kv-05.webp', 'S_5 · Macro Pattern', 'Top-down amber light reveal across engraved graphics.'],
+      ['assets/bjak/bjak-kv-06.webp', 'S_6 · Dual Monolith', 'Balanced final silhouette on soft horizon mist.']
+    ];
+    addLb('assets/bjak/bjak-final-cover.webp', 'BJAK+ Final Teaser — Key Visual');
+    addLb('assets/bjak/bjak-sil-cover.webp', 'BJAK+ Silhouette Teaser — Key Visual');
+    ftBoards.forEach(([img, t]) => addLb(img, 'Final Teaser · ' + t));
+    ftAlts.forEach(([img, t]) => addLb(img, 'Final Teaser · ' + t));
+    stBoards.forEach(([img, t]) => addLb(img, 'Silhouette · ' + t));
+    kvShots.forEach(([img, t]) => addLb(img, 'Early KV Shotlist · ' + t));
 
-  // Wire fullscreen lightbox buttons
-  modalBody.querySelectorAll('[data-lb-idx]').forEach(btn => {
+    const sbGrid = (items, cols) => `
+      <div style="display:grid;grid-template-columns:repeat(${cols},minmax(0,1fr));gap:18px 16px;">
+        ${items.map(([img, title, note]) => `
+          <figure style="margin:0;cursor:zoom-in;" data-lb="${img}">
+            <img src="${img}" alt="${title}" loading="lazy" style="width:100%;aspect-ratio:9/16;object-fit:contain;background:#f7f7f4;display:block;border:none;border-radius:0;">
+            <figcaption style="padding:8px 0 0;border-top:1px solid rgba(17,17,17,0.12);margin-top:8px;">
+              <div style="font-size:11px;font-weight:600;letter-spacing:0.02em;color:#111111;line-height:1.35;">${title}</div>
+              <div style="font-size:11px;color:rgba(17,17,17,0.62);line-height:1.45;margin-top:2px;">${note}</div>
+            </figcaption>
+          </figure>
+        `).join('')}
+      </div>`;
+
+    const kvGrid = (items) => `
+      <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 16px;">
+        ${items.map(([img, title, note]) => `
+          <figure style="margin:0;cursor:zoom-in;" data-lb="${img}">
+            <img src="${img}" alt="${title}" loading="lazy" style="width:100%;aspect-ratio:9/16;object-fit:cover;display:block;border:none;border-radius:0;">
+            <figcaption style="padding:8px 0 0;border-top:1px solid rgba(244,246,250,0.16);margin-top:8px;">
+              <div style="font-size:11px;font-weight:600;letter-spacing:0.02em;color:#f4f6fa;line-height:1.35;">${title}</div>
+              <div style="font-size:11px;color:rgba(244,246,250,0.68);line-height:1.45;margin-top:2px;">${note}</div>
+            </figcaption>
+          </figure>
+        `).join('')}
+      </div>`;
+
+    html = `
+      <div class="ed-canvas">
+        ${edHeroHTML(p, meta, toc, 'assets/bjak/bjak-final-cover.webp', { dark: true })}
+
+        <section class="ed-video-band" id="ed-sec-films">
+          ${edSecHeaderHTML('Screening', 'Two Main Films', 'Final Teaser revealing both editions (Geometry Design & Floral Edition) and Silhouette Teaser building pre-launch anticipation.')}
+          <div class="ed-video-wrap is-two">
+            <div>
+              <div class="ed-video-frame" style="aspect-ratio:9/16;max-width:340px;margin:0 auto;border:none;">
+                <iframe src="https://drive.google.com/file/d/12vHj15XCK_h-7B5ky6l_PU3UT57GCm3S/preview" title="BJAK+ Final Teaser" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe>
+              </div>
+              <div class="ed-video-cap" style="max-width:340px;margin:10px auto 0;">
+                <span>01 · Final Teaser</span>
+                <a href="https://drive.google.com/file/d/12vHj15XCK_h-7B5ky6l_PU3UT57GCm3S/view?usp=drivesdk" target="_blank" rel="noopener">Open in Drive ↗</a>
+              </div>
+            </div>
+            <div>
+              <div class="ed-video-frame" style="aspect-ratio:9/16;max-width:340px;margin:0 auto;border:none;">
+                <iframe src="https://drive.google.com/file/d/1qgb6rlMuWHZqRolSIqGAFhpskHaOVDNG/preview" title="BJAK+ Silhouette Teaser" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe>
+              </div>
+              <div class="ed-video-cap" style="max-width:340px;margin:10px auto 0;">
+                <span>02 · Silhouette Teaser</span>
+                <a href="https://drive.google.com/file/d/1qgb6rlMuWHZqRolSIqGAFhpskHaOVDNG/view?usp=drivesdk" target="_blank" rel="noopener">Open in Drive ↗</a>
+              </div>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:720px;margin:28px auto 0;padding-top:20px;border-top:1px solid rgba(255,255,255,0.12);">
+            <figure style="margin:0;cursor:zoom-in;" data-lb="assets/bjak/bjak-final-cover.webp">
+              <img src="assets/bjak/bjak-final-cover.webp" alt="Final Teaser Cover" loading="lazy" style="width:100%;aspect-ratio:9/16;object-fit:cover;display:block;border:none;">
+              <figcaption style="font-size:11px;color:rgba(255,255,255,0.68);margin-top:8px;">Final Teaser Key Visual — Geometry & Floral</figcaption>
+            </figure>
+            <figure style="margin:0;cursor:zoom-in;" data-lb="assets/bjak/bjak-sil-cover.webp">
+              <img src="assets/bjak/bjak-sil-cover.webp" alt="Silhouette Teaser Cover" loading="lazy" style="width:100%;aspect-ratio:9/16;object-fit:cover;display:block;border:none;">
+              <figcaption style="font-size:11px;color:rgba(255,255,255,0.68);margin-top:8px;">Silhouette Teaser Key Visual — Pre-launch</figcaption>
+            </figure>
+          </div>
+          <div style="text-align:center;margin-top:18px;font-size:11px;color:rgba(255,255,255,0.62);">
+            Alternate export: <a href="https://drive.google.com/file/d/151SFlreJQ9s6IE9x1qBcg7ruBNLxXA90/view?usp=drivesdk" target="_blank" rel="noopener" style="color:#f4f6fa;text-decoration:underline;">Silhouette Teaser (No Lens Flare) ↗</a>
+          </div>
+        </section>
+
+        <section class="ed-section" id="ed-sec-ft-board">
+          ${edSecHeaderHTML('Final Teaser · Full Sequence', 'Storyboard (01–12)', 'Complete 12-frame technical storyboard directing camera angle, product rotation, hose reveal, and feature callouts from opening drop to end card.')}
+          ${sbGrid(ftBoards, 4)}
+          <div style="margin-top:36px;padding-top:24px;border-top:1px solid rgba(17,17,17,0.12);">
+            <div style="font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:rgba(17,17,17,0.55);margin-bottom:14px;">Alternate Action Plates · Live-Action Feature References (08a–11a)</div>
+            ${sbGrid(ftAlts, 4)}
+          </div>
+        </section>
+
+        <section class="ed-section ed-band-warm" id="ed-sec-st-board">
+          ${edSecHeaderHTML('Silhouette Teaser · Pre-Launch', 'Storyboard (01–06)', 'Six-frame lighting and blocking board charting the red-block layout, mist halo, twin reveal, and diagonal rim sweep.')}
+          ${sbGrid(stBoards, 3)}
+        </section>
+
+        <section class="ed-section" id="ed-sec-kv" style="background:#10141e;color:#f4f6fa;">
+          <div style="margin-bottom:24px;padding-bottom:16px;border-bottom:1px solid rgba(244,246,250,0.14);display:grid;grid-template-columns:180px 1fr;gap:20px;align-items:baseline;">
+            <span style="font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(244,246,250,0.58);">Look Development</span>
+            <div>
+              <h3 style="margin:0;font-size:20px;font-weight:500;letter-spacing:-0.02em;color:#f4f6fa;">Early Key Visual Shotlist (S_1–S_6)</h3>
+              <p style="margin:6px 0 0;font-size:12px;line-height:1.55;color:rgba(244,246,250,0.72);max-width:64ch;">Early look-dev stills defining silhouette edges, amber specular catchlights, cobalt smoke volume, and dual-edition framing before final animation.</p>
+            </div>
+          </div>
+          ${kvGrid(kvShots)}
+        </section>
+
+        <section class="ed-section ed-band-warm">
+          ${edPaletteHTML(meta.palette)}
+        </section>
+      </div>
+    `;
+  } else if (p.id === 'warkopolim-brand') {
+    const toc = [
+      { id: 'ed-sec-overview', label: 'Overview' },
+      { id: 'ed-sec-menus', label: 'Menus & Tables' },
+      { id: 'ed-sec-merch', label: 'Merch & Staff' },
+      { id: 'ed-sec-signage', label: 'Signage, QR & Pagers' },
+      { id: 'ed-sec-canopy', label: 'Canopy Tent' }
+    ];
+    [
+      ['assets/warkop-olim/wp-menu-lineup.webp','5-Branch Menu Lineup'],
+      ['assets/warkop-olim/wp-menu-hardcover.webp','Jakarta & Bogor Hardcover Menu'],
+      ['assets/warkop-olim/wp-table-tent.webp','KTG Table Tent Card'],
+      ['assets/warkop-olim/wp-bopet-boards.webp','Polim × Bopet Boards'],
+      ['assets/warkop-olim/wp-totebags.webp','Canvas Totebags'],
+      ['assets/warkop-olim/wp-stampbook.webp','Stamp Book'],
+      ['assets/warkop-olim/wp-jersey.webp','Jersey Rusdi67'],
+      ['assets/warkop-olim/wp-vest.webp','SPV Staff Vest'],
+      ['assets/warkop-olim/wp-idcard.webp','ID Card — Hilman'],
+      ['assets/warkop-olim/wp-acrylic-sign.webp','Acrylic Signage 2×2'],
+      ['assets/warkop-olim/wp-standing-signs.webp','Markas & Carousel Standing Signs'],
+      ['assets/warkop-olim/wp-table-qr.webp','Table QR — Bekasi B1'],
+      ['assets/warkop-olim/wp-pager-stickers.webp','Pager Stickers 01 & 02'],
+      ['assets/warkop-olim/wp-canopy-3q.webp','Canopy Tent 3/4 View'],
+      ['assets/warkop-olim/wp-canopy-front.webp','Canopy Tent Front View']
+    ].forEach(([img, cap]) => addLb(img, cap));
+    html = `
+      <div class="ed-canvas">
+        ${edHeroHTML(p, meta, toc, 'assets/warkop-olim/wp-menu-lineup.webp', { full: true })}
+        <section class="ed-sec-band" id="ed-sec-menus">
+          ${edSecHeaderHTML('Print &amp; Tables', 'Menus &amp; Table Displays', 'Custom illustrated hardcover menu books tailored to each outlet facade, paired with table tent cards and Polim × Bopet collab boards.')}
+          <div class="ed-grid-2" style="padding:0;gap:0;">
+            <div class="ed-tile is-auto"><img src="assets/warkop-olim/wp-menu-hardcover.webp" alt="Jakarta Bogor Hardcover Menu" class="ed-zoomable" data-ed-lb="assets/warkop-olim/wp-menu-hardcover.webp" data-ed-lb-title="Jakarta & Bogor Hardcover Menu"></div>
+            <div class="ed-tile is-auto"><img src="assets/warkop-olim/wp-table-tent.webp" alt="KTG Table Tent Card" class="ed-zoomable" data-ed-lb="assets/warkop-olim/wp-table-tent.webp" data-ed-lb-title="KTG Table Tent Card"></div>
+            <div class="ed-tile is-auto"><img src="assets/warkop-olim/wp-bopet-boards.webp" alt="Polim x Bopet Boards" class="ed-zoomable" data-ed-lb="assets/warkop-olim/wp-bopet-boards.webp" data-ed-lb-title="Polim × Bopet Boards"></div>
+            <div class="ed-tile is-auto"><img src="assets/warkop-olim/wp-menu-lineup.webp" alt="5-Branch Menu Lineup" class="ed-zoomable" data-ed-lb="assets/warkop-olim/wp-menu-lineup.webp" data-ed-lb-title="5-Branch Menu Lineup"></div>
+          </div>
+        </section>
+        <section class="ed-warm-band" id="ed-sec-merch">
+          <div class="ed-warm-left" style="flex-direction:column;align-items:flex-start;justify-content:center;gap:14px;">
+            <div>
+              <div class="ed-eyebrow">Apparel &amp; Goods</div>
+              <h3 class="ed-section-title">Merchandise &amp; Staff</h3>
+              <p class="ed-text">Brand-coded orange and charcoal uniforms alongside crew ID cards, customer stamp books, and canvas totebags.</p>
+            </div>
+            ${edPaletteHTML(meta.palette)}
+          </div>
+          <div class="ed-warm-right" style="padding:0;gap:0;">
+            <div class="ed-grid-2" style="padding:0;gap:0;">
+              <div class="ed-tile is-auto"><img src="assets/warkop-olim/wp-vest.webp" alt="SPV Vest" class="ed-zoomable" data-ed-lb="assets/warkop-olim/wp-vest.webp" data-ed-lb-title="SPV Staff Vest"></div>
+              <div class="ed-tile is-auto"><img src="assets/warkop-olim/wp-jersey.webp" alt="Jersey Rusdi67" class="ed-zoomable" data-ed-lb="assets/warkop-olim/wp-jersey.webp" data-ed-lb-title="Jersey Rusdi67"></div>
+              <div class="ed-tile is-auto"><img src="assets/warkop-olim/wp-totebags.webp" alt="Totebags" class="ed-zoomable" data-ed-lb="assets/warkop-olim/wp-totebags.webp" data-ed-lb-title="Canvas Totebags"></div>
+              <div class="ed-tile is-auto"><img src="assets/warkop-olim/wp-stampbook.webp" alt="Stamp Book" class="ed-zoomable" data-ed-lb="assets/warkop-olim/wp-stampbook.webp" data-ed-lb-title="Stamp Book"></div>
+            </div>
+            <img src="assets/warkop-olim/wp-idcard.webp" alt="ID Card Hilman" class="ed-zoomable" data-ed-lb="assets/warkop-olim/wp-idcard.webp" data-ed-lb-title="ID Card — Hilman" style="width:100%;">
+          </div>
+        </section>
+        <section class="ed-dark-band" id="ed-sec-signage">
+          <div class="ed-dark-left">
+            <div>
+              <div class="ed-eyebrow">Wayfinding &amp; Service</div>
+              <h3 class="ed-section-title">Signage, QR &amp; Pagers</h3>
+              <p class="ed-text">High-contrast acrylic signs, standing Markas &amp; Carousel boards, Bekasi B1 table QR displays, and numbered pager stickers keep daily service legible.</p>
+            </div>
+            <div class="ed-dark-specs">
+              <span>Acrylic 2×2 interior signage</span>
+              <span>Bekasi B1 table QR system</span>
+              <span>Custom pager stickers 01 &amp; 02</span>
+            </div>
+          </div>
+          <div class="ed-dark-right is-padded">
+            <div class="ed-grid-2" style="padding:0;gap:0;">
+              <div class="ed-tile is-auto"><img src="assets/warkop-olim/wp-acrylic-sign.webp" alt="Acrylic Signage" class="ed-zoomable" data-ed-lb="assets/warkop-olim/wp-acrylic-sign.webp" data-ed-lb-title="Acrylic Signage 2×2"></div>
+              <div class="ed-tile is-auto"><img src="assets/warkop-olim/wp-standing-signs.webp" alt="Standing Signs" class="ed-zoomable" data-ed-lb="assets/warkop-olim/wp-standing-signs.webp" data-ed-lb-title="Markas & Carousel Standing Signs"></div>
+              <div class="ed-tile is-auto"><img src="assets/warkop-olim/wp-table-qr.webp" alt="Table QR Bekasi" class="ed-zoomable" data-ed-lb="assets/warkop-olim/wp-table-qr.webp" data-ed-lb-title="Table QR — Bekasi B1"></div>
+              <div class="ed-tile is-auto"><img src="assets/warkop-olim/wp-pager-stickers.webp" alt="Pager Stickers" class="ed-zoomable" data-ed-lb="assets/warkop-olim/wp-pager-stickers.webp" data-ed-lb-title="Pager Stickers 01 & 02"></div>
+            </div>
+          </div>
+        </section>
+        <section class="ed-sec-band" id="ed-sec-canopy">
+          ${edSecHeaderHTML('Pop-Up Activation', 'WP × Tenant Canopy Tent', 'Bold orange patterned canopy featuring repeating WARKOPOLIM fascia lettering and illustrated Lapak Pilihan Warga Polim backdrop.')}
+          <div class="ed-grid-2" style="padding:0;gap:0;">
+            <div class="ed-tile is-auto"><img src="assets/warkop-olim/wp-canopy-3q.webp" alt="Canopy Tent 3/4" class="ed-zoomable" data-ed-lb="assets/warkop-olim/wp-canopy-3q.webp" data-ed-lb-title="Canopy Tent 3/4 View"></div>
+            <div class="ed-tile is-auto"><img src="assets/warkop-olim/wp-canopy-front.webp" alt="Canopy Tent Front" class="ed-zoomable" data-ed-lb="assets/warkop-olim/wp-canopy-front.webp" data-ed-lb-title="Canopy Tent Front View"></div>
+          </div>
+        </section>
+      </div>
+    `;
+  } else if (p.id === 'warkopolim-sosmed') {
+    const toc = [
+      { id: 'ed-sec-overview', label: 'Overview' },
+      { id: 'ed-sec-profile', label: 'Profile Grid' },
+      { id: 'ed-sec-trio', label: 'Phone Showcase' }
+    ];
+    addLb('assets/warkop-olim/wp-ig-feedwall.webp', 'Diagonal Feed Wall — Oct 2026');
+    addLb('assets/warkop-olim/wp-ig-profile.webp', 'Instagram Profile Grid');
+    addLb('assets/warkop-olim/wp-ig-trio.webp', 'Trio Phone Showcase');
+    html = `
+      <div class="ed-canvas">
+        ${edHeroHTML(p, meta, toc, 'assets/warkop-olim/wp-ig-feedwall.webp', { full: true })}
+        <section class="ed-warm-band" id="ed-sec-profile">
+          <div class="ed-warm-left" style="flex-direction:column;align-items:flex-start;justify-content:center;gap:14px;">
+            <div>
+              <div class="ed-eyebrow">Social Identity</div>
+              <h3 class="ed-section-title">Instagram Profile Grid</h3>
+              <p class="ed-text">Unified @warkopolim feed rhythm across community events (Poundfit Bintaro, Play Date Bogor, Pop Up Syahdu Vol. 3), sports posts, and #PrayForKalimantan.</p>
+            </div>
+            ${edPaletteHTML(meta.palette)}
+          </div>
+          <div class="ed-warm-right" style="padding:0;">
+            <img src="assets/warkop-olim/wp-ig-profile.webp" alt="Warkopolim IG Profile" class="ed-zoomable" data-ed-lb="assets/warkop-olim/wp-ig-profile.webp" data-ed-lb-title="Instagram Profile Grid" style="width:100%;">
+          </div>
+        </section>
+        <section class="ed-dark-band" id="ed-sec-trio">
+          <div class="ed-dark-left">
+            <div>
+              <div class="ed-eyebrow">Campaign Preview</div>
+              <h3 class="ed-section-title">Trio Phone Showcase</h3>
+              <p class="ed-text">Story and feed posters side by side demonstrating typographic flexibility across fitness, family, pop-up market, and charity formats.</p>
+            </div>
+            <div class="ed-dark-specs">
+              <span>Poundfit Bintaro story poster</span>
+              <span>Play Date Bogor with Cielo</span>
+              <span>Pop Up Syahdu Vol. 3 &amp; relief art</span>
+            </div>
+          </div>
+          <div class="ed-dark-right">
+            <img src="assets/warkop-olim/wp-ig-trio.webp" alt="Warkopolim IG Trio" class="ed-zoomable" data-ed-lb="assets/warkop-olim/wp-ig-trio.webp" data-ed-lb-title="Trio Phone Showcase">
+          </div>
+        </section>
+      </div>
+    `;
+  } else if (p.id === 'warkopolim') {
+    const toc = [
+      { id: 'ed-sec-overview', label: 'Overview' },
+      { id: 'ed-sec-merch', label: 'Merchandise & Staff' },
+      { id: 'ed-sec-menus', label: 'Menus & Displays' },
+      { id: 'ed-sec-signage', label: 'Signage, QR & Pagers' },
+      { id: 'ed-sec-canopy', label: 'Canopy Tent' },
+      { id: 'ed-sec-social', label: 'Instagram & Social' }
+    ];
+    // Folder 01: Merchandise & Staff (5)
+    addLb('assets/warkop-olim/wp-merch-tote.webp', 'Branded Totebags — Studio Mockup');
+    addLb('assets/warkop-olim/wp-merch-stamp.webp', 'Customer Stamp Book');
+    addLb('assets/warkop-olim/wp-merch-jersey.webp', 'Rusdi 67 Crew Jersey');
+    addLb('assets/warkop-olim/wp-merch-vest.webp', 'SPV Uniform Vest');
+    addLb('assets/warkop-olim/wp-merch-id.webp', 'Staff ID Card — Hilman');
+    // Folder 02: Menus & Table Displays (4)
+    addLb('assets/warkop-olim/wp-menu-lineup.webp', '5-Branch Hardcover Menu Lineup');
+    addLb('assets/warkop-olim/wp-menu-hardcover.webp', 'Jakarta & Bogor Hardcover Menu');
+    addLb('assets/warkop-olim/wp-menu-tent.webp', 'KTG Table Tent Card');
+    addLb('assets/warkop-olim/wp-menu-bopet.webp', 'Polim × Bopet Boards');
+    // Folder 03: Signage, QR & Pagers (4)
+    addLb('assets/warkop-olim/wp-sign-acrylic.webp', 'Acrylic Signage 2×2 Grid');
+    addLb('assets/warkop-olim/wp-sign-standing.webp', 'Markas & Carousel Standing Signs');
+    addLb('assets/warkop-olim/wp-sign-qr.webp', 'Table QR — Bekasi B1');
+    addLb('assets/warkop-olim/wp-sign-pager.webp', 'Pager Stickers 01 & 02');
+    // Folder 04: Canopy Tent (2)
+    addLb('assets/warkop-olim/wp-canopy-3q.webp', 'WP × Tenant Canopy — 3/4 View');
+    addLb('assets/warkop-olim/wp-canopy-front.webp', 'WP × Tenant Canopy — Front View');
+    // Folder 05: Instagram Sosmed Okt 2026 (3)
+    addLb('assets/warkop-olim/wp-ig-profile.webp', 'Instagram Profile Grid (@warkopolim)');
+    addLb('assets/warkop-olim/wp-ig-wall.webp', 'Instagram Diagonal Feed Wall');
+    addLb('assets/warkop-olim/wp-ig-trio.webp', 'Instagram Trio Phone Showcase');
+
+    html = `
+      <div class="ed-canvas">
+        ${edHeroHTML(p, meta, toc, 'assets/warkop-olim/wp-ig-wall.webp', { full: true })}
+
+        <section class="ed-warm-band" id="ed-sec-merch">
+          <div class="ed-warm-left" style="flex-direction:column;align-items:flex-start;justify-content:center;gap:12px;">
+            <div class="ed-eyebrow">Folder 01 · Uniform &amp; Merch</div>
+            <h3 class="ed-section-title">Merchandise &amp; Staff</h3>
+            <p class="ed-text">Branded canvas totebags, customer stamp books, Rusdi 67 crew jerseys, charcoal SPV apron vests, and staff ID badges.</p>
+          </div>
+          <div class="ed-warm-right" style="padding:0;gap:0;">
+            <img src="assets/warkop-olim/wp-merch-vest.webp" alt="SPV Vest" class="ed-zoomable" data-ed-lb="assets/warkop-olim/wp-merch-vest.webp" data-ed-lb-title="SPV Uniform Vest" style="width:100%;">
+            <div class="ed-grid-2" style="padding:0;gap:0;">
+              <div class="ed-tile is-auto"><img src="assets/warkop-olim/wp-merch-tote.webp" alt="Totebags" class="ed-zoomable" data-ed-lb="assets/warkop-olim/wp-merch-tote.webp" data-ed-lb-title="Branded Totebags — Studio Mockup"></div>
+              <div class="ed-tile is-auto"><img src="assets/warkop-olim/wp-merch-stamp.webp" alt="Stamp Book" class="ed-zoomable" data-ed-lb="assets/warkop-olim/wp-merch-stamp.webp" data-ed-lb-title="Customer Stamp Book"></div>
+              <div class="ed-tile is-auto"><img src="assets/warkop-olim/wp-merch-jersey.webp" alt="Rusdi 67 Jersey" class="ed-zoomable" data-ed-lb="assets/warkop-olim/wp-merch-jersey.webp" data-ed-lb-title="Rusdi 67 Crew Jersey"></div>
+              <div class="ed-tile is-auto"><img src="assets/warkop-olim/wp-merch-id.webp" alt="Staff ID Card" class="ed-zoomable" data-ed-lb="assets/warkop-olim/wp-merch-id.webp" data-ed-lb-title="Staff ID Card — Hilman"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="ed-sec-band" id="ed-sec-menus">
+          ${edSecHeaderHTML('Folder 02 · Print &amp; Table', 'Menus &amp; Table Displays', 'Five custom orange hardcover menus illustrated with each branch facade, paired with Jakarta/Bogor editions, KTG table tents, and Polim × Bopet boards.')}
+          <div class="ed-pad-canvas is-bleed">
+            <img src="assets/warkop-olim/wp-menu-lineup.webp" alt="5-Branch Menu Lineup" class="ed-zoomable" data-ed-lb="assets/warkop-olim/wp-menu-lineup.webp" data-ed-lb-title="5-Branch Hardcover Menu Lineup">
+          </div>
+          <div class="ed-grid-3" style="padding:0;gap:0;">
+            <div class="ed-tile is-auto"><img src="assets/warkop-olim/wp-menu-hardcover.webp" alt="Jakarta & Bogor Hardcover Menu" class="ed-zoomable" data-ed-lb="assets/warkop-olim/wp-menu-hardcover.webp" data-ed-lb-title="Jakarta & Bogor Hardcover Menu"></div>
+            <div class="ed-tile is-auto"><img src="assets/warkop-olim/wp-menu-tent.webp" alt="KTG Table Tent Card" class="ed-zoomable" data-ed-lb="assets/warkop-olim/wp-menu-tent.webp" data-ed-lb-title="KTG Table Tent Card"></div>
+            <div class="ed-tile is-auto"><img src="assets/warkop-olim/wp-menu-bopet.webp" alt="Polim x Bopet Boards" class="ed-zoomable" data-ed-lb="assets/warkop-olim/wp-menu-bopet.webp" data-ed-lb-title="Polim × Bopet Boards"></div>
+          </div>
+          <div style="padding:18px 32px;">${edPaletteHTML(meta.palette)}</div>
+        </section>
+
+        <section class="ed-sec-band" id="ed-sec-signage">
+          ${edSecHeaderHTML('Folder 03 · Wayfinding', 'Signage, Table QR &amp; Pagers', 'Acrylic outlet signage, Markas and Carousel standing boards, Bekasi table QR stands, and custom buzzer pager stickers.')}
+          <div class="ed-grid-2" style="padding:0;gap:0;">
+            <div class="ed-tile is-auto"><img src="assets/warkop-olim/wp-sign-acrylic.webp" alt="Acrylic Signage" class="ed-zoomable" data-ed-lb="assets/warkop-olim/wp-sign-acrylic.webp" data-ed-lb-title="Acrylic Signage 2×2 Grid"></div>
+            <div class="ed-tile is-auto"><img src="assets/warkop-olim/wp-sign-standing.webp" alt="Standing Signs" class="ed-zoomable" data-ed-lb="assets/warkop-olim/wp-sign-standing.webp" data-ed-lb-title="Markas & Carousel Standing Signs"></div>
+            <div class="ed-tile is-auto"><img src="assets/warkop-olim/wp-sign-qr.webp" alt="Table QR Bekasi" class="ed-zoomable" data-ed-lb="assets/warkop-olim/wp-sign-qr.webp" data-ed-lb-title="Table QR — Bekasi B1"></div>
+            <div class="ed-tile is-auto"><img src="assets/warkop-olim/wp-sign-pager.webp" alt="Pager Stickers" class="ed-zoomable" data-ed-lb="assets/warkop-olim/wp-sign-pager.webp" data-ed-lb-title="Pager Stickers 01 & 02"></div>
+          </div>
+        </section>
+
+        <section class="ed-warm-band" id="ed-sec-canopy">
+          <div class="ed-warm-left" style="flex-direction:column;align-items:flex-start;justify-content:center;gap:12px;">
+            <div class="ed-eyebrow">Folder 04 · Activation Tent</div>
+            <h3 class="ed-section-title">WP × Tenant Canopy Tent</h3>
+            <p class="ed-text">Branded orange pop-up canopy for tenant collaborations featuring repeating WARKOPOLIM fascia text and the Lapak Pilihan Warga Polim backdrop.</p>
+          </div>
+          <div class="ed-warm-right" style="padding:0;gap:0;">
+            <div class="ed-grid-2" style="padding:0;gap:0;">
+              <div class="ed-tile is-auto"><img src="assets/warkop-olim/wp-canopy-3q.webp" alt="Canopy 3/4 View" class="ed-zoomable" data-ed-lb="assets/warkop-olim/wp-canopy-3q.webp" data-ed-lb-title="WP × Tenant Canopy — 3/4 View"></div>
+              <div class="ed-tile is-auto"><img src="assets/warkop-olim/wp-canopy-front.webp" alt="Canopy Front View" class="ed-zoomable" data-ed-lb="assets/warkop-olim/wp-canopy-front.webp" data-ed-lb-title="WP × Tenant Canopy — Front View"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="ed-dark-band" id="ed-sec-social" style="grid-template-columns:1fr;">
+          <div style="padding:28px 32px;border-bottom:1px solid rgba(255,255,255,0.12);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;">
+            <div>
+              <div class="ed-eyebrow" style="color:rgba(255,255,255,0.52);">Folder 05 · Instagram Sosmed Okt 2026</div>
+              <h3 class="ed-section-title" style="color:#f5f5f2;margin-bottom:4px;">Social Media &amp; Campaign Visuals</h3>
+              <p class="ed-text-wide" style="color:rgba(255,255,255,0.68);">Full @warkopolim Instagram system covering Poundfit Bintaro, Play Date Bogor, Pop Up Syahdu Vol. 3, Live Music, Bundling Menu, ASEAN Cup Champions, and #PrayForKalimantan.</p>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:0;background:#181b22;">
+            <img src="assets/warkop-olim/wp-ig-profile.webp" alt="Instagram Profile Grid" class="ed-zoomable" data-ed-lb="assets/warkop-olim/wp-ig-profile.webp" data-ed-lb-title="Instagram Profile Grid (@warkopolim)" style="width:100%;height:auto;display:block;">
+            <img src="assets/warkop-olim/wp-ig-wall.webp" alt="Instagram Diagonal Feed Wall" class="ed-zoomable" data-ed-lb="assets/warkop-olim/wp-ig-wall.webp" data-ed-lb-title="Instagram Diagonal Feed Wall" style="width:100%;height:auto;display:block;">
+            <img src="assets/warkop-olim/wp-ig-trio.webp" alt="Instagram Trio Phone Showcase" class="ed-zoomable" data-ed-lb="assets/warkop-olim/wp-ig-trio.webp" data-ed-lb-title="Instagram Trio Phone Showcase" style="width:100%;height:auto;display:block;">
+          </div>
+        </section>
+      </div>
+    `;
+  } else if (p.id === 'dinasti') {
+    const toc = [
+      { id: 'ed-sec-overview', label: 'Overview' },
+      { id: 'ed-sec-social', label: 'Social System' },
+      { id: 'ed-sec-feedwall', label: 'Feed Wall' },
+      { id: 'ed-sec-logo', label: 'Logo System' },
+      { id: 'ed-sec-merch', label: 'Packaging & Space' }
+    ];
+    addLb('assets/bakso-dinasti/bd-collage.webp', 'Bakmie Dinasti — Campaign Collage');
+    addLb('assets/bakso-dinasti/bd-accordion.webp', 'Accordion Carousel Mockup');
+    addLb('assets/bakso-dinasti/bd-trio.webp', 'Social Post Trio Flatlay');
+    addLb('assets/bakso-dinasti/bd-feedwall.webp', 'Instagram Feed Wall');
+    addLb('assets/bakso-dinasti/bd-logo-cover.webp', 'Primary Wordmark');
+    addLb('assets/bakso-dinasti/bd-clearspace.webp', 'Logo Clearspace & Grid');
+    addLb('assets/bakso-dinasti/bd-variations.webp', 'Logo Variations');
+    addLb('assets/bakso-dinasti/bd-ribbons.webp', 'Brand Ribbons & Patterns');
+    addLb('assets/bakso-dinasti/bd-packaging.webp', 'Takeaway Box & Chopsticks');
+    addLb('assets/bakso-dinasti/bd-bowl.webp', 'Ceramic Bowl & Iced Tea Cup');
+    addLb('assets/bakso-dinasti/bd-tote.webp', 'Canvas Tote Bag');
+    addLb('assets/bakso-dinasti/bd-signage.webp', 'Wall Signage');
+    html = `
+      <div class="ed-canvas">
+        ${edHeroHTML(p, meta, toc, 'assets/bakso-dinasti/bd-collage.webp', { dark: true, full: true })}
+        <section class="ed-sec-band" id="ed-sec-social">
+          ${edSecHeaderHTML('Instagram Campaign', 'Social Carousel &amp; Trio', 'Coordinated promo cards and carousel frames balance retro Hong Kong diner framing with crisp halal noodle photography.')}
+          <div class="ed-grid-2" style="padding:0;gap:0;">
+            <div class="ed-tile is-auto">
+              <img src="assets/bakso-dinasti/bd-accordion.webp" alt="Accordion Carousel" class="ed-zoomable" data-ed-lb="assets/bakso-dinasti/bd-accordion.webp" data-ed-lb-title="Accordion Carousel Mockup">
+            </div>
+            <div class="ed-tile is-auto">
+              <img src="assets/bakso-dinasti/bd-trio.webp" alt="Post Trio Flatlay" class="ed-zoomable" data-ed-lb="assets/bakso-dinasti/bd-trio.webp" data-ed-lb-title="Social Post Trio Flatlay">
+            </div>
+          </div>
+        </section>
+        <section class="ed-dark-band" id="ed-sec-feedwall">
+          <div class="ed-dark-left">
+            <div>
+              <div class="ed-eyebrow">Grid Rhythm</div>
+              <h3 class="ed-section-title">Instagram Feed Wall</h3>
+              <p class="ed-text">Unified Dinasti Navy halftones, crimson bursts, and gold accents keep menu launches, promos, and brand stories visually connected.</p>
+            </div>
+            <div class="ed-dark-specs">
+              <span>Dinasti Navy &amp; Crimson system</span>
+              <span>Halftone texture &amp; bold badges</span>
+              <span>GoFood, GrabFood &amp; ShopeeFood</span>
+            </div>
+          </div>
+          <div class="ed-dark-right">
+            <img src="assets/bakso-dinasti/bd-feedwall.webp" alt="Bakmie Dinasti Feed Wall" class="ed-zoomable" data-ed-lb="assets/bakso-dinasti/bd-feedwall.webp" data-ed-lb-title="Instagram Feed Wall">
+          </div>
+        </section>
+        <section class="ed-warm-band" id="ed-sec-logo">
+          <div class="ed-warm-left" style="flex-direction:column;align-items:flex-start;justify-content:center;gap:14px;">
+            <div>
+              <div class="ed-eyebrow">Identity System</div>
+              <h3 class="ed-section-title">Logo &amp; Palette</h3>
+              <p class="ed-text">Stacked 3D retro wordmark supported by clearspace rules, lockup variations, and repeating border patterns.</p>
+            </div>
+            ${edPaletteHTML(meta.palette)}
+          </div>
+          <div class="ed-warm-right" style="padding:0;gap:0;">
+            <img src="assets/bakso-dinasti/bd-logo-cover.webp" alt="Primary Logo" class="ed-zoomable" data-ed-lb="assets/bakso-dinasti/bd-logo-cover.webp" data-ed-lb-title="Primary Wordmark" style="width:100%;">
+            <div class="ed-detail-pair" style="gap:0;margin:0;">
+              <img src="assets/bakso-dinasti/bd-clearspace.webp" alt="Logo Clearspace" class="ed-zoomable" data-ed-lb="assets/bakso-dinasti/bd-clearspace.webp" data-ed-lb-title="Logo Clearspace & Grid">
+              <img src="assets/bakso-dinasti/bd-variations.webp" alt="Logo Variations" class="ed-zoomable" data-ed-lb="assets/bakso-dinasti/bd-variations.webp" data-ed-lb-title="Logo Variations">
+            </div>
+          </div>
+        </section>
+        <section class="ed-sec-band" id="ed-sec-merch">
+          ${edSecHeaderHTML('Applications', 'Packaging &amp; Signage', 'Physical brand touchpoints across takeaway boxes, chopstick sleeves, ceramic bowlware, canvas tote bags, and storefront signage.')}
+          <div class="ed-grid-2" style="padding:0;gap:0;">
+            <div class="ed-tile is-auto"><img src="assets/bakso-dinasti/bd-packaging.webp" alt="Takeaway Packaging" class="ed-zoomable" data-ed-lb="assets/bakso-dinasti/bd-packaging.webp" data-ed-lb-title="Takeaway Box & Chopsticks"></div>
+            <div class="ed-tile is-auto"><img src="assets/bakso-dinasti/bd-bowl.webp" alt="Bowl & Iced Tea Cup" class="ed-zoomable" data-ed-lb="assets/bakso-dinasti/bd-bowl.webp" data-ed-lb-title="Ceramic Bowl & Iced Tea Cup"></div>
+            <div class="ed-tile is-auto"><img src="assets/bakso-dinasti/bd-tote.webp" alt="Canvas Tote Bag" class="ed-zoomable" data-ed-lb="assets/bakso-dinasti/bd-tote.webp" data-ed-lb-title="Canvas Tote Bag"></div>
+            <div class="ed-tile is-auto"><img src="assets/bakso-dinasti/bd-signage.webp" alt="Wall Signage" class="ed-zoomable" data-ed-lb="assets/bakso-dinasti/bd-signage.webp" data-ed-lb-title="Wall Signage"></div>
+          </div>
+        </section>
+      </div>
+    `;
+  } else if (p.id === 'sibakong') {
+    const toc = [
+      { id: 'ed-sec-overview', label: 'Overview' },
+      { id: 'ed-sec-ig', label: 'Instagram System' },
+      { id: 'ed-sec-showcase', label: 'Showcase' },
+      { id: 'ed-sec-print', label: 'Print & Posters' },
+      { id: 'ed-sec-archive', label: 'Menu Archive' }
+    ];
+    addLb('assets/sibakong/sb-accordion.webp', 'Sibakong Bakmie — Accordion Phone');
+    addLb('assets/sibakong/sb-profile.webp', 'Instagram Profile Mockup');
+    addLb('assets/sibakong/sb-feed-trio.webp', 'Instagram Feed Trio');
+    addLb('assets/sibakong/sb-floating.webp', '3D Floating Card Showcase');
+    addLb('assets/sibakong/sb-poster-trio.webp', 'A3 Poster Trio');
+    addLb('assets/sibakong/sb-poster-cafe.webp', 'In-Store Cafe Poster Display');
+    const menuPlates = [
+      ['assets/sibakong/sibakong-art-wheel.webp','Six-Bowl Hero','Hero'],
+      ['assets/sibakong/sibakong-art-showcase.webp','Jamur & Bakso','Flatlay'],
+      ['assets/sibakong/sibakong-art-mantou.webp','Mantou Hongkong','Menu'],
+      ['assets/sibakong/sibakong-art-milktea.webp','New Teh Susu','Drink'],
+      ['assets/sibakong/sibakong-art-pangsit.webp','Pangsit Special','Halal'],
+      ['assets/sibakong/sibakong-art-hours.webp','Outlet Hours','Info']
+    ];
+    menuPlates.forEach(([img, cap, tag]) => addLb(img, cap, tag));
+    html = `
+      <div class="ed-canvas">
+        ${edHeroHTML(p, meta, toc, 'assets/sibakong/sb-accordion.webp', { full: true })}
+        <section class="ed-warm-band" id="ed-sec-ig">
+          <div class="ed-warm-left">
+            <img src="assets/sibakong/sb-profile.webp" alt="Sibakong Instagram Profile" class="is-fill ed-zoomable" data-ed-lb="assets/sibakong/sb-profile.webp" data-ed-lb-title="Instagram Profile Mockup">
+          </div>
+          <div class="ed-warm-right">
+            <div>
+              <div class="ed-eyebrow">Social Identity</div>
+              <h3 class="ed-section-title">Instagram System</h3>
+              <p class="ed-text-wide">Profile architecture and feed trio for @sibakong.id uniting bold red framing, halal callouts, and retro menu storytelling.</p>
+              <div style="margin-top:20px;">
+                <img src="assets/sibakong/sb-feed-trio.webp" alt="Sibakong Feed Trio" class="ed-zoomable" data-ed-lb="assets/sibakong/sb-feed-trio.webp" data-ed-lb-title="Instagram Feed Trio" style="width:100%;border:none;">
+              </div>
+            </div>
+            ${edPaletteHTML(meta.palette)}
+          </div>
+        </section>
+        <section class="ed-dark-band" id="ed-sec-showcase">
+          <div class="ed-dark-left">
+            <div>
+              <div class="ed-eyebrow">Visual System</div>
+              <h3 class="ed-section-title">3D Floating Showcase</h3>
+              <p class="ed-text">Layered floating cards highlight the consistent crimson and ornamental gold rhythm across menu promos and delivery updates.</p>
+            </div>
+            <div class="ed-dark-specs">
+              <span>Retro Hong Kong diner borders</span>
+              <span>Halal certification badges</span>
+              <span>GoFood, GrabFood &amp; ShopeeFood ready</span>
+            </div>
+          </div>
+          <div class="ed-dark-right">
+            <img src="assets/sibakong/sb-floating.webp" alt="3D Floating Cards" class="ed-zoomable" data-ed-lb="assets/sibakong/sb-floating.webp" data-ed-lb-title="3D Floating Card Showcase">
+          </div>
+        </section>
+        <section class="ed-sec-band" id="ed-sec-print">
+          ${edSecHeaderHTML('Print Extension', 'A3 Posters &amp; Storefront', 'Social campaign graphics extended into framed A3 print posters designed for cafe and outlet wall placement.')}
+          <div class="ed-grid-2">
+            <div class="ed-tile is-auto">
+              <img src="assets/sibakong/sb-poster-trio.webp" alt="A3 Poster Trio" class="ed-zoomable" data-ed-lb="assets/sibakong/sb-poster-trio.webp" data-ed-lb-title="A3 Poster Trio">
+              <div class="ed-figcap"><span>A3 Poster Trio — Wall series</span></div>
+            </div>
+            <div class="ed-tile is-auto">
+              <img src="assets/sibakong/sb-poster-cafe.webp" alt="Cafe Poster Display" class="ed-zoomable" data-ed-lb="assets/sibakong/sb-poster-cafe.webp" data-ed-lb-title="In-Store Cafe Poster Display">
+              <div class="ed-figcap"><span>In-store cafe poster display</span></div>
+            </div>
+          </div>
+        </section>
+        <section class="ed-sec-band" id="ed-sec-archive">
+          ${edSecHeaderHTML('Archive', 'Menu Artwork Archive', 'Selected feed posts covering signature bowls, new menu launches, halal badges, and multi-outlet operational hours.')}
+          <div class="ed-grid-3">
+            ${menuPlates.map(([img, cap, tag]) => `
+              <div class="ed-tile">
+                <img src="${img}" alt="${escapeAttr(cap)}" class="ed-zoomable" data-ed-lb="${img}" data-ed-lb-title="${escapeAttr(cap)}">
+                <div class="ed-figcap"><span>${cap}</span><span>${tag}</span></div>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+      </div>
+    `;
+  } else if (p.category === 'branding') {
+    const pages = p.pages || [];
+    const toc = [{ id: 'ed-sec-overview', label: 'Overview' }];
+    pages.forEach((pg, i) => toc.push({ id: `ed-sec-pg-${i}`, label: pg.label }));
+    addLb(p.previewImg, p.title + ' — Overview');
+    pages.forEach(pg => addLb(pg.img, pg.label, pg.sub || ''));
+    html = `
+      <div class="ed-canvas">
+        ${edHeroHTML(p, meta, toc, p.previewImg)}
+        ${pages.map((pg, i) => {
+          const isDark = (i === pages.length - 1);
+          const isWarm = (i === 1);
+          const showPal = (i === 0 && meta.palette);
+          if (isDark) {
+            return `
+              <section class="ed-dark-band" id="ed-sec-pg-${i}">
+                <div class="ed-dark-left">
+                  <div>
+                    <div class="ed-eyebrow">System Plate</div>
+                    <h3 class="ed-section-title">${pg.label}</h3>
+                    <p class="ed-text">${pg.sub || 'Applied identity plate demonstrating consistent hierarchy, spacing, and color usage.'}</p>
+                  </div>
+                </div>
+                <div class="ed-dark-right is-padded">
+                  <img src="${escapeAttr(pg.img)}" alt="${escapeAttr(pg.label)}" class="ed-zoomable" data-ed-lb="${escapeAttr(pg.img)}" data-ed-lb-title="${escapeAttr(pg.label)}">
+                </div>
+              </section>
+            `;
+          }
+          if (isWarm) {
+            return `
+              <section class="ed-warm-band" id="ed-sec-pg-${i}">
+                <div class="ed-warm-left" style="flex-direction:column;align-items:flex-start;justify-content:center;">
+                  <div class="ed-eyebrow">Application</div>
+                  <h3 class="ed-section-title">${pg.label}</h3>
+                  <p class="ed-text">${pg.sub || 'Physical collateral translated cleanly from the core brand mark and grid rules.'}</p>
+                </div>
+                <div class="ed-warm-right" style="padding:0;">
+                  <img src="${escapeAttr(pg.img)}" alt="${escapeAttr(pg.label)}" class="ed-zoomable" data-ed-lb="${escapeAttr(pg.img)}" data-ed-lb-title="${escapeAttr(pg.label)}" style="width:100%;height:100%;object-fit:cover;border:none;">
+                </div>
+              </section>
+            `;
+          }
+          return `
+            <section class="ed-sec-band" id="ed-sec-pg-${i}">
+              ${edSecHeaderHTML('Identity System', pg.label, pg.sub || 'Core brand architecture pairing geometric marks with restrained typography and clean spatial rules.')}
+              <div class="ed-pad-canvas is-bleed">
+                <img src="${escapeAttr(pg.img)}" alt="${escapeAttr(pg.label)}" class="ed-zoomable" data-ed-lb="${escapeAttr(pg.img)}" data-ed-lb-title="${escapeAttr(pg.label)}">
+              </div>
+              ${showPal ? `<div style="padding:20px 32px;">${edPaletteHTML(meta.palette)}</div>` : ''}
+            </section>
+          `;
+        }).join('')}
+      </div>
+    `;
+  } else if (p.category === 'social') {
+    const pages = p.pages || [];
+    const toc = [{ id: 'ed-sec-overview', label: 'Overview' }];
+    pages.forEach((pg, i) => toc.push({ id: `ed-sec-pg-${i}`, label: pg.label }));
+    addLb(p.previewImg, p.title + ' — Overview');
+    pages.forEach(pg => addLb(pg.img, pg.label, pg.sub || ''));
+    html = `
+      <div class="ed-canvas">
+        ${edHeroHTML(p, meta, toc, p.previewImg)}
+        ${pages.map((pg, i) => `
+          <section class="${i === 0 ? 'ed-warm-band' : 'ed-sec-band'}" id="ed-sec-pg-${i}">
+            ${i === 0 ? `
+              <div class="ed-warm-left" style="flex-direction:column;align-items:flex-start;justify-content:center;gap:14px;">
+                <div>
+                  <div class="ed-eyebrow">Social System</div>
+                  <h3 class="ed-section-title">${pg.label}</h3>
+                  <p class="ed-text">${pg.sub || 'Consistent social framing across profile, story, and campaign touchpoints.'}</p>
+                </div>
+                ${meta.palette ? edPaletteHTML(meta.palette) : ''}
+              </div>
+              <div class="ed-warm-right">
+                <img src="${escapeAttr(pg.img)}" alt="${escapeAttr(pg.label)}" class="ed-zoomable" data-ed-lb="${escapeAttr(pg.img)}" data-ed-lb-title="${escapeAttr(pg.label)}" style="width:100%;border:none;">
+              </div>
+            ` : `
+              ${edSecHeaderHTML('Feed Grid', pg.label, pg.sub || 'Structured editorial feed posts built for visual clarity and brand consistency.')}
+              <div class="ed-pad-canvas">
+                <img src="${escapeAttr(pg.img)}" alt="${escapeAttr(pg.label)}" class="ed-zoomable" data-ed-lb="${escapeAttr(pg.img)}" data-ed-lb-title="${escapeAttr(pg.label)}">
+              </div>
+            `}
+          </section>
+        `).join('')}
+      </div>
+    `;
+  } else {
+    // Animation, 3D Motion Graphic, 2D Motion Graphic (Projects 08–17)
+    const plates = (p.pages || []).filter(pg => {
+      // Skip duplicate YouTube thumbnail plate if we already render the inline player
+      const isDupYt = ytEntries.some(y => pg.img && pg.img.includes(y.ytId));
+      return !isDupYt;
+    });
+    const toc = [{ id: 'ed-sec-overview', label: 'Overview' }];
+    if (ytEntries.length || localVideos.length) toc.push({ id: 'ed-sec-film', label: 'Watch Film' });
+    if (plates.length) toc.push({ id: 'ed-sec-plates', label: 'Stills & Storyboards' });
+
+    const heroImg = p.previewImg || p.coverImg;
+    addLb(heroImg, p.title + ' — Key Frame');
+    plates.forEach(pg => addLb(pg.img, pg.label, pg.sub || ''));
+
+    html = `
+      <div class="ed-canvas">
+        ${edHeroHTML(p, meta, toc, heroImg, { dark: true, full: true })}
+        ${(ytEntries.length || localVideos.length) ? `
+          <section class="ed-video-band" id="ed-sec-film">
+            ${edSecHeaderHTML('Screening', 'Watch Film', meta.summary)}
+            <div class="ed-video-wrap${(ytEntries.length + localVideos.length) > 1 ? ' is-two' : ''}">
+              ${ytEntries.map(y => `
+                <div>
+                  <div class="ed-video-frame">
+                    <iframe src="https://www.youtube-nocookie.com/embed/${y.ytId}?rel=0" title="${escapeAttr(y.label || p.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+                  </div>
+                  <div class="ed-video-cap">
+                    <span>${y.label || p.title}</span>
+                    <a href="${escapeAttr(y.url)}" target="_blank" rel="noopener">Open on YouTube ↗</a>
+                  </div>
+                </div>
+              `).join('')}
+              ${localVideos.map(v => `
+                <div>
+                  <div class="ed-video-frame">
+                    <video controls preload="metadata" poster="${escapeAttr(v.thumb || heroImg)}">
+                      <source src="${escapeAttr(v.localVideo)}" type="video/mp4">
+                    </video>
+                  </div>
+                  <div class="ed-video-cap"><span>${v.label || p.title}</span></div>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+        ` : ''}
+        ${plates.length ? `
+          <section class="ed-sec-band" id="ed-sec-plates">
+            ${edSecHeaderHTML('Process &amp; Boards', 'Stills &amp; Storyboards', 'Production plates, character studies, and storyboard frames supporting the final film.')}
+            <div class="${plates.length >= 3 ? 'ed-grid-3' : 'ed-grid-2'}">
+              ${plates.map(pg => `
+                <div class="ed-tile is-auto">
+                  <img src="${escapeAttr(pg.img)}" alt="${escapeAttr(pg.label)}" class="ed-zoomable" data-ed-lb="${escapeAttr(pg.img)}" data-ed-lb-title="${escapeAttr(pg.label)}">
+                  <div class="ed-figcap"><span>${pg.label}</span></div>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+        ` : ''}
+      </div>
+    `;
+  }
+
+  modalBody.innerHTML = html;
+
+  // Bind clickable text-only TOC smooth scroll inside modalBody
+  const tocLinks = Array.from(modalBody.querySelectorAll('[data-ed-jump]'));
+  tocLinks.forEach(btn => {
     btn.addEventListener('click', () => {
-      openLightbox(lightboxItems, Number(btn.dataset.lbIdx), btn);
+      const targetId = btn.getAttribute('data-ed-jump');
+      const targetEl = modalBody.querySelector('#' + targetId);
+      if (targetEl) {
+        const topOffset = targetEl.offsetTop;
+        modalBody.scrollTo({ top: topOffset, behavior: 'smooth' });
+        tocLinks.forEach(b => b.classList.toggle('active', b === btn));
+      }
     });
   });
 
-  // Google Drive player: swap the thumbnail for the Drive preview on click
-  const playDrive = (id, scroll) => {
-    const stage = id
-      ? modalBody.querySelector(`[data-drive-stage="${id}"]`)
-      : modalBody.querySelector('[data-drive-stage]');
-    if (!stage) return;
-    if (scroll) stage.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    if (!stage.querySelector('iframe')) {
-      stage.innerHTML = `<iframe src="https://drive.google.com/file/d/${stage.dataset.driveStage}/preview" title="${escapeAttr(p.title)} video" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
+  // Update active TOC state on scroll
+  const secEls = tocLinks.map(b => modalBody.querySelector('#' + b.getAttribute('data-ed-jump'))).filter(Boolean);
+  modalBody.onscroll = () => {
+    const pos = modalBody.scrollTop + 110;
+    let activeIdx = 0;
+    for (let i = 0; i < secEls.length; i++) {
+      if (secEls[i].offsetTop <= pos) activeIdx = i;
     }
+    tocLinks.forEach((b, i) => b.classList.toggle('active', i === activeIdx));
   };
-  modalBody.querySelectorAll('[data-play-drive]').forEach(b => b.addEventListener('click', () => playDrive(b.dataset.playDrive, false)));
-  modalBody.querySelectorAll('[data-play-drive-primary]').forEach(b => b.addEventListener('click', () => playDrive(b.dataset.playDrivePrimary, true)));
 
-  // Wire inline YouTube play facades
-  const activateVideo = (vIdx, shouldScroll) => {
-    const stage = modalBody.querySelector(`[data-yt-stage="${vIdx}"]`);
-    if (!stage) return;
-    if (shouldScroll) stage.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    if (!stage.querySelector('iframe')) {
-      mountYouTubeIframe(stage, stage.dataset.ytId, stage.dataset.ytTitle);
-    }
-  };
-  modalBody.querySelectorAll('[data-play-yt]').forEach(btn => {
-    btn.addEventListener('click', () => activateVideo(btn.dataset.playYt, false));
-  });
-  modalBody.querySelectorAll('[data-play-primary]').forEach(btn => {
-    btn.addEventListener('click', () => activateVideo(btn.dataset.playPrimary, true));
+  // Bind lightbox click on every editorial image
+  modalBody.querySelectorAll('[data-ed-lb]').forEach(img => {
+    img.addEventListener('click', () => {
+      const src = img.getAttribute('data-ed-lb');
+      const idxFound = Math.max(0, lbItems.findIndex(it => it.img === src));
+      openLightbox(lbItems, idxFound, img);
+    });
   });
 
+  // Minimal Swiss footer (NO thank-you page, NO page numbers)
   modalFooter.innerHTML = `
-    <span style="font-size:11px;color:var(--mute);font-weight:600;letter-spacing:0.06em;text-transform:uppercase;">${p.subtitle}</span>
-    <button class="box-btn" id="btnNextFromModal" type="button">Next Volume: ${nextProject.title} →</button>
+    <span class="ed-ftr-meta">${p.title} · ${meta.client}</span>
+    <div class="ed-ftr-nav">
+      <button class="ed-ftr-btn" id="btnPrevModal" type="button">← ${prevProject.spineTitle}</button>
+      <button class="ed-ftr-btn" id="btnNextModal" type="button">${nextProject.spineTitle} →</button>
+    </div>
   `;
 
-  document.getElementById('btnNextFromModal').addEventListener('click', () => {
+  document.getElementById('btnPrevModal').addEventListener('click', () => {
+    const newVisIdx = list.findIndex(item => item.id === prevProject.id);
+    if (newVisIdx >= 0) setActive(newVisIdx);
+    openProjectModal(prevProject.id);
+  });
+  document.getElementById('btnNextModal').addEventListener('click', () => {
     const newVisIdx = list.findIndex(item => item.id === nextProject.id);
     if (newVisIdx >= 0) setActive(newVisIdx);
     openProjectModal(nextProject.id);
@@ -3273,6 +4928,7 @@ function openProjectModal(projectId) {
 
   showModal();
 }
+
 
 /* Interactive Dropping ID Card Logic */
 const idOverlay = document.getElementById('idOverlay');
@@ -3290,8 +4946,26 @@ const idPhys = {
   flipped: false, closing: false
 };
 
+let idPointer = null;
+function _updateIdSheen() {
+  if (!idPointer) return;
+  const rad = -idPhys.angle * Math.PI / 180;
+  idSheens.forEach(s => {
+    const r = s.getBoundingClientRect();
+    const w = s.offsetWidth, h = s.offsetHeight;
+    if (!w || !h) return;
+    const dx = idPointer.x - (r.left + r.width / 2);
+    const dy = idPointer.y - (r.top + r.height / 2);
+    const x = w / 2 + dx * Math.cos(rad) - dy * Math.sin(rad);
+    const y = h / 2 + dx * Math.sin(rad) + dy * Math.cos(rad);
+    s.style.setProperty('--gx', x.toFixed(1) + 'px');
+    s.style.setProperty('--gy', y.toFixed(1) + 'px');
+  });
+}
+
 function _renderIdTransform() {
   idPendulum.style.transform = `translate3d(${idPhys.pullX}px, ${idPhys.y}px, 0) rotate(${idPhys.angle}deg)`;
+  _updateIdSheen();
 }
 
 function _stepIdPhysics() {
@@ -3352,6 +5026,7 @@ function _toggleIdFlip() {
 function openProfileModal() {
   if (modalBackdrop.classList.contains('open')) {
     modalBackdrop.classList.remove('open');
+  const _sh = document.getElementById('modalSheet'); if (_sh) _sh.classList.remove('is-editorial');
     modalBackdrop.setAttribute('aria-hidden', 'true');
     modalBody.innerHTML = '';
   }
@@ -3424,13 +5099,12 @@ idPendulum.addEventListener('pointerdown', (e) => {
   try { idPendulum.setPointerCapture(e.pointerId); } catch (_) {}
 });
 
+['pointermove', 'pointerdown'].forEach(type => idOverlay.addEventListener(type, (e) => {
+  idPointer = { x: e.clientX, y: e.clientY };
+  _updateIdSheen();
+}));
+
 idPendulum.addEventListener('pointermove', (e) => {
-  const rect = idPendulum.getBoundingClientRect();
-  if (rect.width > 0 && rect.height > 0) {
-    const gx = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100)).toFixed(1) + '%';
-    const gy = Math.max(0, Math.min(100, ((e.clientY - rect.top) / rect.height) * 100)).toFixed(1) + '%';
-    idSheens.forEach(s => { s.style.setProperty('--gx', gx); s.style.setProperty('--gy', gy); });
-  }
   if (!idPhys.dragging) return;
   const dx = e.clientX - idPhys.startX;
   const dy = e.clientY - idPhys.startY;
@@ -4206,7 +5880,7 @@ if (window.location.hash) {
 (() => {
   const body = document.body;
   if (!body.classList.contains('building')) return;
-  const GLYPHS = ["M 594.117188 481.351562 C 614.433594 483.171875 632.628906 482.566406 654.464844 480.746094 C 658.710938 480.441406 660.226562 482.566406 659.316406 486.8125 L 658.101562 494.089844 C 657.191406 498.335938 655.070312 500.15625 650.824219 500.15625 C 638.996094 500.15625 635.054688 510.160156 632.324219 524.113281 C 628.382812 544.429688 621.105469 580.515625 617.769531 600.835938 C 614.433594 620.546875 608.066406 656.328125 605.335938 675.738281 C 603.214844 689.386719 603.214844 699.695312 615.34375 699.695312 C 619.589844 699.695312 621.105469 701.515625 620.5 705.761719 L 618.984375 713.039062 C 618.375 717.285156 616.253906 719.101562 612.007812 719.101562 C 588.960938 716.980469 566.519531 716.980469 542.867188 719.101562 C 540.742188 719.101562 536.800781 718.496094 537.710938 713.039062 L 539.226562 705.761719 C 539.835938 701.515625 541.957031 699.695312 546.203125 699.695312 C 557.726562 699.695312 561.972656 689.6875 564.699219 675.738281 L 580.46875 591.433594 C 582.894531 578.394531 588.960938 543.519531 591.691406 524.113281 L 591.691406 523.203125 L 485.550781 714.253906 L 478.878906 714.253906 L 434.90625 523.203125 C 429.449219 549.890625 423.992188 575.664062 418.835938 604.777344 C 412.769531 639.652344 408.523438 664.214844 407.007812 675.738281 C 404.886719 689.386719 404.886719 699.695312 423.6875 699.695312 C 427.933594 699.695312 429.449219 701.515625 428.84375 705.761719 L 427.328125 713.039062 C 426.71875 717.285156 424.597656 719.101562 420.351562 719.101562 C 397.910156 716.980469 375.46875 716.980469 352.421875 719.101562 C 350.300781 719.101562 346.359375 718.496094 347.269531 713.039062 L 348.785156 705.761719 C 349.390625 701.515625 351.511719 699.695312 355.757812 699.695312 C 370.921875 699.695312 378.804688 689.6875 381.535156 675.738281 C 385.476562 656.328125 392.453125 620.546875 395.789062 600.835938 C 399.429688 580.515625 405.796875 544.429688 408.523438 524.113281 C 410.648438 511.070312 401.851562 497.121094 363.035156 497.121094 C 319.671875 497.121094 274.488281 532.601562 274.488281 578.089844 C 274.488281 601.742188 289.953125 620.851562 309.96875 620.851562 C 328.164062 620.851562 337.261719 608.113281 337.261719 596.894531 C 337.261719 592.949219 336.046875 589.3125 333.015625 587.492188 C 345.449219 571.417969 370.617188 579 366.980469 603.261719 C 363.035156 625.09375 336.351562 636.921875 308.753906 636.921875 C 273.578125 636.921875 238.097656 612.054688 238.097656 572.632812 C 238.097656 513.496094 303.296875 478.015625 364.25 478.015625 C 381.230469 478.015625 418.230469 485.296875 460.078125 480.746094 C 464.019531 480.140625 468.265625 482.261719 469.175781 485.902344 L 501.625 632.371094 L 585.320312 485.902344 C 587.746094 481.351562 590.78125 481.050781 594.117188 481.351562", "M 690.558594 567.476562 C 682.066406 553.832031 675.394531 547.460938 665.996094 547.460938 C 662.050781 547.460938 659.929688 545.644531 660.535156 541.398438 L 661.75 534.121094 C 662.355469 529.875 663.871094 528.054688 668.417969 528.054688 C 686.007812 529.269531 723.613281 530.175781 744.234375 528.054688 C 746.660156 528.054688 750.300781 528.660156 749.691406 534.121094 L 748.480469 541.398438 C 747.871094 545.644531 746.054688 547.460938 741.503906 547.460938 C 727.25 547.460938 728.160156 560.199219 731.195312 567.171875 L 746.054688 605.6875 L 774.558594 566.566406 C 783.65625 555.042969 781.535156 547.460938 767.582031 547.460938 C 763.339844 547.460938 762.125 545.644531 763.945312 541.398438 L 766.675781 534.121094 C 769.101562 529.875 771.527344 528.054688 775.773438 528.054688 C 799.121094 530.175781 813.679688 530.175781 837.9375 528.054688 C 840.363281 528.054688 844.003906 528.660156 843.09375 534.121094 L 841.273438 541.398438 C 840.363281 545.644531 837.636719 547.460938 833.390625 547.460938 C 818.53125 547.460938 807.007812 559.59375 795.484375 572.9375 L 754.847656 626.308594 L 779.714844 679.679688 C 788.507812 693.328125 795.179688 699.695312 804.882812 699.695312 C 809.128906 699.695312 811.253906 701.515625 810.644531 705.761719 L 809.433594 713.039062 C 808.828125 717.285156 806.703125 719.105469 802.457031 719.105469 C 781.835938 717.890625 746.964844 716.980469 725.734375 719.105469 C 723.613281 719.105469 719.667969 718.496094 720.277344 713.039062 L 721.792969 705.761719 C 722.398438 701.515625 724.21875 699.695312 728.464844 699.695312 C 742.71875 699.695312 741.808594 686.957031 739.078125 679.984375 L 725.433594 646.625 L 699.351562 680.589844 C 689.953125 692.113281 692.375 699.695312 706.328125 699.695312 C 710.574219 699.695312 711.480469 701.515625 709.964844 705.761719 L 706.933594 713.039062 C 704.507812 717.285156 702.386719 719.105469 698.140625 719.105469 C 674.484375 716.980469 659.929688 716.980469 636.578125 719.105469 C 634.457031 719.105469 629.605469 718.496094 630.816406 713.039062 L 632.332031 705.761719 C 632.941406 701.515625 635.972656 699.695312 640.21875 699.695312 C 654.472656 699.695312 666.601562 687.566406 678.125 674.222656 L 716.636719 625.703125 L 714.816406 620.847656 Z", "M 865.839844 572.027344 C 867.960938 558.078125 867.355469 548.070312 855.832031 548.070312 C 853.707031 548.070312 849.765625 547.460938 850.675781 542.003906 L 852.191406 534.121094 C 852.796875 529.875 854.921875 528.054688 859.167969 528.054688 C 898.894531 529.570312 938.316406 529.570312 978.042969 528.054688 C 982.289062 527.75 985.019531 529.570312 986.835938 533.511719 L 1001.089844 581.425781 C 1003.210938 588.097656 986.535156 590.828125 982.589844 583.246094 C 973.796875 566.261719 956.816406 548.070312 934.675781 548.070312 L 923.757812 548.070312 C 911.933594 548.070312 908.292969 558.078125 905.261719 572.027344 C 903.136719 581.730469 897.984375 605.082031 896.769531 612.664062 C 895.859375 616.90625 897.378906 618.726562 901.621094 618.726562 L 920.726562 618.726562 C 924.972656 618.726562 931.949219 614.175781 933.160156 609.328125 L 934.375 604.777344 C 935.285156 600.53125 937.105469 598.710938 941.347656 598.710938 L 952.265625 598.710938 C 956.511719 598.710938 958.632812 600.53125 957.421875 604.777344 C 953.175781 620.546875 948.625 640.558594 948.019531 655.421875 C 947.414062 659.667969 945.292969 661.484375 941.046875 661.484375 L 930.128906 661.484375 C 925.882812 661.484375 924.0625 659.667969 924.972656 655.421875 L 926.1875 649.960938 C 927.09375 644.503906 922.546875 639.347656 916.484375 639.347656 L 898.285156 639.347656 C 895.859375 639.347656 892.527344 640.257812 891.617188 642.988281 L 891.617188 643.59375 L 886.15625 675.738281 C 884.335938 689.382812 885.855469 699.695312 899.5 699.695312 L 906.777344 699.695312 C 910.417969 699.695312 911.628906 701.820312 911.023438 705.761719 L 909.507812 713.039062 C 908.902344 717.285156 906.777344 719.101562 902.53125 719.101562 C 877.363281 716.980469 850.675781 716.980469 824.898438 719.101562 C 822.777344 719.101562 818.835938 718.496094 819.746094 713.039062 L 821.261719 705.761719 C 821.867188 701.515625 823.988281 699.695312 828.234375 699.695312 C 839.757812 699.695312 843.703125 689.6875 846.734375 675.738281 L 855.222656 634.191406 C 857.953125 618.421875 864.324219 582.941406 865.839844 572.027344", "M 1094.492188 711.824219 C 1082.96875 687.261719 1080.238281 683.320312 1066.289062 649.65625 C 1063.863281 643.894531 1065.382812 639.953125 1071.140625 639.953125 C 1074.175781 639.953125 1076.902344 639.652344 1077.207031 639.652344 C 1105.410156 636.921875 1128.457031 609.328125 1123.910156 580.214844 C 1121.480469 564.75 1113.902344 547.460938 1085.699219 547.460938 C 1072.960938 547.460938 1069.019531 557.46875 1066.289062 571.417969 C 1061.136719 593.253906 1050.519531 653.902344 1047.792969 675.738281 C 1045.667969 689.386719 1045.667969 699.695312 1057.800781 699.695312 C 1062.042969 699.695312 1063.5625 701.515625 1062.953125 705.761719 L 1061.4375 713.039062 C 1060.832031 717.285156 1058.707031 719.101562 1054.464844 719.101562 C 1032.023438 716.980469 1009.582031 716.980469 986.535156 719.101562 C 984.410156 719.101562 980.46875 718.496094 981.378906 713.039062 L 982.894531 705.761719 C 983.503906 701.515625 985.625 699.695312 989.871094 699.695312 C 1001.394531 699.695312 1005.640625 689.6875 1008.367188 675.738281 C 1013.523438 653.902344 1024.140625 593.253906 1026.867188 571.417969 C 1028.988281 557.46875 1028.382812 547.460938 1016.859375 547.460938 C 1014.738281 547.460938 1010.792969 546.855469 1011.703125 541.398438 L 1013.222656 534.121094 C 1013.828125 529.875 1015.949219 528.054688 1020.195312 528.054688 C 1041.726562 530.175781 1067.503906 528.054688 1092.066406 528.054688 C 1146.957031 528.054688 1162.726562 554.738281 1165.757812 580.214844 C 1169.699219 612.964844 1145.4375 645.714844 1110.867188 655.117188 L 1125.425781 679.679688 C 1133.914062 693.933594 1140.890625 699.695312 1150.59375 699.695312 C 1154.839844 699.695312 1156.964844 701.515625 1156.355469 705.761719 L 1155.144531 713.039062 C 1154.535156 717.285156 1150.59375 719.101562 1146.347656 719.101562 C 1134.523438 718.496094 1113.902344 718.496094 1103.894531 719.101562 C 1098.132812 719.101562 1096.3125 715.765625 1094.492188 711.824219", "M 1240.664062 699.695312 L 1242.484375 699.695312 C 1288.578125 701.816406 1315.871094 651.476562 1315.871094 608.113281 C 1315.871094 577.179688 1301.011719 547.460938 1268.5625 547.460938 C 1251.882812 547.460938 1244.304688 557.46875 1241.269531 571.417969 C 1236.417969 593.253906 1225.804688 653.90625 1222.769531 675.738281 C 1220.953125 689.382812 1220.042969 699.390625 1240.664062 699.695312 M 1161.515625 719.101562 C 1159.390625 719.101562 1155.449219 718.496094 1156.359375 713.039062 L 1157.875 705.761719 C 1158.480469 701.515625 1160.605469 699.695312 1164.851562 699.695312 C 1176.375 699.695312 1180.617188 689.6875 1183.347656 675.738281 C 1188.503906 653.90625 1198.8125 593.253906 1201.847656 571.417969 C 1203.667969 557.46875 1203.363281 547.460938 1191.839844 547.460938 C 1189.71875 547.460938 1185.773438 546.855469 1186.683594 541.398438 L 1188.199219 534.121094 C 1188.808594 529.875 1190.929688 528.054688 1195.175781 528.054688 C 1220.648438 530.175781 1246.425781 528.054688 1274.933594 528.054688 C 1329.515625 528.054688 1356.503906 568.386719 1356.503906 609.933594 C 1356.503906 662.394531 1317.6875 723.957031 1240.664062 719.40625 C 1215.492188 717.890625 1192.75 716.675781 1161.515625 719.101562", "M 1626.40625 454.058594 C 1609.425781 454.363281 1590.015625 464.371094 1570.003906 480.441406 C 1582.132812 486.207031 1593.65625 489.542969 1605.179688 489.542969 C 1633.078125 489.542969 1646.117188 477.410156 1646.117188 467.402344 C 1646.117188 460.125 1639.445312 454.058594 1626.40625 454.058594 M 1681.902344 466.191406 C 1681.902344 487.722656 1655.519531 510.769531 1597.296875 510.769531 C 1580.921875 510.769531 1564.542969 506.824219 1548.472656 500.15625 C 1496.007812 552.617188 1446.882812 636.617188 1441.726562 675.738281 C 1439.90625 689.386719 1439.601562 699.695312 1451.734375 699.695312 C 1455.980469 699.695312 1457.496094 701.515625 1456.886719 705.761719 L 1455.371094 713.039062 C 1454.765625 717.285156 1452.644531 719.101562 1448.398438 719.101562 C 1426.261719 716.980469 1403.820312 716.980469 1381.074219 719.101562 C 1378.953125 719.101562 1375.011719 718.496094 1375.921875 713.039062 L 1377.4375 705.761719 C 1378.042969 701.515625 1380.164062 699.695312 1384.410156 699.695312 C 1395.933594 699.695312 1399.878906 689.6875 1402.910156 675.738281 C 1405.03125 665.730469 1404.425781 670.582031 1406.550781 657.847656 C 1407.460938 653.601562 1407.15625 649.960938 1405.941406 646.019531 L 1376.222656 567.476562 C 1371.371094 553.832031 1365.609375 547.460938 1358.636719 547.460938 C 1354.390625 547.460938 1352.871094 545.644531 1353.78125 541.398438 L 1355.601562 534.117188 C 1356.511719 529.875 1358.636719 528.054688 1362.882812 528.054688 C 1379.863281 529.265625 1413.523438 530.175781 1431.71875 528.054688 C 1433.84375 528.054688 1437.179688 528.660156 1436.265625 534.117188 L 1434.449219 541.398438 C 1433.539062 545.644531 1431.414062 547.460938 1427.171875 547.460938 C 1413.523438 547.460938 1413.21875 560.199219 1415.34375 567.175781 L 1432.023438 619.332031 C 1433.234375 623.273438 1434.753906 623.578125 1436.875 619.636719 C 1464.773438 563.230469 1493.277344 518.652344 1522.089844 486.8125 C 1457.800781 449.8125 1396.542969 383.097656 1341.957031 383.097656 C 1303.441406 383.097656 1272.8125 408.875 1272.8125 449.8125 C 1272.8125 475.289062 1286.460938 496.820312 1309.203125 496.820312 C 1327.398438 496.820312 1336.800781 482.867188 1336.800781 470.738281 C 1336.800781 467.402344 1335.589844 464.066406 1332.859375 462.25 C 1337.40625 456.183594 1343.472656 453.453125 1348.929688 453.453125 C 1357.726562 453.453125 1365.609375 460.125 1365.609375 472.558594 C 1365.609375 498.941406 1336.496094 513.5 1307.386719 513.5 C 1270.386719 513.5 1237.335938 487.722656 1237.335938 447.390625 C 1237.335938 391.285156 1300.105469 360.355469 1352.871094 360.355469 C 1425.652344 360.355469 1488.429688 427.980469 1543.921875 465.28125 C 1570.910156 441.929688 1597.902344 429.800781 1625.496094 429.800781 C 1661.886719 429.800781 1681.902344 447.390625 1681.902344 466.191406"];
+  const GLYPHS = ["M617.9,483.5c19,1.7,36,1.1,56.4-.6,4-.3,5.4,1.7,4.5,5.7l-1.1,6.8c-.9,4-2.8,5.7-6.8,5.7-11.1,0-14.7,9.4-17.3,22.4-3.7,19-10.5,52.7-13.6,71.7-3.1,18.4-9.1,51.9-11.6,70-2,12.8-2,22.4,9.4,22.4s5.4,1.7,4.8,5.7l-1.4,6.8c-.6,4-2.6,5.7-6.5,5.7-21.5-2-42.5-2-64.6,0-2,0-5.7-.6-4.8-5.7l1.4-6.8c.6-4,2.6-5.7,6.5-5.7,10.8,0,14.7-9.4,17.3-22.4l14.7-78.8c2.3-12.2,7.9-44.8,10.5-62.9v-.8l-99.2,178.5h-6.2l-41.1-178.5c-5.1,24.9-10.2,49-15,76.2-5.7,32.6-9.6,55.5-11.1,66.3-2,12.8-2,22.4,15.6,22.4s5.4,1.7,4.8,5.7l-1.4,6.8c-.6,4-2.5,5.7-6.5,5.7-21-2-41.9-2-63.5,0-2,0-5.7-.6-4.8-5.7l1.4-6.8c.6-4,2.5-5.7,6.5-5.7,14.2,0,21.5-9.4,24.1-22.4,3.7-18.1,10.2-51.6,13.3-70,3.4-19,9.4-52.7,11.9-71.7,2-12.2-6.2-25.2-42.5-25.2s-82.7,33.2-82.7,75.7,14.5,40,33.2,40,25.5-11.9,25.5-22.4-1.1-7.1-4-8.8c11.6-15,35.1-7.9,31.7,14.7-3.7,20.4-28.6,31.5-54.4,31.5s-66-23.2-66-60.1c0-55.3,60.9-88.4,117.9-88.4s50.4,6.8,89.5,2.6c3.7-.6,7.7,1.4,8.5,4.8l30.3,136.9,78.2-136.9c2.3-4.3,5.1-4.5,8.2-4.3Z", "M708,564c-7.9-12.8-14.2-18.7-23-18.7s-5.7-1.7-5.1-5.7l1.1-6.8c.6-4,2-5.7,6.2-5.7,16.4,1.1,51.6,2,70.8,0,2.3,0,5.7.6,5.1,5.7l-1.1,6.8c-.6,4-2.3,5.7-6.5,5.7-13.3,0-12.5,11.9-9.6,18.4l13.9,36,26.6-36.6c8.5-10.8,6.5-17.9-6.5-17.9s-5.1-1.7-3.4-5.7l2.5-6.8c2.3-4,4.5-5.7,8.5-5.7,21.8,2,35.4,2,58.1,0,2.3,0,5.7.6,4.8,5.7l-1.7,6.8c-.9,4-3.4,5.7-7.4,5.7-13.9,0-24.7,11.3-35.4,23.8l-38,49.9,23.2,49.9c8.2,12.8,14.5,18.7,23.5,18.7s6,1.7,5.4,5.7l-1.1,6.8c-.6,4-2.6,5.7-6.5,5.7-19.3-1.1-51.9-2-71.7,0-2,0-5.7-.6-5.1-5.7l1.4-6.8c.6-4,2.3-5.7,6.2-5.7,13.3,0,12.5-11.9,9.9-18.4l-12.8-31.2-24.4,31.7c-8.8,10.8-6.5,17.9,6.5,17.9s4.8,1.7,3.4,5.7l-2.8,6.8c-2.3,4-4.3,5.7-8.2,5.7-22.1-2-35.7-2-57.5,0-2,0-6.5-.6-5.4-5.7l1.4-6.8c.6-4,3.4-5.7,7.4-5.7,13.3,0,24.7-11.3,35.4-23.8l36-45.3-1.7-4.5-22.7-49.9Z", "M871.8,568.3c2-13,1.4-22.4-9.4-22.4s-5.7-.6-4.8-5.7l1.4-7.4c.6-4,2.5-5.7,6.5-5.7,37.1,1.4,74,1.4,111.1,0,4-.3,6.5,1.4,8.2,5.1l13.3,44.8c2,6.2-13.6,8.8-17.3,1.7-8.2-15.9-24.1-32.9-44.8-32.9h-10.2c-11.1,0-14.5,9.4-17.3,22.4-2,9.1-6.8,30.9-7.9,38-.9,4,.6,5.7,4.5,5.7h17.9c4,0,10.5-4.2,11.6-8.8l1.1-4.3c.9-4,2.6-5.7,6.5-5.7h10.2c4,0,6,1.7,4.8,5.7-4,14.7-8.2,33.4-8.8,47.3-.6,4-2.5,5.7-6.5,5.7h-10.2c-4,0-5.7-1.7-4.8-5.7l1.1-5.1c.8-5.1-3.4-9.9-9.1-9.9h-17c-2.3,0-5.4.8-6.2,3.4v.6l-5.1,30c-1.7,12.8-.3,22.4,12.5,22.4h6.8c3.4,0,4.5,2,4,5.7l-1.4,6.8c-.6,4-2.5,5.7-6.5,5.7-23.5-2-48.5-2-72.5,0-2,0-5.7-.6-4.8-5.7l1.4-6.8c.6-4,2.6-5.7,6.5-5.7,10.8,0,14.5-9.4,17.3-22.4l7.9-38.8c2.6-14.7,8.5-47.9,9.9-58.1Z", "M1085.4,698.9c-10.8-23-13.3-26.6-26.4-58.1-2.3-5.4-.9-9.1,4.5-9.1s5.4-.3,5.7-.3c26.4-2.6,47.9-28.3,43.6-55.5-2.3-14.5-9.4-30.6-35.7-30.6s-15.6,9.4-18.1,22.4c-4.8,20.4-14.7,77.1-17.3,97.5-2,12.8-2,22.4,9.4,22.4s5.4,1.7,4.8,5.7l-1.4,6.8c-.6,4-2.6,5.7-6.5,5.7-21-2-41.9-2-63.5,0-2,0-5.7-.6-4.8-5.7l1.4-6.8c.6-4,2.6-5.7,6.5-5.7,10.8,0,14.7-9.4,17.3-22.4,4.8-20.4,14.7-77.1,17.3-97.5,2-13,1.4-22.4-9.4-22.4s-5.7-.6-4.8-5.7l1.4-6.8c.6-4,2.6-5.7,6.5-5.7,20.1,2,44.2,0,67.2,0,51.3,0,66,24.9,68.9,48.7,3.7,30.6-19,61.2-51.3,70l13.6,23c7.9,13.3,14.5,18.7,23.5,18.7s6,1.7,5.4,5.7l-1.1,6.8c-.6,4-4.3,5.7-8.2,5.7-11.1-.6-30.3-.6-39.7,0-5.4,0-7.1-3.1-8.8-6.8Z", "M1148.1,705.7c-2,0-5.7-.6-4.8-5.7l1.4-6.8c.6-4,2.6-5.7,6.5-5.7,10.8,0,14.7-9.4,17.3-22.4,4.8-20.4,14.5-77.1,17.3-97.5,1.7-13,1.4-22.4-9.4-22.4s-5.7-.6-4.8-5.7l1.4-6.8c.6-4,2.6-5.7,6.5-5.7,23.8,2,47.9,0,74.5,0,51,0,76.2,37.7,76.2,76.5s-36.3,106.5-108.2,102.3c-23.5-1.4-44.8-2.5-74-.3ZM1222,687.6h1.7c43.1,2,68.6-45.1,68.6-85.6s-13.9-56.7-44.2-56.7-22.7,9.4-25.5,22.4c-4.5,20.4-14.5,77.1-17.3,97.5-1.7,12.8-2.6,22.1,16.7,22.4Z", "M1634.3,469.4c0,20.1-24.7,41.7-79.1,41.7s-30.6-3.7-45.6-9.9c-49,49-94.9,127.5-99.7,164.1-1.7,12.8-2,22.4,9.4,22.4s5.4,1.7,4.8,5.7l-1.4,6.8c-.6,4-2.6,5.7-6.5,5.7-20.7-2-41.7-2-62.9,0-2,0-5.7-.6-4.8-5.7l1.4-6.8c.6-4,2.5-5.7,6.5-5.7,10.8,0,14.5-9.4,17.3-22.4,2-9.4,1.4-4.8,3.4-16.7.9-4,.6-7.4-.6-11.1l-27.8-73.4c-4.5-12.8-9.9-18.7-16.4-18.7s-5.4-1.7-4.5-5.7l1.7-6.8c.9-4,2.8-5.7,6.8-5.7,15.9,1.1,47.3,2,64.3,0,2,0,5.1.6,4.3,5.7l-1.7,6.8c-.9,4-2.8,5.7-6.8,5.7-12.8,0-13,11.9-11.1,18.4l15.6,48.7c1.1,3.7,2.6,4,4.5.3,26.1-52.7,52.7-94.4,79.6-124.1-60.1-34.6-117.3-96.9-168.3-96.9s-64.6,24.1-64.6,62.3,12.8,43.9,34,43.9,25.8-13,25.8-24.4-1.1-6.2-3.7-7.9c4.3-5.7,9.9-8.2,15-8.2,8.2,0,15.6,6.2,15.6,17.9,0,24.7-27.2,38.3-54.4,38.3s-65.5-24.1-65.5-61.8,58.7-81.3,108-81.3,126.7,63.2,178.5,98c25.2-21.8,50.4-33.2,76.2-33.2s52.7,16.4,52.7,34ZM1582.5,458c-15.9.3-34,9.6-52.7,24.7,11.3,5.4,22.1,8.5,32.9,8.5,26.1,0,38.3-11.3,38.3-20.7s-6.2-12.5-18.4-12.5Z"];
   const NS = 'http://www.w3.org/2000/svg';
   const img = document.querySelector('.hero-wordmark-sharp');
   const layer = document.createElementNS(NS, 'svg');
@@ -4219,7 +5893,7 @@ if (window.location.hash) {
     if (done) return;
     done = true;
     clearTimeout(timer);
-    body.classList.remove('building', 'intro-running');
+    body.classList.remove('building');
     layer.style.opacity = 0;
     setTimeout(() => layer.remove(), 450);
     EVENTS.forEach(e => removeEventListener(e, finish));
@@ -4304,12 +5978,13 @@ if (window.location.hash) {
     const art = el('g', {}, layer);
     const letters = GLYPHS.map(d => el('path', { d, fill: '#0000ff', 'fill-opacity': 0, stroke: '#0000ff' }, art));
 
-    // Same viewBox as assets/hero-wordmark.svg, so intro and resting logo line up exactly
+    // Map the SVG glyphs exactly onto the real wordmark image (8px padding in a 1200x314 bitmap)
     const boxes = letters.map(p => p.getBBox());
     const minX = Math.min(...boxes.map(b => b.x)), maxX = Math.max(...boxes.map(b => b.x + b.width));
     const minY = Math.min(...boxes.map(b => b.y)), maxY = Math.max(...boxes.map(b => b.y + b.height));
-    const s = r.width / 1463.805;
-    const tx = r.left - 228.098 * s, ty = r.top - 350.355 * s;
+    const k = r.width / 1200;
+    const s = 1185 * k / (maxX - minX);
+    const tx = r.left + 8 * k - minX * s, ty = r.top + 8 * k - minY * s;
     art.setAttribute('transform', `translate(${tx} ${ty}) scale(${s})`);
     const X = v => tx + v * s, Y = v => ty + v * s;
 
@@ -4331,6 +6006,17 @@ if (window.location.hash) {
       if (small && i) return;
       const x = X(b.x + b.width / 2);
       line(x - (H - base) * lean - cap * lean / 2, H, x + top * lean + cap * lean / 2, 0, 450 + i * 80, true);
+    });
+
+    // Construction circles fitted to the letters' largest curves
+    const fits = GLYPHS.flatMap(curves).filter(c => c.r * s > cap * .09 && c.r * s < cap * .6)
+      .sort((a, b) => b.chord - a.chord);
+    const picked = [];
+    for (const c of fits) {
+      if (picked.length < (small ? 5 : 14) && picked.every(p => Math.hypot(p.x - c.x, p.y - c.y) > c.r * .9)) picked.push(c);
+    }
+    picked.forEach((c, i) => {
+      draw(el('circle', { cx: X(c.x), cy: Y(c.y), r: c.r * s }, guides), 600 + i * 70, 900);
     });
 
     const size = Math.max(3, r.width / 220);
@@ -4451,8 +6137,6 @@ if (window.location.hash) {
       if (done) return;
       start ??= now;
       const t = now - start;
-      const nowRect = img.getBoundingClientRect();
-      layer.style.transform = `translate(${nowRect.left - r.left}px, ${nowRect.top - r.top}px)`;
       // slow drift in close, then one continuous pull back
       const hold = Z0 * (1 - .15 * clamp(t / 1600));
       camera(Math.exp(Math.log(hold) * (1 - ease(clamp((t - 1600) / 2400)))));
@@ -4470,33 +6154,9 @@ if (window.location.hash) {
     timer = setTimeout(finish, 6200);
   }
 
-  const fontsReady = Promise.race([document.fonts.ready, new Promise(ok => setTimeout(ok, 1200))]);
-  Promise.all([img.decode ? img.decode() : null, fontsReady])
+  (img.decode ? img.decode() : Promise.resolve())
     .then(() => requestAnimationFrame(() => { try { build(); } catch (e) { console.error(e); finish(); } }))
     .catch(finish);
-})();
-</script>
-<script>
-/* Phones: centre the menu between the Profile button and the books */
-(() => {
-  const nav = document.getElementById('navPillBar');
-  const profile = document.getElementById('btnProfile');
-  function place() {
-    nav.style.top = '';
-    if (innerWidth > 720 || !document.body.classList.contains('stage-shelf')) return;
-    const book = document.querySelector('.h3d-slot.is-active .h3d-book-inner');
-    if (!book) return;
-    const booksTop = book.getBoundingClientRect().top;
-    const above = profile.getBoundingClientRect().bottom;
-    const top = (above + booksTop - nav.offsetHeight) / 2;
-    nav.style.top = Math.round(Math.max(above + 14, top)) + 'px';
-  }
-  new MutationObserver(place).observe(document.body, { attributes: true, attributeFilter: ['class'] });
-  // measure again once the books have finished sliding into place
-  new MutationObserver(() => setTimeout(place, 1400)).observe(document.body, { attributes: true, attributeFilter: ['class'] });
-  addEventListener('resize', () => setTimeout(place, 1000));
-  document.fonts.ready.then(place);
-  setTimeout(place, 600);
 })();
 </script>
 </body>
